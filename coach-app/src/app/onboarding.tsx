@@ -12,7 +12,8 @@ export default function Onboarding() {
 
   return (
     <Screen>
-      <H1>Welcome to Coach</H1>
+      <H1>Welcome to BAM!</H1>
+      <P style={{ fontWeight: '700', fontSize: 18 }}>Set goals. Live results.</P>
       <P muted>A personal coach for sleep, activity, food and mood, built on your own data.</P>
       <Card>
         <P>• Check in 2–3 times a day with how you feel.</P>
@@ -21,7 +22,7 @@ export default function Onboarding() {
         <P>• Get a daily plan and a weekly progress summary.</P>
       </Card>
       <Card style={{ borderColor: colors.warn }}>
-        <P style={{ fontWeight: '600' }}>Coach is not a doctor and doesn’t give medical advice.</P>
+        <P style={{ fontWeight: '600' }}>BAM! is not a doctor and doesn’t give medical advice.</P>
         <P muted>If you think you’re having an emergency, call 911 or your local emergency number.</P>
         <Pressable onPress={() => setAgreed(!agreed)} accessibilityRole="checkbox" accessibilityState={{ checked: agreed }}
           style={{ flexDirection: 'row', gap: 10, alignItems: 'center', marginTop: 4 }}>

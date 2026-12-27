@@ -18,13 +18,13 @@ function LockGate({ children }: { children: ReactNode }) {
   const leftAt = useRef<number | null>(null);
 
   const unlock = useCallback(async () => {
-    const r = await LocalAuthentication.authenticateAsync({ promptMessage: 'Unlock Coach' });
+    const r = await LocalAuthentication.authenticateAsync({ promptMessage: 'Unlock BAM!' });
     if (r.success) setUnlocked(true);
   }, []);
 
   useEffect(() => {
     if (!ready || !enabled || unlocked) return;
-    LocalAuthentication.authenticateAsync({ promptMessage: 'Unlock Coach' }).then((r) => {
+    LocalAuthentication.authenticateAsync({ promptMessage: 'Unlock BAM!' }).then((r) => {
       if (r.success) setUnlocked(true);
     });
   }, [ready, enabled, unlocked]);
@@ -41,7 +41,7 @@ function LockGate({ children }: { children: ReactNode }) {
   if (enabled && !unlocked) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.bg, justifyContent: 'center', padding: 24, gap: 16 }}>
-        <H1>Coach is locked</H1>
+        <H1>BAM! is locked</H1>
         <P muted>Your health data is protected.</P>
         <Button title="Unlock" onPress={unlock} />
       </View>

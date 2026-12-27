@@ -1,4 +1,4 @@
-# personalhealth
+# BAM! Set goals. Live results.
 SUNDAI #156: Build and Challenge the AI of 2027
 
 A personal health coach agent and a benchmark for testing it. The agent reads wearable data, medical records,
@@ -31,7 +31,7 @@ Running on an iPhone: see [`coach-app/IPHONE_SETUP.md`](coach-app/IPHONE_SETUP.m
 
 This is a hackathon prototype. All users in the benchmark are made up. Before real health data, the backend needs
 HTTPS, accounts, an encrypted database, audit logs, HIPAA-eligible hosting and signed BAAs (see `coach-app/README.md`).
-Coach is not a medical device and does not give medical advice.
+BAM! is not a medical device and does not give medical advice.
 
 ## Medical records (Epic)
 

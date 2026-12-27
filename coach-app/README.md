@@ -1,4 +1,4 @@
-# Coach: phone app prototype (iPhone + Android)
+# BAM! phone app prototype (iPhone + Android)
 
 One Expo (React Native) codebase for iPhone and Android, talking to the coach backend in `../healthbench/server.py`.
 

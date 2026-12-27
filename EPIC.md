@@ -1,6 +1,6 @@
 # Connecting Epic medical records
 
-Coach can add a user's Epic record (conditions, medications, allergies, labs,
+BAM! can add a user's Epic record (conditions, medications, allergies, labs,
 vital signs, imaging reports, immunizations) to their wearable, mood and meal
 data. It uses **SMART on FHIR**, the standard way patient apps connect to Epic
 (and to Cerner/Oracle, athena and most other US health systems).
@@ -9,7 +9,7 @@ data. It uses **SMART on FHIR**, the standard way patient apps connect to Epic
 
 1. In the app, the user picks their health system and ticks what to share.
 2. The app asks our server for a sign-in link (`POST /records/epic/start`).
-3. The user signs in on **their hospital's own MyChart page**. Coach never sees
+3. The user signs in on **their hospital's own MyChart page**. BAM! never sees
    their password. (OAuth 2 with PKCE: SMART App Launch, standalone patient launch.)
 4. MyChart sends the user back to `GET /records/epic/callback`. The server swaps
    the one-time code for a short-lived, **read-only** token, reads the chosen

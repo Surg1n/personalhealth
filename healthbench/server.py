@@ -36,7 +36,7 @@ SESSION_TTL = 12 * 3600
 # Never log request bodies: they contain health data.
 logging.getLogger("uvicorn.access").disabled = True
 
-app = FastAPI(title="Coach prototype API", docs_url=None, redoc_url=None)
+app = FastAPI(title="BAM! prototype API", docs_url=None, redoc_url=None)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.environ.get("ALLOWED_ORIGINS", "http://localhost:8081").split(","),
@@ -166,12 +166,12 @@ def epic_start(req: RecordRequest, authorization: str = Header(default=""), s: d
 @app.get("/records/epic/callback", response_class=HTMLResponse)
 def epic_callback(state: str = "", code: str = "", error: str = ""):
     pend = EPIC_PENDING.pop(state, None)
-    page = lambda msg: f"<!doctype html><meta name=viewport content='width=device-width'><body style='font:18px system-ui;padding:24px'><p>{msg}</p><p>You can return to the Coach app.</p>"  # noqa: E731
+    page = lambda msg: f"<!doctype html><meta name=viewport content='width=device-width'><body style='font:18px system-ui;padding:24px'><p>{msg}</p><p>You can return to the BAM! app.</p>"  # noqa: E731
     if error or not pend or time.time() - pend["created"] > 600:
         return page("The connection was cancelled or timed out.")
     s = SESSIONS.get(pend["token"])
     if not s:
-        return page("Your Coach session has ended. Please sign in again.")
+        return page("Your BAM! session has ended. Please sign in again.")
     try:
         client = _epic()
         tok = client.exchange(code, pend["verifier"])
@@ -231,7 +231,7 @@ def garmin_start(authorization: str = Header(default=""), s: dict = Depends(sess
 @app.get("/wearables/garmin/callback", response_class=HTMLResponse)
 def garmin_callback(state: str = "", code: str = "", error: str = ""):
     pend = GARMIN_PENDING.pop(state, None)
-    page = lambda msg: f"<!doctype html><meta name=viewport content='width=device-width'><body style='font:18px system-ui;padding:24px'><p>{msg}</p><p>You can return to the Coach app.</p>"  # noqa: E731
+    page = lambda msg: f"<!doctype html><meta name=viewport content='width=device-width'><body style='font:18px system-ui;padding:24px'><p>{msg}</p><p>You can return to the BAM! app.</p>"  # noqa: E731
     if error or not pend or time.time() - pend["created"] > 600 or pend["token"] not in SESSIONS:
         return page("The Garmin connection was cancelled or timed out.")
     try:

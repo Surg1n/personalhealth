@@ -1,4 +1,4 @@
-# Run Coach on your iPhone
+# Run BAM! on your iPhone
 
 The app is built in Expo's cloud, because iPhone apps can't be built on Windows. Your iPhone then loads the
 app's code from this computer over Wi-Fi, so changes show up without rebuilding.
@@ -37,7 +37,7 @@ app's code from this computer over Wi-Fi, so changes show up without rebuilding.
    npx expo start --dev-client
    ```
    Windows may ask whether Python and Node can use the network: allow **Private networks** only.
-7. Open **Coach** on the iPhone. It finds this computer automatically; if not, scan the QR code printed by
+7. Open **BAM!** on the iPhone. It finds this computer automatically; if not, scan the QR code printed by
    `npx expo start`.
 
 ## What to try

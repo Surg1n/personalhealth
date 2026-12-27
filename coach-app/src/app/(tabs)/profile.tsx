@@ -41,7 +41,7 @@ export default function ProfileScreen() {
           <Text style={{ fontSize: 15, color: colors.text, flex: 1 }}>Lock with Face ID / fingerprint</Text>
           <Switch value={lock} onValueChange={setLock} accessibilityLabel="Biometric lock" />
         </View>
-        <Text style={st.label}>Coach server address</Text>
+        <Text style={st.label}>BAM! server address</Text>
         <TextInput style={st.input} value={apiUrl} onChangeText={setApiUrl} autoCapitalize="none" autoCorrect={false} accessibilityLabel="Server address" />
         <Button title="Save settings" kind="secondary" onPress={saveSettings} />
         {saved ? <P muted>{saved}</P> : null}

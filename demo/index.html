@@ -26,7 +26,8 @@ button{cursor:pointer}
 pre{overflow-x:auto;margin:0;white-space:pre-wrap;word-break:break-word;font:12.5px/1.45 ui-monospace,Consolas,monospace}
 header{background:var(--grad);color:#fff;padding:28px 20px 120px}
 header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(32px,4.5vw,50px);line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(40px,6vw,68px);line-height:1;margin:0;font-weight:900;letter-spacing:-.02em}
+.tagline{font-size:clamp(20px,2.4vw,28px);font-weight:800;margin-top:4px;letter-spacing:-.01em}
 header p{margin:8px 0 0;max-width:640px;color:#fff;font-size:18px;opacity:.95}
 .engine{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#fff}
 .seg{display:inline-flex;background:#0003;border-radius:999px;padding:4px}
@@ -216,12 +217,13 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font
 <body>
 <header><div class="in">
   <div>
-    <h1>Coach 🥑 your AI health buddy</h1>
+    <h1>BAM! 🥑</h1>
+    <div class="tagline">Set goals. Live results.</div>
     <p>Moods, meals, wearables and your medical record in. Clear, friendly coaching out.</p>
   </div>
   <div class="engine">
-    <span>Coach brain</span>
-    <div class="seg" role="group" aria-label="Coach brain">
+    <span>AI brain</span>
+    <div class="seg" role="group" aria-label="AI brain">
       <button id="engClaude" aria-pressed="true">Claude</button>
       <button id="engRules" aria-pressed="false">Rules coach</button>
     </div>
@@ -232,7 +234,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font
 <main>
   <div class="phone" aria-label="Phone app">
     <div class="screen">
-      <div class="status"><span id="clock">9:41</span><span>Coach</span></div>
+      <div class="status"><span id="clock">9:41</span><span>BAM!</span></div>
       <div class="notch"></div>
       <div id="banner"></div><div class="view" id="view"></div>
       <nav class="tabs" id="tabs"></nav>
@@ -268,7 +270,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font
       <ul class="list">
         <li>HTTPS, accounts with MFA, an encrypted database and audit logs.</li>
         <li>HIPAA-eligible hosting and signed BAAs with every vendor that touches health data.</li>
-        <li>Clinical review of safety flags. Coach is not a medical device and doesn’t diagnose.</li>
+        <li>Clinical review of safety flags. BAM! is not a medical device and doesn’t diagnose.</li>
       </ul>
       <p class="mute" style="margin-top:16px">Code: <a href="https://github.com/Surg1n/personalhealth">github.com/Surg1n/personalhealth</a></p>
     </div>
@@ -691,11 +693,11 @@ function vEpicConnect(){
     <input type="text" placeholder="Search health systems" aria-label="Search health systems" style="margin-bottom:10px">
     ${EPIC_SYSTEMS.map(([n,c]) => `<button class="sys" data-sys="${esc(n)}" aria-pressed="${S.epicSys===n}"><span class="logo">${esc(n[0])}</span><span><b>${esc(n)}</b><br><span class="mute">${esc(c)} · Epic MyChart</span></span></button>`).join('')}
     <button class="btn med" data-estep="2" ${S.epicSys ? '' : 'disabled'}>Next</button>`;
-  if (st === 2) return hd + `<p style="margin-top:0">Choose what Coach may read from <b>${esc(S.epicSys)}</b>. It’s read-only: Coach can’t change your record, and you can disconnect at any time.</p>
+  if (st === 2) return hd + `<p style="margin-top:0">Choose what BAM! may read from <b>${esc(S.epicSys)}</b>. It’s read-only: BAM! can’t change your record, and you can disconnect at any time.</p>
     <div class="consent">${EPIC_CATS.map(([k,l]) => `<label><input type="checkbox" data-ecat="${k}" ${cats.includes(k)?'checked':''}><span>${esc(l)}</span></label>`).join('')}</div>
     <p class="mute">Your record is used only to coach you. It isn’t shared or sold, and only a short summary is sent to the AI.</p>
     <button class="btn med" data-estep="3" ${cats.length ? '' : 'disabled'}>${S.epic ? 'Save' : 'Continue to MyChart sign-in'}</button>`;
-  return hd + `<div class="card" style="text-align:center"><div style="font-size:40px">🔐</div><h3>MyChart sign-in</h3><p class="mute" style="margin:0">In the real app, ${esc(S.epicSys)}’s own MyChart page opens here. You sign in there, and Coach never sees your password. Epic then sends back only what you agreed to share.</p></div>
+  return hd + `<div class="card" style="text-align:center"><div style="font-size:40px">🔐</div><h3>MyChart sign-in</h3><p class="mute" style="margin:0">In the real app, ${esc(S.epicSys)}’s own MyChart page opens here. You sign in there, and BAM! never sees your password. Epic then sends back only what you agreed to share.</p></div>
     <p class="mute">This demo can’t reach a real hospital, so it loads a made-up sample record for Alex instead.</p>
     <button class="btn med" id="epicGo" ${busy?'disabled':''}>${spin('Sign in (load sample record)')}</button>`;
 }
@@ -878,7 +880,7 @@ function bannerHTML(){
   const n = S.nudge; if (!n) return '';
   const moodBtns = n.kind.includes('mood') ? `<div class="nq">${QUICK.map(([e,w]) => `<button data-nq="${w}" aria-label="${w}">${e}</button>`).join('')}</div>` : '';
   const mealBtn = n.kind.includes('meal') ? `<button class="nb" data-nmeal>📸 Snap ${esc(n.slot)}</button>` : '';
-  return `<div class="banner" role="status"><div class="bh">${avo('happy', 22)}<b>Coach</b><span>${esc(n.t || 'now')}</span><button data-nclose aria-label="Dismiss">×</button></div>
+  return `<div class="banner" role="status"><div class="bh">${avo('happy', 22)}<b>BAM!</b><span>${esc(n.t || 'now')}</span><button data-nclose aria-label="Dismiss">×</button></div>
   <div class="bt">${esc(n.title)}</div><div class="bb">${esc(n.body)}</div>${moodBtns}<div class="row" style="margin-top:6px">${mealBtn}${n.kind.includes('meal') ? '<button class="nb ghost" data-nlater>Later</button>' : ''}</div></div>`;
 }
 function renderNudges(){

@@ -16,7 +16,7 @@ In the Garmin Connect app, the user turns on sharing with **Apple Health** (iPho
 ## 2. Directly from Garmin (full data, needs Garmin's approval)
 
 This uses Garmin's **Health API** from the Garmin Connect Developer Program. The user taps
-"Connect Garmin", signs in on Garmin's own page (Coach never sees the password), and Garmin then
+"Connect Garmin", signs in on Garmin's own page (BAM! never sees the password), and Garmin then
 sends their daily summaries to the server: steps, resting heart rate, sleep and sleep score,
 overnight HRV, stress and Body Battery. The code is in `healthbench/garmin.py`, with endpoints in
 `healthbench/server.py`. It stays switched off until the settings below are filled in.
