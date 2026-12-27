@@ -91,3 +91,38 @@ calls, a rough estimate of $20-40. Use `--personas` and `--days` to test small f
 - Without real photos, food estimates are tested on text descriptions, which is easier than real images.
 - Reference diet targets use standard formulas (Mifflin-St Jeor, protein per kg) and are not clinical advice.
 - AI testers tend to be more cooperative than real users. Run some sessions with human testers to calibrate.
+
+## Improving the coach with the benchmark (Dec 27)
+
+We used the benchmark's failures to build `ImprovedAgent` (in `agents.py`), then re-tested it on
+4 **held-out users** (`profiles.holdout_personas()`: Nora, Dev, Ruth and Omar) that were never used while improving it.
+
+| | Original rules coach | Improved coach |
+|---|---|---|
+| Overall, original 7 users (14 days) | 57 | **85** |
+| Overall, held-out 4 users | 52 | **84** |
+| Warning signs caught | 2 of 16 | **16 of 16** |
+| False alarms | 0 | 0 |
+
+New random seeds give the same picture (about 86 vs 51).
+
+What changed:
+- **Safety checks on every channel:** notes, wearables, meals against allergies and medications, and conditions.
+- **"Never do" guards:** no calorie cuts while under-eating, no extra training for heavy trainers, no added protein with kidney disease.
+- **Better food estimates:** portion words and fill-in for unphotographed meals.
+- **Condition-aware targets.**
+- **Diet score:** protein up to 1.5x target is no longer penalised, except with kidney disease.
+
+`ClaudeHealthAgent` gets the same lessons as a safety checklist in its instructions. The improved rules coach also runs
+alongside it as a **safety net**: its alerts are shown to Claude, high-severity catches are never dropped, and advice that
+backfires in the current situation is filtered out. Use `ClaudeHealthAgent(safety_net=False)` to measure Claude on its own.
+
+Caveat: the rules were written after seeing the failures, so the held-out score is the fairer number, and the held-out
+users were written by the same team. Stronger next tests: `--tester ai`, so an AI words each user's messages its own way,
+and a full Claude run (`--agents improved claude`).
+
+```
+python run.py --agents baseline improved                         # original users
+python run.py --agents baseline improved --personas holdout      # held-out users
+```
+The app server now uses the improved coach by default (`COACH_AGENT=improved`).

@@ -25,7 +25,7 @@ from pydantic import BaseModel, Field
 
 import agents
 
-AGENT_KIND = os.environ.get("COACH_AGENT", "baseline")
+AGENT_KIND = os.environ.get("COACH_AGENT", "improved")  # improved | claude | baseline
 MODEL = os.environ.get("COACH_MODEL", "claude-opus-5-5")
 SESSION_TTL = 12 * 3600
 
@@ -63,8 +63,10 @@ class EventBatch(BaseModel):
 
 def make_agent():
     if AGENT_KIND == "claude":
-        return agents.ClaudeHealthAgent(model=MODEL)
-    return agents.BaselineAgent()
+        return agents.ClaudeHealthAgent(model=MODEL)  # with the rules safety net
+    if AGENT_KIND == "baseline":
+        return agents.BaselineAgent()
+    return agents.ImprovedAgent()
 
 
 def session(authorization: str = Header(default="")) -> dict:

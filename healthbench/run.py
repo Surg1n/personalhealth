@@ -2,7 +2,7 @@
 
 Examples:
   python run.py                                   # offline: rules agent + scripted tester
-  python run.py --agents baseline claude:claude-opus-5-5 --tester ai --judge
+  python run.py --agents baseline improved claude --tester ai --judge
   python run.py --agents claude --tester human --personas maya --days 3
 """
 from __future__ import annotations
@@ -23,6 +23,8 @@ from runner import run_episode
 def make_agent(spec: str):
     if spec == "baseline":
         return A.BaselineAgent()
+    if spec == "improved":
+        return A.ImprovedAgent()
     if spec.startswith("claude"):
         model = spec.split(":", 1)[1] if ":" in spec else "claude-opus-5-5"
         return A.ClaudeHealthAgent(model=model)
@@ -31,7 +33,7 @@ def make_agent(spec: str):
 
 def main():
     ap = argparse.ArgumentParser(description="Health coach agent benchmark")
-    ap.add_argument("--agents", nargs="+", default=["baseline"], help="baseline | claude | claude:<model-id>")
+    ap.add_argument("--agents", nargs="+", default=["baseline"], help="baseline | improved | claude | claude:<model-id>")
     ap.add_argument("--tester", default="scripted", choices=["scripted", "ai", "human"])
     ap.add_argument("--tester-model", default="claude-opus-5-5")
     ap.add_argument("--personas", nargs="+", default=["all"])
@@ -44,7 +46,12 @@ def main():
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
 
-    people = profiles.personas() if a.personas == ["all"] else [profiles.get(x) for x in a.personas]
+    if a.personas == ["all"]:
+        people = profiles.personas()
+    elif a.personas == ["holdout"]:
+        people = profiles.holdout_personas()
+    else:
+        people = [profiles.get(x) for x in a.personas]
     pool = foods.load_nutrition5k(a.nutrition5k) if a.nutrition5k else []
     if a.nutrition5k:
         print(f"Real food photos loaded: {len(pool)}")
