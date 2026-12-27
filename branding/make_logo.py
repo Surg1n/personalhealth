@@ -192,16 +192,23 @@ def png_badge(size, with_bg=True, k=1.0, mono=None):
 
 def write_pngs():
     png_badge(1024).save(HERE / "bam-icon-1024.png")
-    # wordmark PNG
-    icon = png_badge(512)
-    wm = Image.new("RGBA", (1350, 512), (0, 0, 0, 0))
-    wm.alpha_composite(icon, (0, 0))
+    # wordmark: same layout and size as bam-wordmark.svg (2700 x 1024)
+    wm = Image.new("RGBA", (2700, 1024), (0, 0, 0, 0))
+    wm.alpha_composite(png_badge(1024), (0, 0))
     dr = ImageDraw.Draw(wm)
-    big = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 170)
-    small = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 60)
-    dr.text((552, 70), "BAM!", font=big, fill=_hex(INK))
-    dr.text((560, 300), "Set goals. Live results.", font=small, fill=_hex(PINK))
+    big = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 300)
+    small = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 118)
+    x = 1104
+    for ch in "BAM!":  # letter-spacing -8, as in the SVG
+        dr.text((x, 470), ch, font=big, fill=_hex(INK), anchor="ls")
+        x += dr.textlength(ch, font=big) - 8
+    dr.text((1112, 660), "Set goals. Live results.", font=small, fill=_hex(PINK), anchor="ls")
+    box = wm.getbbox()
+    wm = wm.crop((0, 0, min(2700, box[2] + 40), 1024))
     wm.save(HERE / "bam-wordmark.png")
+    white = Image.new("RGB", wm.size, (255, 255, 255))
+    white.paste(wm, mask=wm.split()[3])
+    white.save(HERE / "bam-wordmark.jpg", quality=95)
 
     # phone app icons (Expo): iOS icon must be square with no transparency, so no rounded corners
     full = png_badge(1024)
