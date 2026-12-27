@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from '../lib/theme';
-import type { Profile } from '../lib/types';
+import type { GoalPlan, Profile } from '../lib/types';
+import { GoalPicker, PRESETS, goalText, today } from './GoalPicker';
 import { Button, Card, Chip, ErrorText, H2, P } from './ui';
 
-export const GOALS = ['Sleep better', 'More activity', 'Emotional well-being', 'Lose body fat', 'Lose weight',
-  'Build muscle', 'Improve a fitness metric', 'Lower blood pressure', 'Manage blood sugar'];
 
 const list = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean);
 
@@ -15,27 +14,29 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: { initial: Profi
   const [height, setHeight] = useState(initial ? String(initial.height_cm) : '');
   const [weight, setWeight] = useState(initial ? String(initial.weight_kg) : '');
   const [bodyFat, setBodyFat] = useState(initial?.body_fat_pct ? String(initial.body_fat_pct) : '');
-  const presetGoals = (initial?.goals ?? []).filter((g) => GOALS.includes(g));
-  const [goals, setGoals] = useState<string[]>(presetGoals);
-  const [details, setDetails] = useState((initial?.goals ?? []).filter((g) => !GOALS.includes(g)).join(', '));
+  // Older profiles only have goal text: turn each line into a plan so nothing is lost.
+  const [plans, setPlans] = useState<GoalPlan[]>(initial?.goal_plans ??
+    (initial?.goals ?? []).map((g, i) => {
+      const p = PRESETS.find((x) => g.startsWith(x.label));
+      return { id: `old${i}`, kind: p?.kind ?? 'custom', label: p?.label ?? g, target: '', days: 91, start: today() };
+    }));
   const [conditions, setConditions] = useState((initial?.conditions ?? []).join(', '));
   const [meds, setMeds] = useState((initial?.medications ?? []).join(', '));
   const [allergies, setAllergies] = useState((initial?.allergies ?? []).join(', '));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const toggle = (g: string) => setGoals((cur) => (cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g]));
 
   async function submit() {
     const p: Profile = {
       age: Number(age), sex, height_cm: Number(height), weight_kg: Number(weight),
       body_fat_pct: bodyFat ? Number(bodyFat) : null,
-      goals: [...goals, ...list(details)], conditions: list(conditions), medications: list(meds), allergies: list(allergies),
+      goals: plans.filter((g) => g.label.trim()).map(goalText), goal_plans: plans.filter((g) => g.label.trim()), conditions: list(conditions), medications: list(meds), allergies: list(allergies),
     };
     if (!(p.age >= 13 && p.age <= 110)) return setError('Enter an age between 13 and 110.');
     if (!(p.height_cm > 100 && p.height_cm < 250)) return setError('Enter your height in centimeters.');
     if (!(p.weight_kg > 25 && p.weight_kg < 350)) return setError('Enter your weight in kilograms.');
-    if (!p.goals.length) return setError('Pick at least one thing to work on.');
+    if (!p.goals.length) return setError('Pick at least one goal (and describe any goal of your own).');
     setError(null);
     setSaving(true);
     try {
@@ -49,8 +50,8 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: { initial: Profi
     <View style={{ gap: 12 }}>
       <Card>
         <H2>What do you want to work on?</H2>
-        <View style={s.chips}>{GOALS.map((g) => <Chip key={g} label={g} selected={goals.includes(g)} onPress={() => toggle(g)} />)}</View>
-        <Field label="Specific targets (optional)" value={details} onChange={setDetails} placeholder="e.g. 22% body fat, 10k in under 50 min" />
+        <P muted>Tap to choose. Give each goal a target and a deadline, from 2 weeks to 2 years.</P>
+        <GoalPicker plans={plans} onChange={setPlans} />
       </Card>
       <Card>
         <H2>About you</H2>

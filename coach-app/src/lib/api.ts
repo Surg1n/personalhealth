@@ -19,7 +19,8 @@ export class CoachApi {
   }
 
   async startSession(profile: Profile): Promise<string> {
-    const r = await this.post<{ token: string }>('/session', profile);
+    const { goal_plans: _plans, ...minimal } = profile; // the server only needs the goal text
+    const r = await this.post<{ token: string }>('/session', minimal);
     this.token = r.token;
     return r.token;
   }

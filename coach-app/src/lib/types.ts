@@ -4,10 +4,20 @@ export type Profile = {
   height_cm: number;
   weight_kg: number;
   body_fat_pct?: number | null;
-  goals: string[];
+  goals: string[]; // human-readable, sent to the coach
+  goal_plans?: GoalPlan[]; // structured, kept on the phone
   conditions: string[];
   medications: string[];
   allergies: string[];
+};
+
+export type GoalPlan = {
+  id: string;
+  kind: 'sleep' | 'eat' | 'weight' | 'fit' | 'healthspan' | 'custom';
+  label: string;
+  target: string; // e.g. "7.5 h a night", "-5 kg"
+  days: number; // 14 to 730
+  start: string; // YYYY-MM-DD
 };
 
 export type Settings = {
