@@ -347,6 +347,7 @@ INTERACTIONS = [  # (medication words, food words, explanation)
     (["metronidazole"], ["beer", "wine", "alcohol"], "alcohol with metronidazole causes severe reactions"),
 ]
 import re as _re
+
 # Hand-size protein: one palm without fingers (about a deck of cards, ~3-4 oz cooked) -> (protein g, kcal)
 PALM = {"chicken": (26, 140), "fish": (22, 130), "meat": (23, 210), "eggs": (12, 150), "tofu": (13, 120),
         "beans": (8, 120), "dairy": (12, 90), "none": (0, 0)}
@@ -511,7 +512,7 @@ class ImprovedAgent(BaselineAgent):
 
     # ---------- advice ----------
     def _recommend(self, intake, tg):
-        recs, last = [], self.days[-1] if self.days else {}
+        recs: list = []
         sleep = self.sync.get("sleep_hours", 7)
         heavy = sum(d["workout"] for d in self.days[-7:]) >= 5  # already training most days: never add more
         overtrain = heavy or self.day_no - self.raised.get("overtraining", -99) <= 3

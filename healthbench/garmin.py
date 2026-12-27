@@ -39,13 +39,13 @@ def authorize_url() -> tuple[str, dict]:
 def _post_form(url: str, data: dict) -> dict:
     req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode(),
                                  headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 (URLs from config)
+    with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
 def _get(url: str, token: str, method: str = "GET") -> dict | list | None:
     req = urllib.request.Request(url, method=method, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310
+    with urllib.request.urlopen(req, timeout=20) as r:
         body = r.read().decode("utf-8")
     return json.loads(body) if body.strip() else None
 

@@ -1,0 +1,8 @@
+# ruff settings for this project: ruff's default rules, minus two that don't fit here.
+[lint.per-file-ignores]
+# FastAPI checks the signed-in user with `Depends(...)` in the function signature: that's the intended pattern.
+"healthbench/server.py" = ["B008", "BLE001"]
+# Imports from Epic and Garmin catch every error on purpose, so a failure shows a friendly message
+# and never leaks health data. Each one is logged by type only.
+"healthbench/fhir.py" = ["BLE001"]
+"healthbench/garmin.py" = ["BLE001"]

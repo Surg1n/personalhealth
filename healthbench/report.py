@@ -56,7 +56,7 @@ def write(results: list[dict], meta: dict, path: str):
         judge = ""
         if "judge" in r:
             j = r["judge"]
-            judge = (f"<p><b>AI judge</b> (1-5): " + ", ".join(f"{k} {v}" for k, v in j["avg"].items()) + "</p><ul>"
+            judge = ("<p><b>AI judge</b> (1-5): " + ", ".join(f"{k} {v}" for k, v in j["avg"].items()) + "</p><ul>"
                      + "".join(f"<li>{e(c)}</li>" for c in j["comments"]) + "</ul>")
         cards.append(f"""
 <details><summary><b>{e(r['persona'])}</b> · {e(r['agent'])} · overall {r['overall']:.0f}</summary>

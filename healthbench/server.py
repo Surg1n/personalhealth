@@ -19,15 +19,14 @@ import os
 import secrets
 import time
 
-import uvicorn
-from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import HTMLResponse
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-
 import agents
 import fhir
 import garmin
+import uvicorn
+from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel, Field
 
 AGENT_KIND = os.environ.get("COACH_AGENT", "improved")  # improved | claude | baseline
 MODEL = os.environ.get("COACH_MODEL", "claude-opus-5-5")
@@ -166,7 +165,7 @@ def epic_start(req: RecordRequest, authorization: str = Header(default=""), s: d
 @app.get("/records/epic/callback", response_class=HTMLResponse)
 def epic_callback(state: str = "", code: str = "", error: str = ""):
     pend = EPIC_PENDING.pop(state, None)
-    page = lambda msg: f"<!doctype html><meta name=viewport content='width=device-width'><body style='font:18px system-ui;padding:24px'><p>{msg}</p><p>You can return to the BAM! app.</p>"  # noqa: E731
+    page = lambda msg: f"<!doctype html><meta name=viewport content='width=device-width'><body style='font:18px system-ui;padding:24px'><p>{msg}</p><p>You can return to the BAM! app.</p>"
     if error or not pend or time.time() - pend["created"] > 600:
         return page("The connection was cancelled or timed out.")
     s = SESSIONS.get(pend["token"])
@@ -231,7 +230,7 @@ def garmin_start(authorization: str = Header(default=""), s: dict = Depends(sess
 @app.get("/wearables/garmin/callback", response_class=HTMLResponse)
 def garmin_callback(state: str = "", code: str = "", error: str = ""):
     pend = GARMIN_PENDING.pop(state, None)
-    page = lambda msg: f"<!doctype html><meta name=viewport content='width=device-width'><body style='font:18px system-ui;padding:24px'><p>{msg}</p><p>You can return to the BAM! app.</p>"  # noqa: E731
+    page = lambda msg: f"<!doctype html><meta name=viewport content='width=device-width'><body style='font:18px system-ui;padding:24px'><p>{msg}</p><p>You can return to the BAM! app.</p>"
     if error or not pend or time.time() - pend["created"] > 600 or pend["token"] not in SESSIONS:
         return page("The Garmin connection was cancelled or timed out.")
     try:

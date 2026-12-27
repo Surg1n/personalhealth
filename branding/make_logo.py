@@ -68,13 +68,13 @@ def sparkle(cx, cy, r):
 
 def design(k=1.0, cx=512, cy=512):
     """Everything inside the badge, scaled by k around (cx, cy)."""
-    s = lambda pts: [(cx + (x - 512) * k, cy + (y - 512) * k) for x, y in pts]  # noqa: E731
+    s = lambda pts: [(cx + (x - 512) * k, cy + (y - 512) * k) for x, y in pts]
     word = [s(l) for l in place(letters(), 2.5, 512, 440, -8)]
     line = [(262, 790), (405, 738), (520, 772), (690, 676)]
     (x1, y1), (x2, y2) = line[-2], line[-1]
     ang = math.atan2(y2 - y1, x2 - x1)
     tip = (x2 + 62 * math.cos(ang), y2 + 62 * math.sin(ang))
-    side = lambda a: (x2 + 44 * math.cos(ang + a), y2 + 44 * math.sin(ang + a))  # noqa: E731
+    side = lambda a: (x2 + 44 * math.cos(ang + a), y2 + 44 * math.sin(ang + a))
     arrow = s(line)
     head = s([tip, side(math.pi / 2), side(-math.pi / 2)])
     return {
@@ -103,7 +103,7 @@ def svg_badge(d, with_bg=True, size=1024):
     parts += [f'<polygon points="{_pts(p)}" fill="{WHITE}" opacity=".9"/>' for p in d["sparks"]]
     parts.append(f'<polygon points="{_pts(d["burst"])}" fill="{INK}" transform="translate({sx},{sy})" opacity=".35"/>')
     parts.append(f'<polygon points="{_pts(d["burst"])}" fill="{YELLOW}" stroke="{INK}" stroke-width="{o * 0.7:.1f}" stroke-linejoin="round"/>')
-    lines = lambda pts_list, color, w, extra="": "".join(  # noqa: E731
+    lines = lambda pts_list, color, w, extra="": "".join(
         f'<polyline points="{_pts(p)}" fill="none" stroke="{color}" stroke-width="{w:.1f}" stroke-linecap="round" stroke-linejoin="round"{extra}/>' for p in pts_list)
     # green arrow under the word
     parts.append(lines([d["arrow"]], INK, d["w_line"] + o))
@@ -162,12 +162,12 @@ def png_badge(size, with_bg=True, k=1.0, mono=None):
     n = size * SS
     d = design(k)
     sc = n / 1024
-    S = lambda pts: [(x * sc, y * sc) for x, y in pts]  # noqa: E731
+    S = lambda pts: [(x * sc, y * sc) for x, y in pts]
     img = _gradient(n) if with_bg else Image.new("RGBA", (n, n), (0, 0, 0, 0))
     dr = ImageDraw.Draw(img)
     col = (lambda c, a=255: _hex(mono, a)) if mono else _hex
     o, (sx, sy) = d["outline"] * sc, (d["shadow"][0] * sc, d["shadow"][1] * sc)
-    shift = lambda pts: [(x + sx, y + sy) for x, y in pts]  # noqa: E731
+    shift = lambda pts: [(x + sx, y + sy) for x, y in pts]
     if not mono:
         for p in d["sparks"]:
             dr.polygon(S(p), fill=_hex(WHITE, 230))

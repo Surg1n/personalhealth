@@ -23,7 +23,7 @@ class Meal:
     tags: set = field(default_factory=set)  # allergens / risk tags
     image_path: str | None = None           # real photo (Nutrition5k)
 
-    def scaled(self, f: float) -> "Meal":
+    def scaled(self, f: float) -> Meal:
         return Meal(self.name, self.visual, self.kcal * f, self.protein * f,
                     self.carbs * f, self.fat * f, set(self.tags), self.image_path)
 

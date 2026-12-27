@@ -51,7 +51,7 @@ VITALS = {"8480-6": "bp_systolic", "8462-4": "bp_diastolic", "8867-4": "heart_ra
 def _get_json(url: str, token: str | None = None, timeout: int = 20) -> dict:
     req = urllib.request.Request(url, headers={"Accept": "application/fhir+json, application/json",
                                                **({"Authorization": f"Bearer {token}"} if token else {})})
-    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 (https URLs from config only)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -87,7 +87,7 @@ class SmartClient:
             basic = base64.b64encode(f"{self.client_id}:{self.client_secret}".encode()).decode()
             headers["Authorization"] = f"Basic {basic}"
         req = urllib.request.Request(self.config()["token_endpoint"], data=urllib.parse.urlencode(data).encode(), headers=headers)
-        with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=20) as r:
             tok = json.loads(r.read().decode("utf-8"))
         if "access_token" not in tok or "patient" not in tok:
             raise RuntimeError("token response missing access_token or patient")
@@ -196,7 +196,7 @@ def summarize(resources: list[dict] | dict) -> dict:
 def merge_into_profile(profile: dict, summary: dict) -> dict:
     """Adds the record to the coach profile, keeping what the user typed."""
     p = dict(profile)
-    add = lambda a, b: list(dict.fromkeys([*a, *b]))  # noqa: E731
+    add = lambda a, b: list(dict.fromkeys([*a, *b]))
     p["conditions"] = add(p.get("conditions", []), summary.get("conditions", []))
     p["medications"] = add(p.get("medications", []), summary.get("medications", []))
     p["allergies"] = add(p.get("allergies", []), summary.get("allergies", []))
