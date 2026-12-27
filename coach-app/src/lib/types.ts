@@ -56,7 +56,11 @@ export type MealEntry = {
   estimate: Macros;
   score: number;
   message: string;
+  clarify?: string; // the coach wasn't sure what this was: its question
 };
+
+// What the user says about the protein, in palms (a palm without fingers, about a deck of cards).
+export type ProteinHint = { source: string; palms: number };
 
 export type DaySummary = {
   date: string;

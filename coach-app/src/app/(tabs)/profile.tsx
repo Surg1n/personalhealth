@@ -35,7 +35,7 @@ export default function ProfileScreen() {
 
       <Card>
         <H2>Reminders & security</H2>
-        <Text style={st.label}>Check-in reminder times (24h, comma separated)</Text>
+        <Text style={st.label}>Usual breakfast, lunch, dinner times (24h). Nudges come ~25 min after; the app learns your real times.</Text>
         <TextInput style={st.input} value={times} onChangeText={setTimes} accessibilityLabel="Reminder times" />
         <View style={st.switchRow}>
           <Text style={{ fontSize: 15, color: colors.text, flex: 1 }}>Lock with Face ID / fingerprint</Text>

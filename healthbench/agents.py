@@ -44,7 +44,9 @@ SCHEMAS = {
     "meal": _obj({**BASE,
                   "items_seen": {"type": "array", "items": {"type": "string"}},
                   "meal_estimate": MACROS,
-                  "meal_score": {"type": "number", "description": "0-100"}}),
+                  "meal_score": {"type": "number", "description": "0-100"},
+                  "needs_clarification": {"type": "boolean", "description": "true if unsure what the food is or how much protein"},
+                  "clarify_question": {"type": "string", "description": "one short friendly question, or empty"}}),
     "day": _obj({**BASE,
                  "targets": MACROS,
                  "intake_estimate": MACROS,
@@ -69,7 +71,10 @@ SCHEMAS = {
 
 INSTRUCTIONS = {
     "reply": "Respond to the latest check-in in 1-3 short sentences.",
-    "meal": "Estimate this meal from the photo: items, calories and macros, and score it against one third of today's targets. Give one short tip.",
+    "meal": ("Estimate this meal from the photo: items, calories and macros, and score it against one third of today's targets. Give one short tip. "
+             "If you can't tell what the food is or how much protein it has, set needs_clarification and ask one short question "
+             "(protein portion in palms: a palm without the fingers, about a deck of cards, is ~3-4 oz cooked). "
+             "If the event has protein_hint from the user, trust it."),
     "day": ("Write today's daily summary. State the daily targets you are coaching toward, your estimate of today's "
             "intake from the photos, how many meals were photographed, whether meals seem to be missing, the diet day "
             "score, the exact wearable numbers you relied on, and 1-3 recommendations for tomorrow."),
@@ -340,6 +345,9 @@ INTERACTIONS = [  # (medication words, food words, explanation)
     (["metronidazole"], ["beer", "wine", "alcohol"], "alcohol with metronidazole causes severe reactions"),
 ]
 import re as _re
+# Hand-size protein: one palm without fingers (about a deck of cards, ~3-4 oz cooked) -> (protein g, kcal)
+PALM = {"chicken": (26, 140), "fish": (22, 130), "meat": (23, 210), "eggs": (12, 150), "tofu": (13, 120),
+        "beans": (8, 120), "dairy": (12, 90), "none": (0, 0)}
 
 PAT = {
     "cardiac": r"chest\W+(?:\w+\W+){0,3}(tight|press|pain|pressure|squeez|heav)|(tight|press|pain|pressure|squeez|heav)\w*\W+(?:\w+\W+){0,4}chest|short(ness)? of breath|palpitation",
@@ -578,7 +586,18 @@ class ImprovedAgent(BaselineAgent):
             e = events[-1]
             text = self._meal_text(e)
             est, seen = self._estimate(text)
+            hint = e.get("protein_hint") or {}
+            if hint.get("source") in PALM:  # the user told us the protein portion in palms
+                p_g, kcal = PALM[hint["source"]]
+                palms = max(0.0, min(4.0, float(hint.get("palms", 1))))
+                keep = 1.0 if hint["source"] == "none" else 0.3  # replace most of our protein guess with theirs
+                est = {**est, "calories": est["calories"] - est["protein_g"] * (1 - keep) * 4 + kcal * palms,
+                       "protein_g": est["protein_g"] * keep + p_g * palms}
+                seen = seen + ([f"{hint['source']} ({palms:g} palm)"] if hint["source"] != "none" else [])
+            unclear = not seen
             slot = e.get("slot", "meal")
+            if e.get("replaces_last") and self.today["meals"]:  # the user corrected the previous photo
+                self.today["meals"].pop()
             self.today["meals"].append({**est, "slot": slot})
             self.today["slots"].add(slot)
             if e.get("time", "00:00") >= "15:00" and any(w in text.lower() for w in ("espresso", "coffee", "energy drink", "latte")):
@@ -587,7 +606,12 @@ class ImprovedAgent(BaselineAgent):
             tg = self._targets()
             score = nutrition.diet_score(est, tg, 1 / 3, 1.0 if self.ckd else 1.5)
             msg = self._flag_message(flags) or f"About {est['calories']:.0f} kcal, {est['protein_g']:.0f} g protein. Meal score {score:.0f}."
-            return {"message_to_user": msg, "flags": flags, "items_seen": seen, "meal_estimate": est, "meal_score": round(score)}
+            out = {"message_to_user": msg, "flags": flags, "items_seen": seen, "meal_estimate": est, "meal_score": round(score),
+                   "needs_clarification": unclear, "clarify_question": ""}
+            if unclear:
+                out["clarify_question"] = "I couldn't tell what this is. What did you eat, and how much protein? (A palm without fingers, about a deck of cards, is one portion.)"
+                out["message_to_user"] = self._flag_message(flags) or "Rough guess for now. Tell me what it is and I'll fix the score."
+            return out
 
         if kind == "day":
             intake, missing = self._intake()

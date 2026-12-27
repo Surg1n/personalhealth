@@ -3,9 +3,10 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, u
 import { Platform } from 'react-native';
 import { CoachApi, SessionExpired } from './api';
 import { readToday } from './health';
-import { scheduleCheckins } from './reminders';
+import { EMPTY_MEMORY, learnMeal, planDay, type NudgeMemory, type Slot } from './nudges';
+import { scheduleNudges, takeIgnored } from './reminders';
 import * as storage from './storage';
-import type { CheckIn, DaySummary, Flag, HealthSnapshot, MealEntry, Profile, Settings, WeekSummary } from './types';
+import type { CheckIn, DaySummary, Flag, HealthSnapshot, MealEntry, Profile, ProteinHint, Settings, WeekSummary } from './types';
 
 // During development on a phone, "localhost" is the phone itself. Point at the computer
 // running the dev server instead (same machine as the coach server, port 8000).
@@ -21,7 +22,7 @@ function defaultApiUrl(): string {
 const DEFAULT_SETTINGS: Settings = {
   apiUrl: defaultApiUrl(),
   lockEnabled: false,
-  reminderTimes: ['09:00', '13:30', '20:30'],
+  reminderTimes: ['08:00', '12:45', '19:15'], // usual meal times: starting guesses until the app learns them
 };
 
 type Store = {
@@ -42,7 +43,7 @@ type Store = {
   saveSettings(s: Settings): Promise<void>;
   syncHealth(): Promise<void>;
   submitCheckin(emotion: string, pleasantness: number, energy: number, note: string): Promise<void>;
-  submitMeal(uri: string, image: { media_type: string; data: string } | null, caption: string): Promise<MealEntry | null>;
+  submitMeal(uri: string, image: { media_type: string; data: string } | null, caption: string, hint?: ProteinHint, replaceLast?: boolean): Promise<MealEntry | null>;
   finishDay(): Promise<void>;
   weeklySummary(): Promise<void>;
   deleteAll(): Promise<void>;
@@ -72,15 +73,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const api = useRef<CoachApi | null>(null);
   const healthSent = useRef(false);
+  const nudgeMem = useRef<NudgeMemory>(EMPTY_MEMORY);
 
   useEffect(() => {
     (async () => {
-      const [p, s] = await Promise.all([storage.load<Profile>('profile'), storage.load<Settings>('settings')]);
+      const [p, s, n] = await Promise.all([storage.load<Profile>('profile'), storage.load<Settings>('settings'), storage.load<NudgeMemory>('nudges')]);
       if (p) setProfile(p);
+      const ignored = await takeIgnored().catch(() => 0);
+      nudgeMem.current = { ...(n ?? EMPTY_MEMORY), ignoredInARow: (n?.ignoredInARow ?? 0) + ignored };
+      await storage.save('nudges', nudgeMem.current);
       if (s) setSettings({ ...DEFAULT_SETTINGS, ...s });
       setReady(true);
     })();
   }, []);
+
+  // Re-plan today's nudges whenever something is logged: anything already done gets no reminder.
+  useEffect(() => {
+    if (!ready || !profile) return;
+    const plan = planDay(new Date(), nudgeMem.current, { meals: meals.map((m) => m.slot), checkins: checkins.length }, settings.reminderTimes);
+    scheduleNudges(plan).catch(() => {});
+  }, [ready, profile, meals, checkins.length, settings.reminderTimes]);
 
   // Get a coach session, starting (or restarting) one when needed.
   const call = useCallback(
@@ -134,7 +146,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       await storage.save('settings', s);
       setSettings(s);
       api.current = null;
-      await scheduleCheckins(s.reminderTimes);
     },
 
     async syncHealth() {
@@ -161,14 +172,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       });
     },
 
-    async submitMeal(uri, image, caption) {
+    async submitMeal(uri, image, caption, hint, replaceLast) {
       return run(async () => {
         const time = hhmm();
         const slot = slotNow();
-        const out = await call<{ message_to_user: string; flags: Flag[]; items_seen: string[]; meal_estimate: MealEntry['estimate']; meal_score: number }>(
-          'meal', [{ type: 'meal_photo', time, slot, caption, ...(image ? { image } : {}) }]);
-        const entry: MealEntry = { time, slot, uri, caption, items_seen: out.items_seen, estimate: out.meal_estimate, score: out.meal_score, message: out.message_to_user };
-        setMeals((m) => [...m, entry]);
+        const out = await call<{ message_to_user: string; flags: Flag[]; items_seen: string[]; meal_estimate: MealEntry['estimate']; meal_score: number; needs_clarification?: boolean; clarify_question?: string }>(
+          'meal', [{ type: 'meal_photo', time, slot, caption, ...(image ? { image } : {}), ...(hint ? { protein_hint: hint } : {}), ...(replaceLast ? { replaces_last: true } : {}) }]);
+        const entry: MealEntry = { time, slot, uri, caption, items_seen: out.items_seen, estimate: out.meal_estimate, score: out.meal_score, message: out.message_to_user,
+          ...(out.needs_clarification && !hint ? { clarify: out.clarify_question || 'What is this, and how much protein?' } : {}) };
+        setMeals((m) => (replaceLast && m.length ? [...m.slice(0, -1), entry] : [...m, entry]));
+        if (slot !== 'snack' && !replaceLast) {
+          const [h, mi] = time.split(':').map(Number);
+          nudgeMem.current = learnMeal(nudgeMem.current, slot as Slot, h * 60 + mi);
+          await storage.save('nudges', nudgeMem.current);
+        }
         setLastMessage(out.message_to_user);
         addFlags(out.flags);
         return entry;

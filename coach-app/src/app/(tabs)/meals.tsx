@@ -2,10 +2,11 @@ import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
 import { Image, Platform, StyleSheet, TextInput, View } from 'react-native';
 import { FlagBanner } from '../../components/FlagBanner';
+import { ProteinClarify } from '../../components/ProteinClarify';
 import { Button, Card, ErrorText, H1, H2, P, Screen, Stat } from '../../components/ui';
 import { useStore } from '../../lib/store';
 import { colors } from '../../lib/theme';
-import type { MealEntry } from '../../lib/types';
+import type { MealEntry, ProteinHint } from '../../lib/types';
 
 type Picked = { uri: string; image: { media_type: string; data: string } | null };
 
@@ -54,12 +55,18 @@ export default function Meals() {
     }
   }
 
+  async function clarify(food: string, hint: ProteinHint | undefined) {
+    if (!result) return;
+    const entry = await s.submitMeal(result.uri, null, food, hint, true);
+    if (entry) setResult(entry);
+  }
+
   const totals = s.meals.reduce((t, m) => ({ kcal: t.kcal + m.estimate.calories, p: t.p + m.estimate.protein_g }), { kcal: 0, p: 0 });
 
   return (
     <Screen>
       <H1>Log a meal</H1>
-      <P muted>Snap every meal and snack, at least 3 a day. Your coach estimates calories and macros and scores it against your targets.</P>
+      <P muted>Snap it, get a score. 3 a day 📸</P>
 
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <View style={{ flex: 1 }}><Button title="Take photo" onPress={takePhoto} /></View>
@@ -78,6 +85,9 @@ export default function Meals() {
       )}
       <ErrorText error={s.error} />
 
+      {result?.clarify && (
+        <ProteinClarify question={result.clarify} busy={s.busy} onSubmit={clarify} onSkip={() => setResult({ ...result, clarify: undefined })} />
+      )}
       {result && (
         <>
           <FlagBanner flags={s.flags} />

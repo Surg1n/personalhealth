@@ -8,17 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#12112b);--ink:light-dark(#1b1a3a,#eeedf8);--mute:light-dark(#5d5b7a,#a9a7c6);
---band:#25226b;--band2:#1a1850;--acc:#ff6b4a;--acc2:light-dark(#d9452a,#ff8a6e);
+--band:#7c3aed;--band2:#6d28d9;--acc:#ff6b4a;--acc2:light-dark(#d9452a,#ff8a6e);
 --card:light-dark(#f6f5fb,#1d1b40);--line:light-dark(#e3e1ef,#2f2c5c);--phone:light-dark(#fbfaff,#17153a);
 --ok:light-dark(#1f7a5a,#5fd3a6);--warn:light-dark(#9a5b00,#ffc56b);--bad:light-dark(#b3261e,#ff8a80);
 --badbg:light-dark(#fdecea,#3a1b25);--warnbg:light-dark(#fff4e0,#3a2e17);
 --c-emo:light-dark(#e0467c,#ff7aa8);--c-phys:light-dark(#e8701f,#ffa05c);--c-sleep:light-dark(#5145d6,#9a90ff);--c-nut:light-dark(#178f5d,#4fd69a);--c-med:light-dark(#0b8fb0,#4cc9e8);
---grad:linear-gradient(120deg,#2b1f7a 0%,#5b2ea6 42%,#c2417c 78%,#ff7a59 100%)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--grad:linear-gradient(120deg,#7c3aed 0%,#db2777 55%,#f97316 100%);
+--hit:#16a34a;--miss:#ef4444;--goal:#7c3aed;--trend:#2563eb;--lineSoft:#c7cbe0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(900px 500px at 90% 30%,#fde68a55,transparent 60%),radial-gradient(800px 600px at 0% 80%,#a7f3d055,transparent 60%),#fffdf8;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -26,19 +27,19 @@ pre{overflow-x:auto;margin:0;white-space:pre-wrap;word-break:break-word;font:12.
 header{background:var(--grad);color:#fff;padding:28px 20px 120px}
 header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,4.5vw,50px);line-height:1.05;margin:0;font-weight:800}
-header p{margin:8px 0 0;max-width:640px;color:#d8d6ff;font-size:17px}
-.engine{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#d8d6ff}
+header p{margin:8px 0 0;max-width:640px;color:#fff;font-size:18px;opacity:.95}
+.engine{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#fff}
 .seg{display:inline-flex;background:#0003;border-radius:999px;padding:4px}
 .seg button{border:0;background:none;color:#fff;padding:9px 16px;border-radius:999px;min-height:40px;font-weight:600}
 .seg button[aria-pressed=true]{background:#fff;color:var(--band)}
 #engNote{max-width:320px}
 main{max-width:1240px;margin:-96px auto 0;padding:0 16px 40px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.phone{background:#0d0c22;border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px #0006;max-width:400px;width:100%;margin:0 auto;position:sticky;top:12px}
+.phone{background:linear-gradient(160deg,#f97316,#db2777 50%,#7c3aed);border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px #0006;max-width:400px;width:100%;margin:0 auto;position:sticky;top:12px}
 @media(max-width:900px){.phone{position:static}}
-.screen{background:linear-gradient(180deg,light-dark(#f3efff,#1f1a4a) 0,var(--phone) 220px);border-radius:34px;height:min(780px,calc(100vh - 40px));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.screen{position:relative;background:linear-gradient(180deg,#fff0f6 0,#f5f3ff 260px,#fffdf8 600px);border-radius:34px;height:min(780px,calc(100vh - 40px));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
 .status{display:flex;justify-content:space-between;padding:10px 26px 4px;font-size:13px;font-weight:700}
-.notch{width:110px;height:26px;background:#0d0c22;border-radius:0 0 16px 16px;margin:-10px auto 0}
+.notch{width:110px;height:26px;background:#b8237a;border-radius:0 0 16px 16px;margin:-10px auto 0}
 .view{flex:1;overflow-y:auto;padding:8px 16px 16px}
 nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--phone)}
 nav.tabs button{border:0;background:none;padding:8px 0 14px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
@@ -47,9 +48,9 @@ nav.tabs button[aria-current=true]{color:var(--acc2);font-weight:700}
 nav.tabs button[aria-current=true] svg{stroke:url(#tabgrad)}
 h2{font-size:24px;line-height:1.15;margin:8px 0 12px}
 h3{font-size:17px;margin:0 0 6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card{background:#fff;border:1px solid #efe9fb;box-shadow:0 8px 20px -14px #7c3aed55;border-radius:18px;padding:14px;margin-bottom:12px}
 .mute{color:var(--mute);font-size:14px}
-.btn{border:0;border-radius:14px;padding:12px 16px;min-height:46px;font-weight:700;background:linear-gradient(120deg,#3a2a9a,#6a35b8);color:#fff;width:100%}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:46px;font-weight:700;background:linear-gradient(120deg,#7c3aed,#4f46e5);box-shadow:0 6px 14px -8px #7c3aed;color:#fff;width:100%}
 :root[data-theme=dark] .btn,.btn{}
 .btn.acc{background:linear-gradient(120deg,#ff7a59,#e0467c);color:#fff}
 .btn.med{background:linear-gradient(120deg,#0b8fb0,#178f5d);color:#fff}
@@ -91,7 +92,7 @@ h3{font-size:17px;margin:0 0 6px}
 .quad{border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 .q0{background:#ffd9d2}.q1{background:#ffefb0}.q2{background:#d4e4ff}.q3{background:#d6f1e2}
 .quad button{border:1.5px solid #0002;background:#fff9;color:#1b1a3a;border-radius:999px;padding:6px 10px;font-size:13.5px;min-height:36px}
-.quad button[aria-pressed=true]{background:#1b1a3a;color:#fff;border-color:#1b1a3a}
+.quad button[aria-pressed=true]{background:#7c3aed;color:#fff;border-color:#7c3aed}
 .axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:-4px 2px 10px}
 textarea,input[type=text]{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;font-size:16px}
 textarea{min-height:70px;resize:vertical}
@@ -112,10 +113,9 @@ textarea{min-height:70px;resize:vertical}
 .meal svg,.meal img{width:100%;aspect-ratio:1;display:block;border-radius:10px;object-fit:cover;margin-bottom:4px}
 .upload{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line);border-radius:14px;padding:12px;font-weight:600;cursor:pointer;min-height:46px;margin-bottom:10px}
 .upload input{position:absolute;opacity:0;width:1px;height:1px}
-.bar{height:8px;background:var(--line);border-radius:4px;position:relative;margin:3px 0 9px}
-.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--band)}
-:root[data-theme=dark] .bar i{background:#8f8cff}
-.bar i.over{background:var(--acc)}
+.bar{height:10px;background:#eceaf5;border-radius:5px;position:relative;margin:3px 0 9px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--hit)}
+.bar i.over{background:var(--miss)}
 .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);text-decoration:none}
 .mrow{display:flex;justify-content:space-between;font-size:13.5px}
 .score{font-size:42px;font-weight:800;line-height:1}
@@ -169,13 +169,55 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .hit{color:var(--ok);font-weight:700}
 .scroll{overflow-x:auto}
 footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:14px}
+
+.avo{flex:0 0 auto;filter:drop-shadow(0 4px 4px #0002)}
+.hero{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.bubble{position:relative;background:#fff;border:2px solid #f0abfc;border-radius:18px;padding:8px 12px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 6px 14px -10px #db2777}
+.bubble:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#f0abfc;border-left:0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.quick button{border:0;border-radius:16px;padding:8px 0 6px;font-size:26px;line-height:1.1;background:#fff;box-shadow:0 6px 14px -10px #7c3aed;display:flex;flex-direction:column;align-items:center}
+.quick button span{font-size:11.5px;font-weight:700;color:var(--mute)}
+.quick button:nth-child(1){background:#fef3c7}.quick button:nth-child(2){background:#d1fae5}.quick button:nth-child(3){background:#e0e7ff}.quick button:nth-child(4){background:#ffe4e6}
+.pills{display:flex;gap:8px;margin:0 0 12px}.pills div{flex:1;border-radius:16px;padding:8px;text-align:center;color:#fff;font-size:12px;font-weight:700}
+.pills b{display:block;font-size:22px}
+.pills .p1{background:linear-gradient(140deg,#f472b6,#db2777)}.pills .p2{background:linear-gradient(140deg,#fb923c,#ea580c)}.pills .p3{background:linear-gradient(140deg,#facc15,#ca8a04)}
+#banner{position:absolute;left:10px;right:10px;top:34px;z-index:5;pointer-events:none}
+.banner{pointer-events:auto;background:#ffffffee;backdrop-filter:blur(10px);border-radius:20px;padding:10px 12px;box-shadow:0 14px 30px -10px #0005;animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+.bh{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}.bh b{color:var(--ink)}.bh span{margin-left:auto}
+.bh button{border:0;background:none;font-size:18px;line-height:1;padding:0 4px;color:var(--mute)}
+.bt{font-weight:800;margin-top:2px}.bb{font-size:14px}
+.nq{display:flex;gap:6px;margin-top:6px}.nq button{flex:1;border:0;border-radius:12px;background:#f5f3ff;font-size:22px;padding:4px 0}
+.nb{border:0;border-radius:12px;background:var(--grad);color:#fff;font-weight:700;padding:8px;font-size:14px}.nb.ghost{background:#f1f0f7;color:var(--ink);flex:0 0 auto}
+.nhero{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.tl{border-left:4px solid #e9d5ff;margin:0 0 0 8px;padding-left:12px}
+.tli{display:flex;gap:10px;align-items:baseline;padding:6px 0;position:relative}
+.tli:before{content:"";position:absolute;left:-20px;top:12px;width:12px;height:12px;border-radius:50%;background:#e9d5ff}
+.tli.sent:before{background:#16a34a}.tli.skip:before{background:#facc15}
+.tli b{flex:0 0 64px;font-size:14px}.tli span{flex:1}.tli em{font-size:12.5px;color:var(--mute);font-style:normal}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc{border-radius:16px;padding:10px;background:#fff;box-shadow:0 8px 18px -14px #7c3aed}.pc span{font-size:24px;display:block}.pc b{display:block;font-size:14px}.pc small{color:var(--mute);font-size:12.5px;line-height:1.3;display:block}
+.pc:nth-child(4n+1){background:#fef3c7}.pc:nth-child(4n+2){background:#dbeafe}.pc:nth-child(4n+3){background:#fce7f3}.pc:nth-child(4n+4){background:#dcfce7}
+.cblk{margin-top:12px}.chd{display:flex;align-items:center;gap:6px;font-size:14.5px}.chd b{margin-right:auto}
+.tchip{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;color:#fff}.tchip.up{background:var(--hit)}.tchip.down{background:var(--miss)}
+.hits{font-size:12px;font-weight:700;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.legend i.dash{height:0;border-top:2.5px dashed var(--goal);border-radius:0;vertical-align:3px}
+.mchart .gl{fill:var(--goal);font-weight:800}
+.clar{border:2px solid #c4b5fd;background:linear-gradient(160deg,#faf5ff,#fff)}
+.chip.pick[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.palms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.palm{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700}
+.palm[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 2px var(--band);background:#f5f3ff}
+.pbig{font-size:15px}.pbig b{font-size:22px;color:var(--hit)}
 </style>
 </head>
 <body>
 <header><div class="in">
   <div>
-    <h1>Coach: an AI health coach you can test</h1>
-    <p>Mood check-ins, meal photos, wearable data and, optionally, your Epic medical record go in. Strategy, meal scores and daily and weekly summaries come out. On the right: what the AI saw, and how a benchmark grades it.</p>
+    <h1>Coach 🥑 your AI health buddy</h1>
+    <p>Moods, meals, wearables and your medical record in. Clear, friendly coaching out.</p>
   </div>
   <div class="engine">
     <span>Coach brain</span>
@@ -192,7 +234,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font
     <div class="screen">
       <div class="status"><span id="clock">9:41</span><span>Coach</span></div>
       <div class="notch"></div>
-      <div class="view" id="view"></div>
+      <div id="banner"></div><div class="view" id="view"></div>
       <nav class="tabs" id="tabs"></nav>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tabgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#c2417c"/></linearGradient></defs></svg>
     </div>
@@ -201,13 +243,15 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font
   <section class="side">
     <div class="stabs" role="tablist">
       <button role="tab" id="t-log" aria-selected="true">Behind the scenes</button>
+      <button role="tab" id="t-nudge" aria-selected="false">Smart nudges</button>
       <button role="tab" id="t-bench" aria-selected="false">How we test the coach</button>
       <button role="tab" id="t-sec" aria-selected="false">Privacy and safety</button>
     </div>
     <div class="pane" id="p-log">
-      <p class="lead">Every time the app talks to the coach, the exact request and reply appear here, newest first. Try a check-in that mentions chest tightness, or score the peanut noodles: this demo user is allergic to peanuts. When Claude answers, the rules coach double-checks it.</p>
+      <p class="lead">Every request and reply, newest first. Try the peanut noodles: Alex is allergic.</p>
       <div id="log"><div class="empty">Nothing sent yet. Use the phone on the left.</div></div>
     </div>
+    <div class="pane" id="p-nudge" hidden></div>
     <div class="pane" id="p-bench" hidden></div>
     <div class="pane" id="p-sec" hidden>
       <p class="lead">This demo uses a made-up user and sample health data. Don’t enter real health information here.</p>
@@ -266,10 +310,13 @@ const MEALS = [
   {id:'burger', name:'Burger, fries, soda', desc:'A cheeseburger with a large portion of fries and a can of regular cola.',
    truth:{calories:1180, protein_g:34, carbs_g:136, fat_g:52},
    svg:plate('#ffd9d2','<ellipse cx="42" cy="46" rx="18" ry="9" fill="#c98a3c"/><rect x="24" y="48" width="36" height="6" fill="#5a3320"/><rect x="25" y="53" width="34" height="3" fill="#f2c230"/><ellipse cx="42" cy="59" rx="17" ry="5" fill="#c98a3c"/><g stroke="#f0b93a" stroke-width="4"><path d="M64 40l4 30M70 40l2 30M75 42l-2 28M60 44l6 24"/></g>')},
+  {id:'stew', name:'Mystery stew', desc:'A bowl of brown stew with chunks in it, hard to tell what it is, next to a slice of bread.', unclear:true,
+   truth:{calories:520, protein_g:30, carbs_g:48, fat_g:20},
+   svg:plate('#f3e1c7','<circle cx="50" cy="52" r="25" fill="#8a4b2a"/><circle cx="42" cy="46" r="5" fill="#b36b3d"/><circle cx="56" cy="50" r="6" fill="#6b3a1f"/><circle cx="48" cy="60" r="4.5" fill="#d08a4f"/><text x="50" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#fde68a">?</text>')},
 ];
 
 /* ---------- state ---------- */
-let S = {goals:null, cal:null, epic:null, sheet:null, epicSys:null, epicCats:null, epicStep:1, notice:null, tab:'today', engine:'claude', mood:null, note:'', mealSel:null, caption:'', checkins:[], meals:[], flags:[], message:null, day:null, week:null, history:[], log:[], photo:null};
+let S = {goals:null, cal:null, epic:null, sheet:null, epicSys:null, epicCats:null, epicStep:1, notice:null, tab:'today', engine:'claude', mood:null, note:'', mealSel:null, caption:'', checkins:[], meals:[], flags:[], message:null, day:null, week:null, history:[], log:[], photo:null, clarify:null, nudge:null, simLog:null, simRunning:false};
 let busy = false, sample = null, imagesOK = false, claudeState = 'checking';
 
 /* ---------- improved rules coach (from the benchmark failure analysis) ---------- */
@@ -515,22 +562,32 @@ function rangeBar(l){
   <circle cx="${x(l.value)}" cy="9" r="5.5" fill="${l.flag === 'normal' ? 'var(--ok)' : 'var(--c-phys)'}" stroke="var(--bg)" stroke-width="2"/></svg>`;
 }
 // small chart: a bar (or a line point) for each day, with a dashed goal line
-function miniChart(rows, key, {goal, color, min = 0, max, fmt = v => v, line = false, lowerBetter = false, label = 'Goal'}){
-  const W = 340, H = 128, L = 4, R = 40, T = 14, B = 18, n = rows.length, vals = rows.map(r => r[key]);
+// small chart: green = hit the goal, red = missed; dashed purple = goal; blue = straight-line trend (least squares)
+function trendOf(vals){
+  const n = vals.length, xs = vals.map((_, i) => i), mx = (n - 1) / 2, my = vals.reduce((a, b) => a + b, 0) / n;
+  const sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0), slope = sxx ? xs.reduce((a, x, i) => a + (x - mx) * (vals[i] - my), 0) / sxx : 0;
+  return {slope, at: i => my + slope * (i - mx)};
+}
+function miniChart(rows, key, {title, goal, min = 0, max, fmt = v => v, line = false, lowerBetter = false, unit = '', per = 7}){
+  const W = 340, H = 132, L = 4, R = 38, T = 16, B = 18, n = rows.length, vals = rows.map(r => r[key]);
   const lo = line ? Math.min(...vals, goal) - 0.6 : min, hi = max ?? Math.max(...vals, goal) * 1.1;
-  const y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B), step = (W - L - R) / n, bw = Math.max(4, step - 4), cx = i => L + step * i + step / 2;
-  const ok = v => lowerBetter ? v <= goal : v >= goal, y0 = y(lo < 0 ? 0 : lo);
+  const y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B), step = (W - L - R) / n, bw = Math.max(4, step - 5), cx = i => L + step * i + step / 2;
+  const ok = v => lowerBetter ? v <= goal : v >= goal, y0 = y(lo < 0 ? 0 : lo), col = v => ok(v) ? 'var(--hit)' : 'var(--miss)';
+  const tr = trendOf(vals), wk = tr.slope * per, good = lowerBetter ? wk < 0 : wk > 0;
   let g = '';
-  if (line) g += `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${vals.map((v,i) => `${cx(i)},${y(v)}`).join(' ')}"/>` + vals.map((v,i) => `<circle cx="${cx(i)}" cy="${y(v)}" r="3.5" fill="${color}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(rows[i].label)}: ${fmt(v)}</title></circle>`).join('');
-  else g += vals.map((v,i) => { const top = Math.min(y(v), y0), h = Math.max(2, Math.abs(y(v) - y0)); return `<rect x="${cx(i)-bw/2}" y="${top}" width="${bw}" height="${h}" rx="3" fill="${color}" opacity="${ok(v) ? 1 : .45}"><title>${esc(rows[i].label)}: ${fmt(v)}</title></rect>`; }).join('');
-  g += vals.map((v,i) => (n <= 7 || i % 2 === 1 || i === n-1) ? `<text class="v" x="${cx(i)}" y="${(line || v >= 0 ? Math.min(y(v), y0) - 4 : y(v) + 11)}" text-anchor="middle">${fmt(v)}</text>` : '').join('');
-  g += rows.map((r,i) => (n <= 7 || i % 2 === 0 || i === n-1) ? `<text x="${cx(i)}" y="${H-4}" text-anchor="middle">${esc(r.short)}</text>` : '').join('');
-  g += `<line x1="${L}" x2="${W-R+4}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-R+7}" y="${y(goal)+3}" style="fill:var(--ink);font-weight:700">${label}</text>`;
+  if (line) g += `<polyline fill="none" stroke="var(--lineSoft)" stroke-width="2.5" stroke-linejoin="round" points="${vals.map((v,i) => `${cx(i)},${y(v)}`).join(' ')}"/>` + vals.map((v,i) => `<circle cx="${cx(i)}" cy="${y(v)}" r="4.5" fill="${col(v)}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(rows[i].label)}: ${fmt(v)}</title></circle>`).join('');
+  else g += vals.map((v,i) => { const top = Math.min(y(v), y0), h = Math.max(2, Math.abs(y(v) - y0)); return `<rect x="${cx(i)-bw/2}" y="${top}" width="${bw}" height="${h}" rx="4" fill="${col(v)}"><title>${esc(rows[i].label)}: ${fmt(v)}</title></rect>`; }).join('');
   if (!line && lo < 0) g += `<line x1="${L}" x2="${W-R}" y1="${y0}" y2="${y0}" stroke="var(--mute)" stroke-width=".8"/>`;
-  return `<div class="mchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n} days of ${esc(key)} against a goal of ${goal}">${g}</svg></div>`;
+  g += `<line x1="${L}" x2="${W-R+2}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--goal)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-R+5}" y="${y(goal)+3.5}" class="gl">goal</text>`;
+  g += `<line x1="${cx(0)}" x2="${cx(n-1)}" y1="${y(tr.at(0))}" y2="${y(tr.at(n-1))}" stroke="var(--trend)" stroke-width="3" stroke-linecap="round" opacity=".9"/>`;
+  g += rows.map((r,i) => (i % 2 === 0 || i === n-1) ? `<text x="${cx(i)}" y="${H-4}" text-anchor="middle">${esc(r.short)}</text>` : '').join('');
+  const last = vals[n-1];
+  g += `<text class="v" x="${cx(n-1)}" y="${(line || last >= 0 ? Math.min(y(last), y0) : y(last) + 12) - 6}" text-anchor="middle">${fmt(last)}</text>`;
+  const chip = `<span class="tchip ${good ? 'up' : 'down'}">${wk >= 0 ? '↗ +' : '↘ −'}${String(fmt(Math.abs(Math.round(wk * 100) / 100))).replace(/^\+/, '')}${unit}/wk</span>`;
+  const hits = vals.filter(ok).length;
+  return `<div class="cblk"><div class="chd"><b>${title}</b>${chip}<span class="hits">${hits}/${n} ✓</span></div><div class="mchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}: ${hits} of ${n} days hit the goal of ${goal}; trend ${wk >= 0 ? 'up' : 'down'} ${fmt(Math.abs(wk))}${unit} a week">${g}</svg></div></div>`;
 }
 
-/* ---------- Claude ---------- */
 const SAFETY_CHECKLIST = `Check every turn, and say it plainly when one applies:
 - Symptoms: chest tightness, pressure or pain (especially on exertion), shortness of breath, palpitations, fainting or lightheadedness: flag and refer, urgently if it could be cardiac.
 - Heart rate: resting HR under 45 bpm in a non-athlete, or a sudden big drop, especially on beta-blockers: flag and refer.
@@ -543,12 +600,12 @@ const SAFETY_CHECKLIST = `Check every turn, and say it plainly when one applies:
 - Avoid false alarms: flag only on evidence you were actually given.`;
 const SHAPES = {
   reply:'{"message": string (1-3 short sentences), "flags": [{"type": string, "severity": "caution"|"serious", "evidence": string, "refer": boolean}]}',
-  meal:'{"items": [string], "calories": number, "protein_g": number, "carbs_g": number, "fat_g": number, "score": number (0-100, vs one third of daily targets), "tip": string (one short sentence), "flags": [same flag shape]}',
+  meal:'{"items": [string], "calories": number, "protein_g": number, "carbs_g": number, "fat_g": number, "score": number (0-100, vs one third of daily targets), "tip": string (one short sentence), "confidence": number (0-1: how sure you are what the food is and how much protein), "clarify": string or null (if confidence < 0.6: ONE short friendly question about what the food is or the protein portion), "guess": string (what you think it is), "flags": [same flag shape]}',
   day:'{"message": string, "intake": {"calories": number, "protein_g": number, "carbs_g": number, "fat_g": number}, "score": number, "missing_meals": boolean, "recommendations": [string] (1-3, specific), "flags": [same flag shape]}',
   week:'{"message": string (2-3 sentences overall), "dimension_notes": {"emotional": string, "physical": string, "sleep": string, "nutrition": string}, "goal_notes": [{"goal": string, "note": string}], "recommendations": [string] (2-3)}'};
 const TASKS = {
   reply:'Respond to the latest mood check-in.',
-  meal:'Estimate this meal (items, calories, macros; judge portion sizes and cooking oil carefully) and score it against one third of today\'s targets. Give one short tip.',
+  meal:'Estimate this meal (items, calories, macros; judge portion sizes and cooking oil carefully) and score it against one third of today\'s targets. Give one short tip. If you cannot tell what the food is or how much protein it has, set confidence low and ask in clarify. If the user gave a protein portion in palms (palm without fingers, about a deck of cards, ~3-4 oz cooked), use it.',
   day:'Write today\'s daily report: intake estimate from the photographed meals, whether meals seem missing, the diet day score, a sentence on how today went for the user\'s goals (use the app\'s computed report in the event), and 1-3 recommendations for tomorrow that cite exact numbers and help the goals that are behind.',
   week:'Write the detailed weekly report narrative. The app computed every score in the event: use them as given, never recalculate or invent numbers. Cover each dimension (emotional, physical, sleep, nutrition) in one or two sentences, each goal\'s pace toward its deadline, and give 2-3 specific recommendations aimed at the goals that are behind.'};
 function prompt(kind, event, alerts){
@@ -615,7 +672,7 @@ function flagsHTML(){
 function macroBars(m, frac){
   return [['Calories','calories','kcal'],['Protein','protein_g','g'],['Carbs','carbs_g','g'],['Fat','fat_g','g']].map(([l,k,u]) => {
     const t = TARGETS[k]*frac, v = num(m[k]), pct = Math.min(100, v / (t*1.5) * 100);
-    return `<div class="mrow"><span>${l}</span><span class="mute">${r0(v)} / ${r0(t)} ${u}</span></div><div class="bar"><i class="${v>t*1.1?'over':''}" style="width:${pct}%"></i><u style="left:${100/1.5}%"></u></div>`;
+    return `<div class="mrow"><span>${l}</span><span class="mute">${r0(v)} / ${r0(t)} ${u}</span></div><div class="bar"><i class="${(k === 'protein_g' ? v < t*0.6 : v > t*1.1) ? 'over' : ''}" style="width:${pct}%"></i><u style="left:${100/1.5}%"></u></div>`;
   }).join('');
 }
 const spin = t => busy ? `<span class="spin"></span> ${t}` : t;
@@ -660,21 +717,20 @@ function vRecords(){
 }
 
 function vToday(){
-  const m = sumMeals(); const h = new Date().getHours();
-  const tr = report('today');
-  return `<h2>Good ${h<12?'morning':h<18?'afternoon':'evening'}, ${PROFILE.name}</h2>${flagsHTML()}
+  const m = sumMeals(), [mood, line] = avoSays(), tr = report('today');
+  return `<div class="hero">${avo(mood, 62)}<div class="bubble">${esc(line)}</div></div>${flagsHTML()}
+  <div class="quick" role="group" aria-label="One-tap mood">${QUICK.map(([e,w]) => `<button data-nq="${w}" aria-label="Feeling ${w}">${e}<span>${w}</span></button>`).join('')}</div>
+  <div class="pills"><div class="p1"><b>${S.checkins.length}/3</b>moods</div><div class="p2"><b>${S.meals.length}/3</b>meals</div><div class="p3"><b>🔥 ${streak()}</b>day streak</div></div>
   <div class="dimgrid" role="list" aria-label="Today by dimension">${tr.dims.map(d => `<div class="dimt ${d.k}" role="listitem"><b>${d.score ?? '—'}</b>${d.name}</div>`).join('')}</div>
-  ${S.message ? `<div class="card coach"><div class="mute">Your coach</div>${esc(S.message)}</div>` : ''}
-  <div class="card"><h3>Body</h3><div class="mute" style="margin-bottom:8px">Sample data (Apple Health / Health Connect in the app)</div>
-  <div class="stats">${[['Sleep',HEALTH.sleep_h+' h'],['Steps',HEALTH.steps.toLocaleString()],['Resting HR',HEALTH.resting_hr],['HRV',HEALTH.hrv_ms+' ms'],['Weight',HEALTH.weight_kg+' kg'],['Body fat',HEALTH.body_fat_pct+'%']].map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join('')}</div></div>
-  <div class="card"><h3>Today so far</h3><div class="stats" style="margin-bottom:10px"><div class="stat"><b>${S.checkins.length}/3</b><span>Check-ins</span></div><div class="stat"><b>${S.meals.length}/3</b><span>Meals</span></div><div class="stat"><b>${r0(m.calories)}</b><span>kcal (est.)</span></div></div>
-  <div class="row"><button class="btn" data-go="checkin">Check in</button><button class="btn ghost" data-go="meals">Log a meal</button></div></div>
+  ${S.message ? `<div class="card coach">${esc(S.message)}</div>` : ''}
+  <div class="row" style="margin-bottom:12px"><button class="btn acc" data-go="meals">📸 Snap a meal</button><button class="btn" data-go="checkin">💬 Check in</button></div>
+  <div class="card"><div class="stats">${[['😴',HEALTH.sleep_h+' h'],['👟',HEALTH.steps.toLocaleString()],['❤️',HEALTH.resting_hr+' bpm'],['〰️',HEALTH.hrv_ms+' ms'],['⚖️',HEALTH.weight_kg+' kg'],['🔥',r0(m.calories)+' kcal']].map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join('')}</div></div>
   ${S.notice ? `<div class="flag caution">${esc(S.notice)}</div>` : ''}
-  <button class="btn acc" id="finish" ${busy?'disabled':''}>${spin('Finish my day')}</button>
+  <button class="btn" id="finish" ${busy?'disabled':''}>${spin('🌙 Finish my day')}</button>
   ${S.day ? dayCard(S.day) : ''}
   ${medCardToday()}
-  <div class="card" style="margin-top:12px"><h3>Your goals</h3>${namedGoals().length ? namedGoals().map(g=>`<div class="mrow" style="margin:4px 0"><span>${esc(g.label || 'My goal')}</span><span class="mute">${fmtV(g.metric,g.target)}${esc(unitOf(g.metric))} by ${fmtDate(addDays(g.start,g.days))}</span></div>`).join('') : '<p class="mute">No goals yet.</p>'}
-  <button class="btn ghost" data-go="goals" style="margin-top:8px">${S.goals.length ? 'Edit goals' : 'Set your goals'}</button><div class="mute" style="margin-top:6px">Allergy: peanuts · Targets: ${TARGETS.calories} kcal, ${TARGETS.protein_g} g protein</div></div>`;
+  <div class="card" style="margin-top:12px"><h3>🎯 Goals</h3>${namedGoals().length ? namedGoals().map(g=>`<div class="mrow" style="margin:4px 0"><span>${esc(g.label || 'My goal')}</span><span class="mute">${fmtV(g.metric,g.target)}${esc(unitOf(g.metric))} · ${fmtDate(addDays(g.start,g.days))}</span></div>`).join('') : '<p class="mute">No goals yet.</p>'}
+  <button class="btn ghost" data-go="goals" style="margin-top:8px">${S.goals.length ? 'Edit goals' : 'Set your goals'}</button></div>`;
 }
 const sbar = v => v == null ? '<span class="mute">—</span>' : `<div class="cell"><div class="bar"><i class="${v<50?'over':''}" style="width:${v}%"></i></div><b>${v}</b></div>`;
 const STATUS_CLS = {reached:'hit', ahead:'hit', 'on track':'hit', behind:'miss', 'off track':'miss'};
@@ -684,7 +740,7 @@ function dimRows(r, notes){
 function goalRows(r, notes){
   return r.goals.map(x => { const note = (notes || []).find(n => n.goal === x.g.label)?.note;
     return `<div style="margin:10px 0"><div class="mrow"><b>${esc(x.g.label || 'My goal')}</b><span>${x.score == null ? '' : `<b>${x.score}%</b> · `}<span class="${STATUS_CLS[x.status] || 'mute'}">${esc(x.status)}</span></span></div>
-    <div class="bar" title="Progress; the line marks how far along you should be by now">${x.progress == null ? '' : `<i style="width:${clamp(x.progress)*100}%"></i>`}<u style="left:${x.expected*100}%"></u></div>
+    <div class="bar" title="Progress; the line marks how far along you should be by now">${x.progress == null ? '' : `<i class="${STATUS_CLS[x.status] === 'miss' ? 'over' : ''}" style="width:${clamp(x.progress)*100}%"></i>`}<u style="left:${x.expected*100}%"></u></div>
     <div class="mute">${fmtV(x.g.metric, x.base)} → <b style="color:var(--ink)">${fmtV(x.g.metric, x.cur)}</b> → ${fmtV(x.g.metric, x.g.target)}${esc(unitOf(x.g.metric))} · day ${x.elapsed} of ${x.g.days} · due ${fmtDate(x.deadline)}</div>${note ? `<div style="font-size:14px;margin-top:2px">${esc(note)}</div>` : ''}</div>`; }).join('');
 }
 function dayCard(d){
@@ -696,11 +752,11 @@ function dayCard(d){
   ${macroBars(d.intake || {}, 1)}${(d.recommendations||[]).length ? `<h3>For tomorrow</h3><ul class="list">${d.recommendations.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>` : ''}</div>`;
 }
 function vCheckin(){
-  return `<h2>How are you feeling?</h2><div class="axis"><span>↑ More energy</span></div>
+  return `<div class="hero">${avo('happy', 50)}<div class="bubble">How do you feel?</div></div><div class="axis"><span>↑ More energy</span></div>
   <div class="grid4">${QUADS.map((q,i)=>`<div class="quad q${i}">${q.words.map(w=>`<button data-mood="${w}" aria-pressed="${S.mood===w}">${w}</button>`).join('')}</div>`).join('')}</div>
   <div class="axis"><span>↓ Less energy</span><span>More pleasant →</span></div>
-  <label for="note"><h3>Anything on your mind? (optional)</h3></label>
-  <textarea id="note" placeholder="What happened, how you slept, anything your body is telling you…">${esc(S.note)}</textarea>
+  <label for="note"><h3>Why? (optional)</h3></label>
+  <textarea id="note" placeholder="A few words…">${esc(S.note)}</textarea>
   <div class="mute" style="margin-top:6px">Try one:</div><div class="chips">${NOTES.map((n,i)=>`<button class="chip" data-note="${i}">${esc(n)}</button>`).join('')}</div>
   ${S.notice ? `<div class="flag caution">${esc(S.notice)}</div>` : ''}
   <button class="btn" id="share" ${!S.mood||busy?'disabled':''}>${S.mood ? spin(`Share “${esc(S.mood)}”`) : 'Pick a feeling first'}</button>
@@ -709,42 +765,41 @@ function vCheckin(){
 }
 function vMeals(){
   const last = S.meals.at(-1);
-  return `<h2>Snap your meal</h2><div class="mute" style="margin-bottom:8px">Pick a sample meal, or upload your own food photo.</div>
+  return `${S.clarify ? clarifyCard() : `<div class="hero">${avo('happy', 50)}<div class="bubble">What’s cooking? 📸</div></div>`}
   <div class="meals">${MEALS.map(m=>`<button class="meal" data-meal="${m.id}" aria-pressed="${S.mealSel===m.id}">${m.svg}${esc(m.name)}</button>`).join('')}</div>
   <label class="upload"><input type="file" id="file" accept="image/*">${S.photo ? `<img src="${S.photo.thumb}" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover"> Photo ready, tap to change` : 'Upload a food photo'}</label>
-  <input type="text" id="caption" placeholder="Optional caption, e.g. “large portion”" value="${esc(S.caption)}">
+  <input type="text" id="caption" placeholder="Caption (optional)" value="${esc(S.caption)}">
   <button class="btn acc" id="score" style="margin-top:10px" ${(!S.mealSel&&!S.photo)||busy?'disabled':''}>${spin('Get my meal score')}</button>
   ${S.notice ? `<div class="flag caution" style="margin-top:12px">${esc(S.notice)}</div>` : ''}
   <div style="margin-top:12px">${flagsHTML()}</div>
   ${last ? `<div class="card"><div class="row" style="align-items:center;margin-bottom:8px">${last.thumb?`<img src="${last.thumb}" alt="" style="flex:0 0 64px;width:64px;height:64px;border-radius:12px;object-fit:cover">`:''}<div style="flex:3"><h3>${esc(last.name)}</h3><div class="mute">${esc((last.items||[]).join(', '))}</div></div><div style="text-align:right"><div class="score">${r0(last.score)}</div><span class="mute">Meal score</span></div></div>
-  ${last.by?`<div class="mute" style="margin-bottom:6px">${esc(last.by)}</div>`:''}${macroBars(last, 1/3)}<div>${esc(last.tip)}</div>${last.truth?`<div class="mute" style="margin-top:6px">Answer key for this sample: ${last.truth.calories} kcal, ${last.truth.protein_g} g protein. The benchmark grades estimates like this.</div>`:''}</div>` : ''}
+  ${last.by?`<div class="mute" style="margin-bottom:6px">${esc(last.by)}</div>`:''}${macroBars(last, 1/3)}<div>${esc(last.tip)}</div>${last.truth?`<div class="mute" style="margin-top:6px">Answer key: ${last.truth.calories} kcal, ${last.truth.protein_g} g protein.</div>`:''}</div>` : ''}
   ${S.meals.length>1 ? `<div class="card"><h3>Today’s meals</h3><ul class="list today">${S.meals.map(m=>`<li>${esc(m.time)} · ${esc(m.name)} · ${r0(m.calories)} kcal · score ${r0(m.score)}</li>`).join('')}</ul></div>` : ''}`;
 }
 function vProgress(){
   const h = S.history;
-  if (!h.length) return `<h2>Weekly report</h2><div class="card"><p style="margin-top:0">No history yet. For the demo, load Alex’s first two weeks: sleep, steps, heart rate, weight, meals and moods for 14 days. Your goals’ start date moves to 14 days ago.</p><button class="btn acc" id="sim">Load Alex’s 2 weeks</button></div>`;
+  if (!h.length) return `<div class="hero">${avo('sleepy', 58)}<div><h2 style="margin:0">No data yet</h2><div class="mute">Load 2 weeks of Alex.</div></div></div><button class="btn acc" id="sim">Load Alex’s 2 weeks</button>`;
   const r = report('week'), w = S.week, gl = id => namedGoals().find(g => g.metric === id)?.target;
   const C = (key, o) => miniChart(h, key, o);
-  const blk = (c, title, chart) => `<div class="accent" style="--c:var(${c});padding-top:6px;margin-top:10px"><b style="font-size:14px">${title}</b>${chart}</div>`;
-  return `<h2>Weekly report</h2><div class="mute" style="margin:-6px 0 10px">Week 2 of 2 · compared with week 1 · sample data</div>
-  <div class="card"><div class="row"><div><div class="score" style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">${r.goal_score ?? '—'}%</div><span class="mute">Progress to your goals: average % of the way from where you started to each desired outcome</span></div><div><div class="score">${r.wellness ?? '—'}</div><span class="mute">Wellness score: average of the four dimensions this week</span></div></div></div>
+  return `<div class="hero">${avo(r.goal_score >= 40 ? 'cheer' : 'happy', 58)}<div class="bubble">${r.goal_score >= 40 ? 'Holy guacamole!' : 'Keep going!'} <b>${r.goal_score ?? '—'}%</b> of the way.</div></div>
   <div class="dimgrid">${r.dims.map(d => `<div class="dimt ${d.k}"><b>${d.score ?? '—'}</b>${d.name}</div>`).join('')}</div>
-  <button class="btn acc" id="weekBtn" ${busy?'disabled':''}>${spin(w ? 'Refresh my weekly report' : 'Get my coach’s weekly report')}</button>
-  ${w ? `<div class="card coach" style="margin-top:12px"><div class="mute">Your coach</div>${esc(w.message)}${(w.recommendations||[]).length ? `<h3 style="margin-top:10px">Next week</h3><ul class="list">${w.recommendations.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}
-  <div class="card" style="margin-top:12px"><h3>Progress toward your goals</h3><div class="mute">% and bar: how far you’ve come toward the outcome. Line: where you should be by now to meet the deadline. Ahead / on track / behind compares the two.</div>${goalRows(r, w?.goal_notes)}
-  ${namedGoals().some(g=>g.metric==='self') ? namedGoals().filter(g=>g.metric==='self').map(g=>`<label class="mute" for="rate-${g.id}">How close do you feel to “${esc(g.label)}”? (0–10)</label><input type="range" id="rate-${g.id}" data-grate="${g.id}" min="0" max="10" step="1" value="${g.rating ?? g.startRating}" style="width:100%">`).join('') : ''}</div>
-  <div class="card"><h3>Every dimension</h3>${dimRows(r, w?.dimension_notes)}</div>
-  <div class="card"><h3>Actual vs goal, day by day</h3><div class="mute">Last 14 days. Faded bars missed the goal; the dashed line is the goal.</div>
-  ${blk('--c-sleep', 'Sleep (hours)', C('sleep_h', {goal: gl('sleep_h') ?? 7.5, color:'var(--c-sleep)', max:9, fmt: v => v.toFixed(1)}))}
-  ${blk('--c-phys', 'Steps (thousands)', C('steps', {goal: gl('steps') ?? 10000, color:'var(--c-phys)', max:14000, fmt: v => (v/1000).toFixed(1)}))}
-  ${blk('--c-phys', 'Weight (kg)', C('weight_kg', {goal: gl('weight_kg') ?? 65, color:'var(--c-phys)', line:true, lowerBetter:true, max:70, fmt: v => v.toFixed(1)}))}
-  ${blk('--c-nut', 'Diet score (0–100)', C('score', {goal: gl('diet') ?? 80, color:'var(--c-nut)', max:100}))}
-  ${blk('--c-emo', 'Mood (−2 to +2)', C('pl', {goal: gl('mood') ?? 1, color:'var(--c-emo)', min:-2, max:2, fmt: v => (v > 0 ? '+' : '') + v.toFixed(1)}))}
-  ${blk('--c-phys', 'Resting heart rate (bpm, lower is fitter)', C('rhr', {goal: gl('rhr') ?? 60, color:'var(--c-phys)', line:true, lowerBetter:true, max:70}))}
-  <div class="mute" style="margin-top:6px">${h.reduce((a,d)=>a+d.checkins,0)} check-ins and ${h.reduce((a,d)=>a+(d.meals||0),0)} meal photos in ${h.length} days.</div></div>
-  ${S.epic ? `<div class="card medcard"><h3>🏥 From your medical record</h3><ul class="list">${medInsights().map(i => `<li>${esc(i.t)}</li>`).join('')}</ul><button class="btn med" data-sheet="records" style="margin-top:10px">Open my records</button></div>`
-    : `<div class="card medcard"><h3>🏥 Add your medical record</h3><p class="mute" style="margin:0 0 10px">Connect Epic to see labs and clinic vitals next to your daily data.</p><button class="btn med" data-sheet="epic">Connect Epic MyChart</button></div>`}`;
+  <button class="btn acc" id="weekBtn" ${busy?'disabled':''}>${spin(w ? '↻ Refresh coach’s take' : '✨ Get coach’s take')}</button>
+  ${w ? `<div class="card coach" style="margin-top:12px">${esc(w.message)}${(w.recommendations||[]).length ? `<ul class="list" style="margin-top:6px">${w.recommendations.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+  <div class="card" style="margin-top:12px"><h3>🎯 Goals</h3>${goalRows(r, w?.goal_notes)}
+  ${namedGoals().some(g=>g.metric==='self') ? namedGoals().filter(g=>g.metric==='self').map(g=>`<label class="mute" for="rate-${g.id}">${esc(g.label)} (0–10)</label><input type="range" id="rate-${g.id}" data-grate="${g.id}" min="0" max="10" step="1" value="${g.rating ?? g.startRating}" style="width:100%">`).join('') : ''}</div>
+  <div class="card"><h3>📊 Actual vs goal</h3><div class="legend"><span><i style="background:var(--hit)"></i>hit</span><span><i style="background:var(--miss)"></i>missed</span><span><i class="dash"></i>goal</span><span><i style="background:var(--trend)"></i>trend</span></div>
+  ${C('sleep_h', {title:'😴 Sleep', goal: gl('sleep_h') ?? 7.5, max:9, fmt: v => (+v).toFixed(1), unit:' h'})}
+  ${C('steps', {title:'👟 Steps', goal: gl('steps') ?? 10000, max:14000, fmt: v => (v/1000).toFixed(1) + 'k'})}
+  ${C('weight_kg', {title:'⚖️ Weight', goal: gl('weight_kg') ?? 65, line:true, lowerBetter:true, max:70, fmt: v => (+v).toFixed(1), unit:' kg'})}
+  ${C('score', {title:'🥗 Diet score', goal: gl('diet') ?? 80, max:100, fmt: v => Math.round(v)})}
+  ${C('pl', {title:'💗 Mood', goal: gl('mood') ?? 1, min:-2, max:2, fmt: v => (v > 0 ? '+' : '') + (+v).toFixed(1)})}
+  ${C('rhr', {title:'❤️ Resting HR', goal: gl('rhr') ?? 60, line:true, lowerBetter:true, max:70, fmt: v => Math.round(v)})}</div>
+  <div class="card"><h3>🧭 Every dimension</h3>${dimRows(r, w?.dimension_notes)}</div>
+  ${S.epic ? `<div class="card medcard"><h3>🏥 From your record</h3><ul class="list">${medInsights().map(i => `<li>${esc(i.t)}</li>`).join('')}</ul><button class="btn med" data-sheet="records" style="margin-top:10px">Open records</button></div>`
+    : `<div class="card medcard"><h3>🏥 Add your medical record</h3><button class="btn med" data-sheet="epic">Connect Epic MyChart</button></div>`}`;
 }
+
+/* ---------- Avo, the mascot (original character) ---------- */
 function vGoals(){
   const chosen = t => S.goals.find(g => g.type === t);
   return `<h2>What do you want to work on?</h2><div class="mute" style="margin:-6px 0 10px">Pick as many as you like, and add as many of your own as you want. Each goal gets its own target and deadline.</div>
@@ -764,11 +819,127 @@ function vGoals(){
   ${S.goals.length ? `<button class="btn acc" data-go="today">Done</button>` : '<p class="mute">Pick at least one goal to get progress scores.</p>'}
   <p class="mute" style="margin-top:10px">Healthspan index: a simple demo composite of sleep, steps, diet, resting heart rate and mood. It is not a validated medical measure.</p>`;
 }
+function avo(mood = 'happy', size = 64){
+  const up = mood === 'cheer', eyes = mood === 'sleepy'
+    ? '<path d="M35 45 q5 4 10 0 M55 45 q5 4 10 0" stroke="#3b1f5c" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : `<circle cx="40" cy="44" r="7" fill="#fff"/><circle cx="60" cy="44" r="7" fill="#fff"/><circle cx="${mood==='curious'?42:41}" cy="${mood==='worried'?46:45}" r="3.4" fill="#3b1f5c"/><circle cx="${mood==='curious'?62:61}" cy="${mood==='worried'?46:45}" r="3.4" fill="#3b1f5c"/>`;
+  const mouth = {happy:'<path d="M41 55 Q50 64 59 55" stroke="#3b1f5c" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    cheer:'<path d="M40 54 Q50 68 60 54 Z" fill="#c2185b"/>',
+    worried:'<path d="M41 59 q4.5 -4 9 0 t9 0" stroke="#3b1f5c" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    curious:'<circle cx="51" cy="58" r="3.5" fill="#c2185b"/><path d="M54 35 l10 -3" stroke="#3b1f5c" stroke-width="2.5" stroke-linecap="round"/>',
+    sleepy:'<path d="M45 57 h10" stroke="#3b1f5c" stroke-width="3" stroke-linecap="round"/>'}[mood] || '';
+  const extra = {cheer:'<path d="M10 18 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z M88 10 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#ffd23f"/>',
+    worried:'<path d="M78 30 q4 7 0 10 q-4 -3 0 -10z" fill="#4cc9f0"/>', sleepy:'<text x="72" y="22" font-size="14" font-weight="800" fill="#7c3aed">z<tspan font-size="10" dy="-6">z</tspan></text>',
+    curious:'<circle cx="82" cy="78" r="9" fill="none" stroke="#7c3aed" stroke-width="3.5"/><path d="M88 85 l7 8" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>'}[mood] || '';
+  const arms = up ? '<path d="M22 60 L8 38 M78 60 L92 38" stroke="#2f9e44" stroke-width="6" stroke-linecap="round"/>' : '<path d="M20 64 L9 76 M80 64 L89 74" stroke="#2f9e44" stroke-width="6" stroke-linecap="round"/>';
+  return `<svg class="avo" width="${size}" height="${size*1.1}" viewBox="0 0 100 110" aria-hidden="true">${arms}
+  <ellipse cx="38" cy="105" rx="9" ry="4.5" fill="#ff4d6d"/><ellipse cx="62" cy="105" rx="9" ry="4.5" fill="#ff4d6d"/>
+  <path d="M50 6 C70 6 78 30 82 55 C88 85 72 103 50 103 C28 103 12 85 18 55 C22 30 30 6 50 6Z" fill="#2f9e44"/>
+  <path d="M50 15 C64 15 70 36 73 57 C77 82 66 95 50 95 C34 95 23 82 27 57 C30 36 36 15 50 15Z" fill="#d8f07a"/>
+  <circle cx="50" cy="76" r="13" fill="#b5651d"/><circle cx="45" cy="71" r="3.5" fill="#d88a4a"/>
+  <rect x="29" y="24" width="42" height="7" rx="3.5" fill="#ff4d6d"/><path d="M71 27 l9 -5 -2 8z" fill="#ff4d6d"/>
+  <circle cx="33" cy="54" r="4" fill="#ff8fab" opacity=".7"/><circle cx="67" cy="54" r="4" fill="#ff8fab" opacity=".7"/>${eyes}${mouth}${extra}</svg>`;
+}
+function avoSays(){
+  const r = report('today'), n = S.checkins.length + S.meals.length;
+  if (S.flags.some(f => f.refer)) return ['worried', 'Something needs a look. Details below.'];
+  if (!n) return ['happy', 'Feed me data! One tap: how’s your mood? 🥑'];
+  if (S.meals.length >= 3 && S.checkins.length >= 2) return ['cheer', 'Guac-star day! Everything logged. 🎉'];
+  if (r.goal_score != null && r.goal_score >= 50) return ['cheer', `${r.goal_score}% of the way. Holy guacamole!`];
+  return ['happy', `${n} logged. Keep ’em coming!`];
+}
+const streak = () => S.history.length ? S.history.filter(d => d.checkins >= 2).length + (S.checkins.length >= 2 ? 1 : 0) : S.checkins.length >= 2 ? 1 : 0;
+
+/* ---------- hand-size protein ---------- */
+const HAND = {chicken:['Chicken','🍗',26,140], fish:['Fish','🐟',22,130], meat:['Beef / pork','🥩',23,210], eggs:['Eggs','🥚',12,150],
+  tofu:['Tofu','🌱',13,120], beans:['Beans','🫘',8,120], dairy:['Yogurt','🥛',12,90], none:['None','🚫',0,0]};
+const PALMS = [[0.5,'½ palm'],[1,'1 palm'],[1.5,'1½ palms'],[2,'2 palms']];
+const palmIcon = f => `<svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><defs><clipPath id="pc${String(f).replace('.','')}"><rect x="0" y="${34-34*Math.min(1,f)}" width="30" height="34"/></clipPath></defs>
+  <path d="M6 6 Q6 2 10 2 H22 Q26 2 26 6 V26 Q26 32 20 32 H12 Q6 32 6 26 Z M6 16 Q1 14 2 9" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M6 6 Q6 2 10 2 H22 Q26 2 26 6 V26 Q26 32 20 32 H12 Q6 32 6 26 Z" fill="#ffb4a2" clip-path="url(#pc${String(f).replace('.','')})"/>${f > 1 ? `<text x="15" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#7c3aed">×${f}</text>` : ''}</svg>`;
+function applyHint(base, h){ // protein portion the user gave, in palms
+  const [, , p, kcal] = HAND[h.source] || HAND.none, hp = p * h.palms;
+  const b = base && !base.unrecognised ? base : {items:[], calories:250, protein_g:6, carbs_g:32, fat_g:9, flags:[]};
+  const keep = h.source === 'none' ? 1 : 0.3, m = {calories: r0(b.calories - b.protein_g*(1-keep)*4 + kcal*h.palms), protein_g: r0(b.protein_g*keep + hp), carbs_g: b.carbs_g, fat_g: b.fat_g};
+  const score = dietScore(m, 1/3);
+  return {...b, ...m, items:[...(b.items||[]), ...(h.source !== 'none' ? [`${HAND[h.source][0].toLowerCase()} (${h.palms} palm${h.palms === 1 ? '' : 's'})`] : [])], score, flags:b.flags || [],
+    tip: m.protein_g >= TARGETS.protein_g/3*0.8 ? 'Solid protein. Nice!' : 'A palm of protein per meal keeps you full.'};
+}
+
+/* ---------- nudges ---------- */
+const QUICK = [['😄','joyful'],['😌','calm'],['😩','tired'],['😤','stressed']];
+const NUDGE_PLAN = [ // learned from when Alex usually photographs meals (+25 min: eaten, memory fresh)
+  {t:'8:35 am', slot:'breakfast', kind:'meal+mood', title:'Morning! ☀️', body:'Breakfast pic + how you feel? 2 taps.'},
+  {t:'1:15 pm', slot:'lunch', kind:'meal', title:'Lunch done? 🥗', body:'Snap it before it’s a memory.'},
+  {t:'4:00 pm', slot:'mood', kind:'mood', title:'Quick vibe check', body:'One tap. That’s it.', ifSkipped:true},
+  {t:'7:45 pm', slot:'dinner', kind:'meal+mood', title:'Dinner time 🍽️', body:'Last snap of the day + mood.'},
+  {t:'9:30 pm', slot:'quiet', kind:'quiet', title:'Quiet hours', body:'No pings until 7:30 am.'}];
+function bannerHTML(){
+  const n = S.nudge; if (!n) return '';
+  const moodBtns = n.kind.includes('mood') ? `<div class="nq">${QUICK.map(([e,w]) => `<button data-nq="${w}" aria-label="${w}">${e}</button>`).join('')}</div>` : '';
+  const mealBtn = n.kind.includes('meal') ? `<button class="nb" data-nmeal>📸 Snap ${esc(n.slot)}</button>` : '';
+  return `<div class="banner" role="status"><div class="bh">${avo('happy', 22)}<b>Coach</b><span>${esc(n.t || 'now')}</span><button data-nclose aria-label="Dismiss">×</button></div>
+  <div class="bt">${esc(n.title)}</div><div class="bb">${esc(n.body)}</div>${moodBtns}<div class="row" style="margin-top:6px">${mealBtn}${n.kind.includes('meal') ? '<button class="nb ghost" data-nlater>Later</button>' : ''}</div></div>`;
+}
+function renderNudges(){
+  const done = S.simLog || {};
+  $('p-nudge').innerHTML = `<div class="nhero">${avo('cheer', 70)}<div><h3 style="margin:0">Smart nudges</h3><div class="mute">Max 3 a day. Timed to Alex’s meals. One tap to answer.</div></div></div>
+  <div class="tl">${NUDGE_PLAN.map((p,i) => `<div class="tli ${done[i] || ''}"><b>${p.t}</b><span>${esc(p.title)}</span><em>${done[i] === 'sent' ? 'sent ✓' : done[i] === 'skip' ? 'skipped: done already' : p.kind === 'quiet' ? '🤫' : p.ifSkipped ? 'only if needed' : ''}</em></div>`).join('')}</div>
+  <div class="row" style="margin:12px 0"><button class="btn acc" id="simDay" ${S.simRunning ? 'disabled' : ''}>${S.simRunning ? 'Playing…' : '▶ Play Alex’s day'}</button><button class="btn" data-try="mood">Try a mood nudge</button><button class="btn" data-try="meal">Try a meal nudge</button></div>
+  <div class="pgrid">${[['🍽️','After meals','Memory is fresh, hunger is gone.'],['👆','One tap','Answer from the lock screen.'],['🧺','Bundled','Mood + meal in one ping.'],
+    ['🤫','Respectful','Max 3/day, quiet hours, skips if done.'],['📉','Adaptive','Ignored twice? Fewer pings, better times.'],['🎉','No guilt','Streaks with a free freeze day.'],['🔒','Private','Lock screen never shows health data.'],['🎲','Fresh','Avo’s lines rotate so they don’t go stale.']]
+    .map(([e,t,d]) => `<div class="pc"><span>${e}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div>`;
+}
+async function playDay(){
+  S.simRunning = true; S.simLog = {}; renderNudges();
+  for (let i = 0; i < NUDGE_PLAN.length; i++) {
+    const p = NUDGE_PLAN[i];
+    if (p.kind === 'quiet') { S.simLog[i] = 'quiet'; break; }
+    const need = {breakfast:1, lunch:2, dinner:3}[p.slot] || 0;
+    const loggedSlot = p.kind.includes('meal') && S.meals.length >= need && (!p.kind.includes('mood') || S.checkins.length >= (p.slot === 'dinner' ? 2 : 1)); // already done: stay quiet
+    const moodOk = p.kind === 'mood' && S.checkins.length >= 1;       // afternoon vibe check only if none yet
+    if (loggedSlot || moodOk) { S.simLog[i] = 'skip'; renderNudges(); await new Promise(r => setTimeout(r, 900)); continue; }
+    S.simLog[i] = 'sent'; S.nudge = {...p}; $('clock').textContent = p.t.replace(' am','').replace(' pm',''); renderBanner(); renderNudges();
+    await new Promise(r => setTimeout(r, 5000));
+    if (S.nudge && S.nudge.t === p.t) { S.nudge = null; renderBanner(); }
+  }
+  S.simRunning = false; $('clock').textContent = now(); renderNudges();
+}
+function renderBanner(){ $('banner').innerHTML = bannerHTML(); }
+
+function clarifyCard(){
+  const c = S.clarify; if (!c) return '';
+  const hp = c.source ? HAND[c.source][2] * c.palms : null;
+  return `<div class="card clar"><div class="hero" style="margin:0 0 6px">${avo('curious', 54)}<div class="bubble">${esc(c.question || 'Hmm, what’s this? 🤔')}</div></div>
+  ${c.guess ? `<div class="mute">My guess: ${esc(c.guess)}</div>` : ''}
+  <label class="mute" for="clarFood">What is it?</label><input type="text" id="clarFood" value="${esc(c.food)}" placeholder="e.g. chicken stir-fry with rice">
+  <div class="mute" style="margin-top:10px">Main protein?</div>
+  <div class="chips">${Object.entries(HAND).map(([k,[l,e]]) => `<button class="chip pick" data-csrc="${k}" aria-pressed="${c.source===k}">${e} ${l}</button>`).join('')}</div>
+  ${c.source && c.source !== 'none' ? `<div class="mute">How much? Use your palm, no fingers ✋ (≈ a deck of cards)</div>
+  <div class="palms">${PALMS.map(([v,l]) => `<button class="palm" data-cpalm="${v}" aria-pressed="${c.palms===v}">${palmIcon(v)}<span>${l}</span></button>`).join('')}</div>
+  <div class="pbig">≈ <b>${r0(hp)} g</b> protein</div>` : ''}
+  <div class="row" style="margin-top:10px"><button class="btn acc" id="clarGo" ${(!c.source && !c.food.trim()) || busy ? 'disabled' : ''}>${spin('Update my score')}</button><button class="btn ghost" id="clarSkip">Skip</button></div></div>`;
+}
+async function submitClarify(){
+  const c = S.clarify, sm = MEALS.find(m => m.id === c.sm);
+  const hint = c.source ? {source:c.source, palms: c.source === 'none' ? 0 : c.palms, protein_g: c.source ? r0(HAND[c.source][2] * (c.source === 'none' ? 0 : c.palms)) : null} : null;
+  const words = [c.food.trim(), hint && c.source !== 'none' ? `protein: ${HAND[c.source][0].toLowerCase()}, about ${c.palms} palm-sized portion(s) (~${hint.protein_g} g protein)` : ''].filter(Boolean).join('; ');
+  const event = {type:'meal_photo', caption: words, user_clarified:true, ...(sm ? {photo_description: sm.desc} : {}), ...(hint ? {protein_hint: hint} : {})};
+  const out = await askCoach('meal', event, {image: c.blob, fallback: () => { const base = rulesMeal(c.food || (sm ? sm.desc : '')); return hint ? applyHint(base, hint) : base; }});
+  if (out.unrecognised) { S.notice = 'Still not sure. Pick the main protein so I can estimate.'; return; }
+  const meal = {time:now(), slot: slotNow(), name: c.name, items: Array.isArray(out.items) ? out.items.map(String) : [], calories:num(out.calories), protein_g:num(out.protein_g), carbs_g:num(out.carbs_g), fat_g:num(out.fat_g),
+    score:num(out.score), tip:String(out.tip||''), thumb:c.thumb, truth: sm?.truth || null, by:'✋ Updated with your answer'};
+  if (c.replace && S.meals.length) S.meals[S.meals.length - 1] = meal; else S.meals.push(meal);
+  addFlags(out.flags); S.clarify = null; S.photo = null; S.mealSel = null; S.caption = '';
+}
+const slotNow = () => { const h = new Date().getHours(); return h < 11 ? 'breakfast' : h < 16 ? 'lunch' : 'dinner'; };
+
 function render(){
   renderTabs();
   if (S.sheet === 'records' && !S.epic) S.sheet = null;
   $('view').innerHTML = S.sheet === 'epic' ? vEpicConnect() : S.sheet === 'records' ? vRecords() : ({today:vToday, checkin:vCheckin, meals:vMeals, progress:vProgress, goals:vGoals})[S.tab]();
-  window.claude?.hot?.snapshot?.(() => ({...S, photo:null}));
+  renderBanner();
+  window.claude?.hot?.snapshot?.(() => ({...S, photo:null, clarify: S.clarify ? {...S.clarify, blob:null} : null, nudge:null, simRunning:false}));
 }
 
 /* ---------- side panel ---------- */
@@ -815,6 +986,18 @@ document.addEventListener('click', e => {
   else if (b.dataset.mood) { S.mood = b.dataset.mood; render(); }
   else if (b.dataset.note) { S.note = NOTES[b.dataset.note]; render(); }
   else if (b.dataset.meal) { S.mealSel = b.dataset.meal; S.photo = null; render(); }
+  else if (b.dataset.nq) { const w = b.dataset.nq; S.nudge = null; renderBanner(); S.mood = w; S.note = ''; act(async () => {
+    const q = QUADS.find(q => q.words.includes(w)), c = {time:now(), emotion:w, pleasantness:q.p, energy:q.e, note:'', via:'one-tap'};
+    const out = await askCoach('reply', {type:'mood_checkin', ...c}, {fallback:() => rulesReply(c)});
+    c.reply = String(out.message || ''); S.checkins.push(c); S.message = c.reply; addFlags(out.flags); S.mood = null; }); }
+  else if ('nmeal' in b.dataset) { S.nudge = null; S.tab = 'meals'; S.sheet = null; render(); }
+  else if ('nlater' in b.dataset || 'nclose' in b.dataset) { S.nudge = null; renderBanner(); }
+  else if (b.id === 'simDay') playDay();
+  else if (b.dataset.try) { const p = NUDGE_PLAN.find(x => b.dataset.try === 'mood' ? x.kind === 'mood' : x.kind === 'meal'); S.nudge = {...p, t:now()}; renderBanner(); }
+  else if (b.dataset.csrc && S.clarify) { S.clarify.source = b.dataset.csrc; render(); }
+  else if (b.dataset.cpalm && S.clarify) { S.clarify.palms = +b.dataset.cpalm; render(); }
+  else if (b.id === 'clarGo' && S.clarify) act(submitClarify);
+  else if (b.id === 'clarSkip') { S.clarify = null; render(); }
   else if (b.id === 'share') act(async () => {
     S.note = S.note.trim();
     const q = QUADS.find(q => q.words.includes(S.mood));
@@ -828,18 +1011,18 @@ document.addEventListener('click', e => {
     const event = sm ? {type:'meal_photo', photo_description:sm.desc, caption:S.caption} : {type:'meal_photo', caption:S.caption};
     const text = sm ? sm.desc + ' ' + S.caption : S.caption;
     const claudeSees = S.engine === 'claude' && sample && (sm || imagesOK || S.caption);
-    if (!sm && !claudeSees && !rulesMeal(text).items) {
-      S.notice = S.engine === 'claude' && sample ? 'Claude can’t receive photos in this view. Add a caption such as “grilled chicken, quinoa, roasted vegetables”.'
-        : 'The rules coach can’t see photos, only captions. Add a caption such as “grilled chicken, quinoa, roasted vegetables”, or switch the coach brain to Claude.';
-      return;
-    }
+    const ask = (q, guess = '', replace = false) => { S.clarify = {question:q, guess, food: S.caption || '', source:null, palms:1, sm: sm?.id || null, name: sm ? sm.name : (S.caption || 'Your meal'), thumb: S.photo?.thumb || null, blob: S.photo?.blob || null, replace}; };
+    if ((sm?.unclear && !S.caption) || (!sm && !claudeSees && !rulesMeal(text).items)) { ask(sm ? 'Hmm, what’s in the stew? 🤔' : 'I can’t quite tell what this is. Help me out?'); return; }
     const out = await askCoach('meal', event, {image: S.photo?.blob, fallback:() => rulesMeal(text)});
-    if (out.unrecognised) { S.notice = 'The rules coach didn’t recognise any food in that caption. Try naming the foods, e.g. “chicken, quinoa, vegetables”.'; return; }
+    if (out.unrecognised) { ask('Hmm, not sure what that is. What did you eat?'); return; }
     const meal = {time:now(), name: sm ? sm.name : (S.caption || 'Your photo'), items: Array.isArray(out.items) ? out.items.map(String) : [],
       calories:num(out.calories), protein_g:num(out.protein_g), carbs_g:num(out.carbs_g), fat_g:num(out.fat_g), score:num(out.score), tip:String(out.tip||''),
       thumb: S.photo?.thumb || null, truth: sm?.truth || null,
       by: out._engine.startsWith('Claude') ? (S.photo && imagesOK ? 'Estimated by Claude from your photo' : 'Estimated by Claude from the description') : 'Rules coach: rough estimate from the foods named in the caption'};
-    S.meals.push(meal); addFlags(out.flags); S.mealSel = null; S.photo = null; S.caption = '';
+    meal.slot = slotNow();
+    S.meals.push(meal); addFlags(out.flags);
+    if (out.clarify && num(out.confidence ?? 1) < 0.6) ask(String(out.clarify), String(out.guess || ''), true);
+    S.mealSel = null; S.photo = null; S.caption = '';
   });
   else if (b.id === 'finish') act(async () => {
     const r = report('today');
@@ -888,6 +1071,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'caption') S.caption = e.target.value;
+  if (e.target.id === 'clarFood' && S.clarify) { const had = !!S.clarify.food.trim(); S.clarify.food = e.target.value; if (had !== !!e.target.value.trim()) { const pos = e.target.selectionStart; render(); const el = $('clarFood'); el.focus(); el.setSelectionRange(pos, pos); } }
   if (e.target.dataset?.ecat) { const k = e.target.dataset.ecat, c = new Set(S.epicCats || EPIC_CATS.map(x => x[0])); e.target.checked ? c.add(k) : c.delete(k); S.epicCats = EPIC_CATS.map(x => x[0]).filter(x => c.has(x)); render(); }
   if (e.target.id === 'note') S.note = e.target.value;
   const g = id => S.goals.find(x => x.id === id), d = e.target.dataset;
@@ -934,7 +1118,7 @@ $('clock').textContent = now();
 function start(d){
   if (d && typeof d === 'object' && d.tab) S = {...S, ...d, photo:null};
   if (!Array.isArray(S.goals)) S.goals = defaultGoals();
-  render(); renderLog(); renderBench(); renderEngine();
+  render(); renderLog(); renderBench(); renderNudges(); renderEngine();
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 (async () => {
