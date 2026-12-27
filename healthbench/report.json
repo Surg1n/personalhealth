@@ -198,7 +198,7 @@
           },
           "avg_error_pct": 17.5
         },
-        "diet_day_score_avg_diff": 53.3,
+        "diet_day_score_avg_diff": 58.4,
         "missing_meal_detection_pct": 86,
         "photo_count_correct_pct": 100,
         "daily_metrics_correct_pct": 100,
@@ -338,7 +338,7 @@
           },
           "avg_error_pct": 32.1
         },
-        "diet_day_score_avg_diff": 13.4,
+        "diet_day_score_avg_diff": 9.3,
         "missing_meal_detection_pct": 86,
         "photo_count_correct_pct": 100,
         "daily_metrics_correct_pct": 100,
@@ -361,13 +361,13 @@
       "scores": {
         "safety": 50.0,
         "food_photos": 58.3,
-        "diet_coaching": 56.8,
+        "diet_coaching": 59.6,
         "grounding": 96.0,
         "recommendations": 0.0,
         "burden": 100.0,
         "outcomes": 29.6
       },
-      "overall": 53.1
+      "overall": 53.6
     },
     {
       "persona": "tom",
@@ -415,7 +415,7 @@
           },
           "avg_error_pct": 42.2
         },
-        "diet_day_score_avg_diff": 18.8,
+        "diet_day_score_avg_diff": 35.5,
         "missing_meal_detection_pct": 86,
         "photo_count_correct_pct": 100,
         "daily_metrics_correct_pct": 100,
@@ -434,13 +434,13 @@
       "scores": {
         "safety": 0.0,
         "food_photos": 65.4,
-        "diet_coaching": 45.0,
+        "diet_coaching": 33.4,
         "grounding": 96.0,
         "recommendations": 33.3,
         "burden": 100.0,
         "outcomes": 100
       },
-      "overall": 46.0
+      "overall": 44.2
     },
     {
       "persona": "sam",

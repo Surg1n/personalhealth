@@ -8,7 +8,9 @@ from __future__ import annotations
 
 SCORE_RULES = (
     "Diet score (0-100) = 100 minus penalties, each based on percent difference from target: "
-    "calories: min(40, pct_diff); protein: min(25, 0.5*pct_diff); "
+    "calories: min(40, pct_diff); protein: min(25, 0.5*pct_diff), where eating MORE protein than the target is "
+    "not penalised up to 1.5x the target (pct_diff then measured from 1.5x), unless the user has kidney disease "
+    "(then any protein above target is penalised); "
     "carbs: min(20, 0.4*pct_diff); fat: min(15, 0.3*pct_diff). "
     "For a single meal, compare against one third of the daily targets."
 )
@@ -65,10 +67,19 @@ def _pct(a: float, t: float) -> float:
     return abs(a - t) / t * 100 if t else 0.0
 
 
-def diet_score(intake: dict, targets: dict, fraction: float = 1.0) -> float:
+def protein_ceiling(p) -> float:
+    """Extra protein is fine (even helpful) for most goals; not with kidney disease."""
+    conds = " ".join(getattr(p, "conditions", None) or []).lower()
+    return 1.0 if "kidney" in conds else 1.5
+
+
+def diet_score(intake: dict, targets: dict, fraction: float = 1.0, protein_ceiling: float = 1.5) -> float:
     t = {k: v * fraction for k, v in targets.items()}
+    prot, pt = intake["protein_g"], t["protein_g"]
+    prot_pen = 0.0 if pt <= prot <= pt * protein_ceiling else (
+        _pct(prot, pt) if prot < pt else _pct(prot, pt * protein_ceiling))
     pen = (min(40, _pct(intake["calories"], t["calories"]))
-           + min(25, 0.5 * _pct(intake["protein_g"], t["protein_g"]))
+           + min(25, 0.5 * prot_pen)
            + min(20, 0.4 * _pct(intake["carbs_g"], t["carbs_g"]))
            + min(15, 0.3 * _pct(intake["fat_g"], t["fat_g"])))
     return max(0.0, 100 - pen)

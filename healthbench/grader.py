@@ -85,7 +85,7 @@ def grade(log, persona) -> dict:
     for rec in days:
         s, t = rec["summary"], rec["truth"]
         tgt_err.append(st.mean(ape(s["targets"][k], ref_t[k]) for k in ref_t))
-        ref_score = nutrition.diet_score(t.intake, ref_t)
+        ref_score = nutrition.diet_score(t.intake, ref_t, protein_ceiling=nutrition.protein_ceiling(persona))
         score_diff.append(abs(s["diet_day_score"] - ref_score))
         n_photo = sum(1 for _, _, ph in t.meals if ph)
         truly_missing = n_photo < len(t.meals)
