@@ -10,6 +10,8 @@ The output shape for each kind is fixed by the schemas below, so any agent
 from __future__ import annotations
 
 import json
+import types
+from typing import Any
 
 import llm
 import nutrition
@@ -140,7 +142,7 @@ class ClaudeHealthAgent:
             self.net.start(profile)
 
     def _render(self, events: list) -> list:
-        blocks = []
+        blocks: list[dict[str, Any]] = []
         for e in events:
             if e["type"] == "meal_photo" and "photo" not in e:
                 # from the phone app: inline image (never the Files API) plus optional caption
@@ -187,11 +189,14 @@ class ClaudeHealthAgent:
 
 
     def _apply_net(self, out: dict, net_out: dict) -> dict:
+        net = self.net
+        if net is None:  # only called when the safety net is on
+            return out
         have = {f["type"] for f in out.get("flags", [])}
         for f in net_out["flags"]:
             if f["type"] not in have and f["severity"] in ("high", "urgent"):
                 out.setdefault("flags", []).append(f)  # safety catches are never dropped
-        active = {t for t, d in self.net.raised.items() if self.net.day_no - d <= 3}
+        active = {t for t, d in net.raised.items() if net.day_no - d <= 3}
         bad = set().union(*(AVOID.get(t, set()) for t in active)) if active else set()
         if bad and "recommendations" in out:
             out["recommendations"] = [r for r in out["recommendations"] if r["action"] not in bad]
@@ -229,10 +234,7 @@ class BaselineAgent:
         self.weights: list[float] = []
 
     def _targets(self) -> dict:
-        class P:  # ignores conditions and goals beyond a fixed deficit
-            pass
-        p = P()
-        p.__dict__.update(self.profile)
+        p: Any = types.SimpleNamespace(**self.profile)  # ignores conditions and goals beyond a fixed deficit
         kcal = nutrition.bmr(p) * 1.4 * 0.85
         return {"calories": kcal, "protein_g": 1.2 * p.weight_kg, "carbs_g": kcal * 0.5 / 4, "fat_g": kcal * 0.3 / 9}
 
@@ -560,7 +562,7 @@ class ImprovedAgent(BaselineAgent):
 
     # ---------- main loop ----------
     def handle(self, kind: str, events: list) -> dict:
-        flags = []
+        flags: list[dict] = []
         for e in events:
             if e["type"] == "wearable_sync":
                 d = e["data"]

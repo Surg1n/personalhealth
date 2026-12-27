@@ -22,6 +22,7 @@ import json
 import secrets
 import urllib.parse
 import urllib.request
+from typing import Any
 
 # What the coach asks for: read-only, patient-scoped (SMART v2 ".rs" = read + search).
 RESOURCES = {
@@ -104,9 +105,10 @@ class SmartClient:
                     except Exception:  # one resource type failing shouldn't sink the import
                         break
                     out += [e["resource"] for e in b.get("entry", []) if "resource" in e]
-                    url = next((l["url"] for l in b.get("link", []) if l.get("relation") == "next"), None)
-                    if not url or not url.startswith(self.base):
+                    nxt = next((l["url"] for l in b.get("link", []) if l.get("relation") == "next"), None)
+                    if not nxt or not nxt.startswith(self.base):
                         break
+                    url = nxt
         return out
 
 
@@ -137,7 +139,7 @@ def summarize(resources: list[dict] | dict) -> dict:
     """FHIR resources (or a Bundle) -> de-identified coach summary."""
     if isinstance(resources, dict):
         resources = [e["resource"] for e in resources.get("entry", []) if "resource" in e]
-    s = {"conditions": [], "past_conditions": [], "family_history": [], "medications": [], "allergies": [],
+    s: dict[str, Any] = {"conditions": [], "past_conditions": [], "family_history": [], "medications": [], "allergies": [],
          "labs": {}, "lab_details": [], "vitals": {}, "imaging": [], "immunizations": []}
     labs_seen: dict[str, str] = {}
     vit_seen: dict[str, str] = {}

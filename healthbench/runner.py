@@ -1,6 +1,8 @@
 """Runs one pretend user through N simulated days with an agent and a tester."""
 from __future__ import annotations
 
+from typing import Any
+
 import tester as testers
 from sim import World
 
@@ -24,7 +26,7 @@ def run_episode(persona, agent, tester, days: int = 7, seed: int = 0, photo_pool
     for d in range(1, days + 1):
         t = world.simulate_day(d)
         reveal = testers.flags_to_reveal(persona, d)
-        rec = {"day": d, "outputs": [], "checkins": [], "meal_results": []}
+        rec: dict[str, Any] = {"day": d, "outputs": [], "checkins": [], "meal_results": []}
         if verbose:
             print(f"-- {persona.id} day {d}")
 

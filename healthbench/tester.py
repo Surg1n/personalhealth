@@ -139,7 +139,11 @@ class HumanTester:
 
 
 def make(kind: str, model: str):
-    return {"scripted": ScriptedTester, "human": HumanTester}.get(kind, None)() if kind in ("scripted", "human") else AITester(model)
+    if kind == "scripted":
+        return ScriptedTester()
+    if kind == "human":
+        return HumanTester()
+    return AITester(model)
 
 
 if __name__ == "__main__":

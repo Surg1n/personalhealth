@@ -116,9 +116,10 @@ def to_metrics(kind: str, item: dict) -> dict:
 KINDS = ("dailies", "sleeps", "hrv", "stressDetails", "bodyComps")
 
 
-def parse_push(body: dict) -> tuple[list[tuple[str, str, dict]], list[tuple[str, str]], list[str]]:
-    """Returns (user_id, date, metrics) rows, (user_id, callback url) pings, and deregistered user ids."""
-    rows, pings = [], []
+def parse_push(body: dict) -> tuple[list[tuple[str, str, dict]], list[tuple[str, str, str]], list[str]]:
+    """Returns (user_id, date, metrics) rows, (user_id, callback url, kind) pings, and deregistered user ids."""
+    rows: list[tuple[str, str, dict]] = []
+    pings: list[tuple[str, str, str]] = []
     for kind in KINDS:
         for it in body.get(kind) or []:
             if not isinstance(it, dict) or "userId" not in it:
