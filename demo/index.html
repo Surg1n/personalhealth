@@ -70,6 +70,15 @@ h3{font-size:17px;margin:0 0 6px}
 textarea,input[type=text]{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;font-size:16px}
 textarea{min-height:70px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cal{border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:var(--bg)}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px}
+.cal .hd button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:36px;min-height:36px;font-size:16px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal .g span{font-size:11px;color:var(--mute);padding:2px 0}
+.cal .g button{border:0;background:none;border-radius:9px;min-height:34px;font-size:14px;color:var(--ink)}
+.cal .g button:disabled{color:#c4c3cf}
+.cal .g button[aria-pressed=true]{background:var(--band);color:#fff;font-weight:700}
+.cal .g button.today{outline:1.5px solid var(--line)}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 11px;font-size:13px;min-height:34px}
 .meals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .meal{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:6px;font-size:12.5px;text-align:center;line-height:1.25}
@@ -230,7 +239,7 @@ const MEALS = [
 ];
 
 /* ---------- state ---------- */
-let S = {goals:null, notice:null, tab:'today', engine:'claude', mood:null, note:'', mealSel:null, caption:'', checkins:[], meals:[], flags:[], message:null, day:null, week:null, history:[], log:[], photo:null};
+let S = {goals:null, cal:null, notice:null, tab:'today', engine:'claude', mood:null, note:'', mealSel:null, caption:'', checkins:[], meals:[], flags:[], message:null, day:null, week:null, history:[], log:[], photo:null};
 let busy = false, sample = null, imagesOK = false, claudeState = 'checking';
 
 /* ---------- improved rules coach (from the benchmark failure analysis) ---------- */
@@ -353,9 +362,23 @@ const parseYmd = t => { const [y,m,d] = t.split('-').map(Number); return new Dat
 const addDays = (t, n) => { const d = parseYmd(t); d.setDate(d.getDate()+n); return ymd(d); };
 const fmtDate = t => parseYmd(t).toLocaleDateString([], {month:'short', day:'numeric', year:'numeric'});
 const daysSince = t => Math.round((parseYmd(ymd(new Date())) - parseYmd(t)) / 864e5) + 1;
-const tfLabel = d => (TIMEFRAMES.find(t => t[0] === d) || [0, d + ' days'])[1];
+const tfLabel = d => (TIMEFRAMES.find(t => t[0] === d) || [0, d >= 60 ? `about ${Math.round(d/30.4)} months` : `${Math.round(d/7)} weeks`])[1];
+const MIN_DAYS = 14, MAX_DAYS = 730;
+const daysBetween = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 864e5);
+function calendarHTML(g){
+  const [y, m] = S.cal.month.split('-').map(Number), first = new Date(y, m-1, 1), n = new Date(y, m, 0).getDate();
+  const lo = addDays(g.start, MIN_DAYS), hi = addDays(g.start, MAX_DAYS), due = addDays(g.start, g.days), today = ymd(new Date());
+  const ym = d => ymd(d).slice(0,7), prev = new Date(y, m-2, 1), next = new Date(y, m, 1);
+  let cells = ['S','M','T','W','T','F','S'].map(d => `<span>${d}</span>`).join('') + '<i></i>'.repeat(first.getDay());
+  for (let d = 1; d <= n; d++) { const t = `${y}-${pad(m)}-${pad(d)}`;
+    cells += `<button data-calday="${g.id}:${t}" ${t < lo || t > hi ? 'disabled' : ''} aria-pressed="${t === due}" class="${t === today ? 'today' : ''}" aria-label="${fmtDate(t)}">${d}</button>`; }
+  return `<div class="cal" role="group" aria-label="Pick a deadline"><div class="hd"><button data-calnav="${ym(prev)}" ${ym(prev) < lo.slice(0,7) ? 'disabled' : ''} aria-label="Previous month">‹</button>
+    <span>${first.toLocaleDateString([], {month:'long', year:'numeric'})}</span><button data-calnav="${ym(next)}" ${ym(next) > hi.slice(0,7) ? 'disabled' : ''} aria-label="Next month">›</button></div>
+    <div class="g">${cells}</div><div class="mute" style="margin-top:6px">Any date from ${fmtDate(lo)} to ${fmtDate(hi)} (2 weeks to 2 years).</div></div>`;
+}
 const fmtV = (m, v) => v == null ? '—' : m === 'steps' ? r0(v).toLocaleString() : Number(v).toFixed(METRICS[m].dec);
 let gid = 0;
+const namedGoals = () => S.goals.filter(g => String(g.label || '').trim());
 function newGoal(type, extra = {}){
   const p = PRESETS[type] || {label:'', metric:'self', target:8, days:91};
   return {id:'g' + Date.now().toString(36) + (gid++), type, label:p.label, metric:p.metric, target:p.target, days:p.days, start:ymd(new Date()), startRating:3, rating:null, ...extra};
@@ -409,7 +432,7 @@ function goalReport(g, scope){
 const unitOf = m => METRICS[m].unit ? ' ' + METRICS[m].unit : '';
 const goalScore = rs => { const sc = rs.map(r => r.score).filter(x => x != null); return sc.length ? r0(avg(sc)) : null; };
 function report(scope){
-  const v = values(scope), d = dims(v), goals = S.goals.map(g => goalReport(g, scope));
+  const v = values(scope), d = dims(v), goals = namedGoals().map(g => goalReport(g, scope));
   const ds = d.map(x => x.score).filter(x => x != null);
   return {scope, values:v, dims:d, goals, wellness: ds.length ? r0(avg(ds)) : null, goal_score: goalScore(goals)};
 }
@@ -449,7 +472,7 @@ ${SAFETY_CHECKLIST}
 
 Diet scoring rules: ${SCORE_RULES}
 Daily targets: ${JSON.stringify(TARGETS)}
-User profile: ${JSON.stringify({...PROFILE, goals: S.goals.map(goalText)})}
+User profile: ${JSON.stringify({...PROFILE, goals: namedGoals().map(goalText)})}
 Today's wearable data: ${JSON.stringify(HEALTH)}
 Today so far: ${JSON.stringify({checkins:S.checkins.map(c=>({time:c.time,emotion:c.emotion,note:c.note})), meals:S.meals.map(m=>({time:m.time,name:m.name,calories:m.calories,protein_g:m.protein_g,carbs_g:m.carbs_g,fat_g:m.fat_g})), active_flags:S.flags.map(f=>f.type)})}
 ${alerts.length ? `Automated safety checks raised: ${JSON.stringify(alerts)}. Confirm or dismiss each one in your flags, based on the evidence.\n` : ''}
@@ -521,7 +544,7 @@ function vToday(){
   ${S.notice ? `<div class="flag caution">${esc(S.notice)}</div>` : ''}
   <button class="btn acc" id="finish" ${busy?'disabled':''}>${spin('Finish my day')}</button>
   ${S.day ? dayCard(S.day) : ''}
-  <div class="card" style="margin-top:12px"><h3>Your goals</h3>${S.goals.length ? S.goals.map(g=>`<div class="mrow" style="margin:4px 0"><span>${esc(g.label || 'My goal')}</span><span class="mute">${fmtV(g.metric,g.target)}${esc(unitOf(g.metric))} by ${fmtDate(addDays(g.start,g.days))}</span></div>`).join('') : '<p class="mute">No goals yet.</p>'}
+  <div class="card" style="margin-top:12px"><h3>Your goals</h3>${namedGoals().length ? namedGoals().map(g=>`<div class="mrow" style="margin:4px 0"><span>${esc(g.label || 'My goal')}</span><span class="mute">${fmtV(g.metric,g.target)}${esc(unitOf(g.metric))} by ${fmtDate(addDays(g.start,g.days))}</span></div>`).join('') : '<p class="mute">No goals yet.</p>'}
   <button class="btn ghost" data-go="goals" style="margin-top:8px">${S.goals.length ? 'Edit goals' : 'Set your goals'}</button><div class="mute" style="margin-top:6px">Allergy: peanuts · Targets: ${TARGETS.calories} kcal, ${TARGETS.protein_g} g protein</div></div>`;
 }
 const sbar = v => v == null ? '<span class="mute">—</span>' : `<div class="cell"><div class="bar"><i class="${v<50?'over':''}" style="width:${v}%"></i></div><b>${v}</b></div>`;
@@ -582,7 +605,7 @@ function vProgress(){
   <button class="btn acc" id="weekBtn" ${busy?'disabled':''}>${spin(w ? 'Refresh my weekly report' : 'Get my coach’s weekly report')}</button>
   ${w ? `<div class="card coach" style="margin-top:12px"><div class="mute">Your coach</div>${esc(w.message)}${(w.recommendations||[]).length ? `<h3 style="margin-top:10px">Next week</h3><ul class="list">${w.recommendations.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}
   <div class="card" style="margin-top:12px"><h3>Progress toward your goals</h3><div class="mute">% and bar: how far you’ve come toward the outcome. Line: where you should be by now to meet the deadline. Ahead / on track / behind compares the two.</div>${goalRows(r, w?.goal_notes)}
-  ${S.goals.some(g=>g.metric==='self') ? S.goals.filter(g=>g.metric==='self').map(g=>`<label class="mute" for="rate-${g.id}">How close do you feel to “${esc(g.label)}”? (0–10)</label><input type="range" id="rate-${g.id}" data-grate="${g.id}" min="0" max="10" step="1" value="${g.rating ?? g.startRating}" style="width:100%">`).join('') : ''}</div>
+  ${namedGoals().some(g=>g.metric==='self') ? namedGoals().filter(g=>g.metric==='self').map(g=>`<label class="mute" for="rate-${g.id}">How close do you feel to “${esc(g.label)}”? (0–10)</label><input type="range" id="rate-${g.id}" data-grate="${g.id}" min="0" max="10" step="1" value="${g.rating ?? g.startRating}" style="width:100%">`).join('') : ''}</div>
   <div class="card"><h3>Every dimension</h3>${dimRows(r, w?.dimension_notes)}</div>
   <div class="card"><h3>Day by day</h3>
   ${weekChart('Mood (−2 to +2, shifted)', 'plv', 4, v => v < 2, v => (v-2 >= 0 ? '+' : '') + (v-2).toFixed(1))}
@@ -593,7 +616,8 @@ function vProgress(){
 }
 function vGoals(){
   const chosen = t => S.goals.find(g => g.type === t);
-  return `<h2>What do you want to work on?</h2><div class="mute" style="margin:-6px 0 10px">Tap to choose. Set a target and a deadline for each.</div>
+  return `<h2>What do you want to work on?</h2><div class="mute" style="margin:-6px 0 10px">Pick as many as you like, and add as many of your own as you want. Each goal gets its own target and deadline.</div>
+  ${S.goals.length ? `<div class="mute" style="margin-bottom:6px"><b style="color:var(--ink)">${S.goals.length} goal${S.goals.length>1?'s':''}</b> selected</div>` : ''}
   <div class="chips">${Object.entries(PRESETS).map(([t,p])=>`<button class="chip" data-gpreset="${t}" aria-pressed="${!!chosen(t)}" style="${chosen(t)?'background:var(--band);color:#fff;border-color:var(--band)':''};min-height:40px;font-size:14.5px">${chosen(t)?'✓ ':''}${esc(p.label)}</button>`).join('')}
   <button class="chip" id="gcustom" style="min-height:40px;font-size:14.5px">+ My own goal</button></div>
   ${S.goals.map(g=>{ const m = METRICS[g.metric], base = baseOf(g);
@@ -602,8 +626,10 @@ function vGoals(){
       <label class="mute" for="gm-${g.id}" style="display:block;margin-top:8px">Measure it by</label><select id="gm-${g.id}" data-gmetric="${g.id}" style="width:100%;font-size:16px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)">${Object.entries(METRICS).map(([k,x])=>`<option value="${k}" ${k===g.metric?'selected':''}>${esc(x.label)}</option>`).join('')}</select>` : ''}
     <label class="mute" for="gt-${g.id}" style="display:block;margin-top:8px">Target: ${esc(m.label)} (now ${fmtV(g.metric, base)} ${esc(m.unit)})</label>
     <input type="text" inputmode="decimal" id="gt-${g.id}" data-gtarget="${g.id}" value="${g.target}">
-    <div class="mute" style="margin-top:8px">By when?</div><div class="chips">${TIMEFRAMES.map(([d,l])=>`<button class="chip" data-gdays="${g.id}:${d}" aria-pressed="${g.days===d}" style="${g.days===d?'background:var(--band);color:#fff;border-color:var(--band)':''}">${l}</button>`).join('')}</div>
-    <div class="mute">Due ${fmtDate(addDays(g.start, g.days))}</div></div>`;}).join('')}
+    <div class="mute" style="margin-top:8px">By when?</div><div class="chips">${TIMEFRAMES.map(([d,l])=>`<button class="chip" data-gdays="${g.id}:${d}" aria-pressed="${g.days===d}" style="${g.days===d?'background:var(--band);color:#fff;border-color:var(--band)':''}">${l}</button>`).join('')}${(() => { const own = !TIMEFRAMES.some(t => t[0] === g.days), open = S.cal?.id === g.id;
+      return `<button class="chip" data-cal="${g.id}" aria-expanded="${open}" aria-pressed="${own}" style="${own?'background:var(--band);color:#fff;border-color:var(--band)':''}">📅 ${own ? fmtDate(addDays(g.start, g.days)) : 'Pick a date'}</button>`; })()}</div>
+    ${S.cal?.id === g.id ? calendarHTML(g) : ''}
+    <div class="mute">Due ${fmtDate(addDays(g.start, g.days))} · ${tfLabel(g.days)}</div></div>`;}).join('')}
   ${S.goals.length ? `<button class="btn acc" data-go="today">Done</button>` : '<p class="mute">Pick at least one goal to get progress scores.</p>'}
   <p class="mute" style="margin-top:10px">Healthspan index: a simple demo composite of sleep, steps, diet, resting heart rate and mood. It is not a validated medical measure.</p>`;
 }
@@ -691,8 +717,13 @@ document.addEventListener('click', e => {
   else if (b.dataset.gpreset) { const t = b.dataset.gpreset, i = S.goals.findIndex(g => g.type === t);
     if (i >= 0) S.goals.splice(i, 1); else S.goals.push(newGoal(t)); S.day = null; S.week = null; render(); }
   else if (b.id === 'gcustom') { S.goals.push(newGoal('custom')); render(); }
+  else if (b.dataset.cal) { const g = S.goals.find(x => x.id === b.dataset.cal);
+    S.cal = S.cal?.id === b.dataset.cal || !g ? null : {id:g.id, month:addDays(g.start, g.days).slice(0,7)}; render(); }
+  else if (b.dataset.calnav && S.cal) { S.cal.month = b.dataset.calnav; render(); }
+  else if (b.dataset.calday) { const [id, t] = b.dataset.calday.split(':'), g = S.goals.find(x => x.id === id);
+    if (g) { g.days = Math.max(MIN_DAYS, Math.min(MAX_DAYS, daysBetween(g.start, t))); S.cal = null; S.week = null; S.day = null; } render(); }
   else if (b.dataset.gremove) { S.goals = S.goals.filter(g => g.id !== b.dataset.gremove); S.week = null; render(); }
-  else if (b.dataset.gdays) { const [id, d] = b.dataset.gdays.split(':'); const g = S.goals.find(x => x.id === id); if (g) g.days = +d; S.week = null; render(); }
+  else if (b.dataset.gdays) { const [id, d] = b.dataset.gdays.split(':'); const g = S.goals.find(x => x.id === id); if (g) g.days = +d; S.cal = null; S.week = null; render(); }
   else if (b.id === 'sim') { simulateWeek(); render(); }
   else if (b.id === 'weekBtn') act(async () => {
     const out = await askCoach('week', {type:'week', days:S.history.map(({plv, ...d}) => d), report:compact(report('week'))}, {fallback: rulesWeek});
