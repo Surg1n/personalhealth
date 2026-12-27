@@ -1,4 +1,6 @@
 # BAM! Set goals. Live results.
+
+<img src="branding/bam-wordmark.png" alt="BAM! Set goals. Live results." width="420">
 SUNDAI #156: Build and Challenge the AI of 2027
 
 A personal health coach agent and a benchmark for testing it. The agent reads wearable data, medical records,
