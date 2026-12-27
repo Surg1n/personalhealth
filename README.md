@@ -36,3 +36,7 @@ Coach is not a medical device and does not give medical advice.
 ## Medical records (Epic)
 
 Users can connect their Epic (MyChart) record through SMART on FHIR, read-only. See [EPIC.md](EPIC.md). The laptop demo simulates this with a made-up record for Alex, and `demo/sim_alex.py` generates Alex's 14 days of sample data plus the goal-vs-actual dashboard's files.
+
+## Wearables (Garmin, including the Cirqa band)
+
+Garmin data reaches the coach through Apple Health / Health Connect today. The full data (HRV, stress, Body Battery, sleep score) comes through Garmin's Health API once Garmin approves a developer account. See [GARMIN.md](GARMIN.md).

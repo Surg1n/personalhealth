@@ -1,6 +1,7 @@
 // iPhone: Apple Health (HealthKit). Covers Apple Watch and most wearables that sync to Apple Health.
 // Needs a development build (not Expo Go) and the HealthKit capability.
 import AppleHealthKit, { HealthInputOptions, HealthKitPermissions, HealthValue } from 'react-native-health';
+import { estimateRestingHr } from './restingHr';
 import type { HealthSnapshot } from './types';
 
 export const healthSourceName = 'Apple Health';
@@ -8,7 +9,7 @@ export const healthSourceName = 'Apple Health';
 const P = AppleHealthKit.Constants.Permissions;
 const permissions: HealthKitPermissions = {
   permissions: {
-    read: [P.SleepAnalysis, P.StepCount, P.RestingHeartRate, P.HeartRateVariability, P.Weight, P.BodyFatPercentage],
+    read: [P.SleepAnalysis, P.StepCount, P.RestingHeartRate, P.HeartRate, P.HeartRateVariability, P.Weight, P.BodyFatPercentage],
     write: [],
   },
 };
@@ -45,11 +46,18 @@ export async function readToday(): Promise<HealthSnapshot> {
     .reduce((ms, s) => ms + (new Date(s.endDate).getTime() - new Date(s.startDate).getTime()), 0);
   const hrvValue = hrv?.[0]?.value;
 
+  // Some wearables (Garmin, e.g. the Cirqa) share heart rate but no resting value: work it out overnight.
+  let restingHr = rhr?.value;
+  if (restingHr == null) {
+    const hr = await call<HealthValue[]>((cb) => AppleHealthKit.getHeartRateSamples({ ...since, ascending: true, limit: 5000 }, cb));
+    restingHr = estimateRestingHr((hr ?? []).map((x) => ({ t: new Date(x.startDate).getTime(), bpm: x.value })));
+  }
+
   return {
     source: healthSourceName,
     sleep_hours: asleepMs ? Math.round((asleepMs / 3.6e6) * 10) / 10 : undefined,
     steps: steps?.value != null ? Math.round(steps.value) : undefined,
-    resting_hr: rhr?.value,
+    resting_hr: restingHr,
     hrv_ms: hrvValue != null ? Math.round(hrvValue < 1 ? hrvValue * 1000 : hrvValue) : undefined,
     weight_kg: weight?.value != null ? Math.round(weight.value / 100) / 10 : undefined,
     body_fat_pct: fat?.value,

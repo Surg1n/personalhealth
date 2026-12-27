@@ -13,6 +13,7 @@ HIPAA-eligible services under a BAA, and a signed BAA for the AI provider.
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
 import secrets
@@ -26,6 +27,7 @@ from pydantic import BaseModel, Field
 
 import agents
 import fhir
+import garmin
 
 AGENT_KIND = os.environ.get("COACH_AGENT", "improved")  # improved | claude | baseline
 MODEL = os.environ.get("COACH_MODEL", "claude-opus-5-5")
@@ -102,8 +104,15 @@ def events(batch: EventBatch, s: dict = Depends(session)):
         img = e.get("image")
         if img and len(img.get("data", "")) > 7_000_000:  # ~5 MB photo
             raise HTTPException(413, "Photo too large")
+    events_in = batch.events
+    g = s.get("garmin_days") or {}
+    if g:  # newest Garmin day not yet given to the coach goes first; the phone's own readings can still update it
+        day = max(g)
+        if s.get("garmin_sent") != (day, json.dumps(g[day], sort_keys=True)):
+            events_in = [{"type": "wearable_sync", "time": "", "source": "garmin", "data": g[day]}, *events_in]
+            s["garmin_sent"] = (day, json.dumps(g[day], sort_keys=True))
     try:
-        return s["agent"].handle(batch.kind, batch.events)
+        return s["agent"].handle(batch.kind, events_in)
     except Exception as ex:  # don't leak details (or health data) in errors
         logging.error("agent error: %s", type(ex).__name__)
         raise HTTPException(502, "The coach is unavailable right now. Please try again.")
@@ -197,9 +206,114 @@ def records_delete(s: dict = Depends(session)):
     return {"connected": False}
 
 
+# ---------------- Garmin (Cirqa band, watches): Health API ----------------
+# Switched off until GARMIN_CLIENT_ID, GARMIN_CLIENT_SECRET, GARMIN_REDIRECT_URI and GARMIN_PUSH_SECRET are set (GARMIN.md).
+GARMIN_PENDING: dict[str, dict] = {}  # state -> {verifier, token, created}
+GARMIN_LINKS: dict[str, dict] = {}    # Garmin user id -> {session, access, refresh, expires}. Memory only in the prototype.
+
+
+def _garmin_on():
+    if not garmin.configured() or not os.environ.get("GARMIN_PUSH_SECRET"):
+        raise HTTPException(503, "Garmin connection isn't configured on this server")
+
+
+@app.post("/wearables/garmin/start")
+def garmin_start(authorization: str = Header(default=""), s: dict = Depends(session)):
+    _garmin_on()
+    url, pend = garmin.authorize_url()
+    now = time.time()
+    for k in [k for k, v in GARMIN_PENDING.items() if now - v["created"] > 600]:
+        GARMIN_PENDING.pop(k, None)
+    GARMIN_PENDING[pend["state"]] = {**pend, "token": authorization.removeprefix("Bearer ").strip(), "created": now}
+    return {"authorize_url": url}
+
+
+@app.get("/wearables/garmin/callback", response_class=HTMLResponse)
+def garmin_callback(state: str = "", code: str = "", error: str = ""):
+    pend = GARMIN_PENDING.pop(state, None)
+    page = lambda msg: f"<!doctype html><meta name=viewport content='width=device-width'><body style='font:18px system-ui;padding:24px'><p>{msg}</p><p>You can return to the Coach app.</p>"  # noqa: E731
+    if error or not pend or time.time() - pend["created"] > 600 or pend["token"] not in SESSIONS:
+        return page("The Garmin connection was cancelled or timed out.")
+    try:
+        tok = garmin.exchange(code, pend["verifier"])
+        uid = garmin.user_id(tok["access_token"])
+    except Exception as ex:
+        logging.error("garmin connect failed: %s", type(ex).__name__)
+        return page("Couldn't connect to Garmin. Nothing was saved.")
+    GARMIN_LINKS[uid] = {"session": pend["token"], "access": tok["access_token"], "refresh": tok.get("refresh_token"),
+                         "expires": time.time() + float(tok.get("expires_in", 0) or 0)}
+    SESSIONS[pend["token"]]["garmin_user"] = uid
+    return page("Garmin is connected. New data arrives after your next sync.")
+
+
+def _garmin_store(uid: str, day: str, metrics: dict):
+    link = GARMIN_LINKS.get(uid)
+    s = SESSIONS.get(link["session"]) if link else None
+    if not s or not day:
+        return
+    days = s.setdefault("garmin_days", {})
+    days[day] = {**days.get(day, {}), **metrics}
+    for old in sorted(days)[:-14]:  # keep two weeks
+        days.pop(old)
+
+
+@app.post("/wearables/garmin/push/{secret}")
+def garmin_push(secret: str, body: dict):
+    """Garmin's push/ping notifications. The secret in the URL stops strangers posting fake data."""
+    want = os.environ.get("GARMIN_PUSH_SECRET", "")
+    if not want or not secrets.compare_digest(secret, want):
+        raise HTTPException(404)
+    rows, pings, gone = garmin.parse_push(body)
+    for uid, day, m in rows:
+        _garmin_store(uid, day, m)
+    for uid, url, kind in pings:
+        link = GARMIN_LINKS.get(uid)
+        if not link:
+            continue
+        try:
+            if link["refresh"] and time.time() > link["expires"] - 60:
+                t = garmin.refresh(link["refresh"])
+                link.update(access=t["access_token"], refresh=t.get("refresh_token", link["refresh"]), expires=time.time() + float(t.get("expires_in", 0) or 0))
+            for it in garmin.fetch_callback(url, link["access"]):
+                _garmin_store(uid, str(it.get("calendarDate", "")), garmin.to_metrics(kind, it))
+        except Exception as ex:
+            logging.error("garmin ping fetch failed: %s", type(ex).__name__)
+    for uid in gone:  # the user disconnected us inside Garmin Connect
+        link = GARMIN_LINKS.pop(uid, None)
+        if link and link["session"] in SESSIONS:
+            SESSIONS[link["session"]].pop("garmin_user", None)
+    return {"ok": True}  # always 200, or Garmin retries
+
+
+@app.get("/wearables/garmin")
+def garmin_status(s: dict = Depends(session)):
+    days = s.get("garmin_days") or {}
+    return {"connected": "garmin_user" in s, "latest_day": max(days) if days else None, "latest": days[max(days)] if days else None}
+
+
+@app.delete("/wearables/garmin")
+def garmin_disconnect(s: dict = Depends(session)):
+    link = GARMIN_LINKS.pop(s.pop("garmin_user", ""), None)
+    s.pop("garmin_days", None)
+    s.pop("garmin_sent", None)
+    if link:
+        try:
+            garmin.deregister(link["access"])  # also tell Garmin to stop sending
+        except Exception as ex:
+            logging.error("garmin deregister failed: %s", type(ex).__name__)
+    return {"connected": False}
+
+
 @app.delete("/session")
 def delete_session(authorization: str = Header(default="")):
-    SESSIONS.pop(authorization.removeprefix("Bearer ").strip(), None)
+    s = SESSIONS.pop(authorization.removeprefix("Bearer ").strip(), None)
+    if s and s.get("garmin_user"):  # "delete my data" also disconnects Garmin
+        link = GARMIN_LINKS.pop(s["garmin_user"], None)
+        if link:
+            try:
+                garmin.deregister(link["access"])
+            except Exception as ex:
+                logging.error("garmin deregister failed: %s", type(ex).__name__)
     return {"deleted": True}
 
 
