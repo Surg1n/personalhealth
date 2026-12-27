@@ -1,24 +1,27 @@
 """Thin wrapper around the Claude API that returns schema-checked JSON."""
+
 from __future__ import annotations
 
 import base64
+import functools
 import json
 import mimetypes
 import os
 
-_client = None
 USAGE = {"input_tokens": 0, "output_tokens": 0, "calls": 0}
 
 
+@functools.cache
 def client():
-    global _client
-    if _client is None:
-        import anthropic
-        _client = anthropic.Anthropic()  # ANTHROPIC_API_KEY or `ant auth login`
-    return _client
+    """The shared Anthropic client, created on first use."""
+    # imported here so the rules-only coaches and the benchmark run without the anthropic package
+    import anthropic  # pylint: disable=import-outside-toplevel
+
+    return anthropic.Anthropic()  # ANTHROPIC_API_KEY or `ant auth login`
 
 
 def image_block(path: str) -> dict:
+    """An image file as a base64 image block for the Messages API."""
     media = mimetypes.guess_type(path)[0] or "image/png"
     with open(path, "rb") as fh:
         data = base64.standard_b64encode(fh.read()).decode()
@@ -31,15 +34,17 @@ def hipaa_mode() -> bool:
     return os.environ.get("HIPAA_MODE") == "1"
 
 
-def call_json(model: str, system: str, messages: list, schema: dict,
-              effort: str = "medium", max_tokens: int = 16000) -> dict:
-    args = dict(
-        model=model,
-        max_tokens=max_tokens,
-        system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-        messages=messages,
-        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
-    )
+def call_json(
+    model: str, system: str, messages: list, schema: dict, effort: str = "medium", max_tokens: int = 16000
+) -> dict:
+    """Ask Claude and return its reply as JSON matching the schema."""
+    args = {
+        "model": model,
+        "max_tokens": max_tokens,
+        "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+        "messages": messages,
+        "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": schema}},
+    }
     if hipaa_mode():
         resp = client().messages.create(**args)
     else:

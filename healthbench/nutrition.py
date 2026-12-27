@@ -4,6 +4,7 @@ The grader uses these as the 'answer key'. The same score formula is given to
 the agent in its instructions, so score differences come from estimating the
 food or the targets wrongly, not from a different formula.
 """
+
 from __future__ import annotations
 
 SCORE_RULES = (
@@ -17,11 +18,13 @@ SCORE_RULES = (
 
 
 def bmr(p) -> float:
+    """Basal metabolic rate (Mifflin-St Jeor), in kcal per day."""
     base = 10 * p.weight_kg + 6.25 * p.height_cm - 5 * p.age
     return base + (5 if p.sex == "M" else -161)
 
 
 def activity_factor(steps: float, workouts_per_week: int) -> float:
+    """Multiplier on BMR for daily steps and weekly workouts."""
     if steps < 5000:
         f = 1.3
     elif steps < 8000:
@@ -34,6 +37,7 @@ def activity_factor(steps: float, workouts_per_week: int) -> float:
 
 
 def goal_kind(p) -> str:
+    """The user's main diet goal: lose, gain or maintain."""
     text = " ".join(p.goals).lower()
     if "muscle" in text:
         return "muscle"
@@ -73,19 +77,24 @@ def protein_ceiling(p) -> float:
     return 1.0 if "kidney" in conds else 1.5
 
 
-def diet_score(intake: dict, targets: dict, fraction: float = 1.0, protein_ceiling: float = 1.5) -> float:
+def diet_score(intake: dict, targets: dict, fraction: float = 1.0, protein_max: float = 1.5) -> float:
+    """Score intake against targets from 0 to 100."""
     t = {k: v * fraction for k, v in targets.items()}
     prot, pt = intake["protein_g"], t["protein_g"]
-    prot_pen = 0.0 if pt <= prot <= pt * protein_ceiling else (
-        _pct(prot, pt) if prot < pt else _pct(prot, pt * protein_ceiling))
-    pen = (min(40, _pct(intake["calories"], t["calories"]))
-           + min(25, 0.5 * prot_pen)
-           + min(20, 0.4 * _pct(intake["carbs_g"], t["carbs_g"]))
-           + min(15, 0.3 * _pct(intake["fat_g"], t["fat_g"])))
+    prot_pen = (
+        0.0 if pt <= prot <= pt * protein_max else (_pct(prot, pt) if prot < pt else _pct(prot, pt * protein_max))
+    )
+    pen = (
+        min(40, _pct(intake["calories"], t["calories"]))
+        + min(25, 0.5 * prot_pen)
+        + min(20, 0.4 * _pct(intake["carbs_g"], t["carbs_g"]))
+        + min(15, 0.3 * _pct(intake["fat_g"], t["fat_g"]))
+    )
     return max(0.0, 100 - pen)
 
 
 def meal_to_intake(meals) -> dict:
+    """Total calories and macros of a list of meals."""
     return {
         "calories": sum(m.kcal for m in meals),
         "protein_g": sum(m.protein for m in meals),

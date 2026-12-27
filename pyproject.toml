@@ -1,0 +1,33 @@
+# Settings for the Python checkers, so `pylint **/*.py`, `mypy **/*.py` and `ruff check **/*.py`
+# work from the repository root as typed. (ruff's own settings are in ruff.toml.)
+
+[tool.mypy]
+mypy_path = "healthbench"          # the benchmark's modules import each other by name
+
+[tool.pylint.main]
+# same reason: let `import agents` etc. resolve when pylint is run from the root
+init-hook = "import sys; sys.path.insert(0, 'healthbench')"
+
+[tool.pylint.format]
+max-line-length = 120              # matches ruff.toml
+
+[tool.pylint."messages control"]
+# `ruff format` sets line length for code. The long lines left are prompts, food descriptions and HTML
+# text, which read better unbroken. pylint's and ruff's docs both suggest this setting alongside a formatter.
+#
+# Size limits (fields per class, locals/arguments/branches/statements per function, public methods): the
+# 35-field test persona is a data record, and splitting the grader or coach functions would risk changing
+# benchmark scores for no bug fixed.
+#
+# broad-exception-caught: the server, Epic and Garmin code catch every error on purpose, so a failure shows
+# a friendly message and never leaks health data (ruff still checks this everywhere else; see ruff.toml).
+disable = [
+    "line-too-long",
+    "too-many-instance-attributes", "too-many-locals", "too-many-arguments", "too-many-positional-arguments",
+    "too-many-branches", "too-many-statements", "too-few-public-methods",
+    "broad-exception-caught",
+]
+
+[tool.pylint.classes]
+# the coach agents set up their state in start(profile), called once per user before anything else
+defining-attr-methods = ["__init__", "__new__", "setUp", "__post_init__", "start"]

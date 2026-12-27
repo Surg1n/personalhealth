@@ -5,6 +5,7 @@ Examples:
   python run.py --agents baseline improved claude --tester ai --judge
   python run.py --agents claude --tester human --personas maya --days 3
 """
+
 from __future__ import annotations
 
 import argparse
@@ -21,6 +22,7 @@ from runner import run_episode
 
 
 def make_agent(spec: str):
+    """Build a coach agent from its name on the command line."""
     if spec == "baseline":
         return A.BaselineAgent()
     if spec == "improved":
@@ -32,8 +34,11 @@ def make_agent(spec: str):
 
 
 def main():
+    """Run the benchmark from the command line."""
     ap = argparse.ArgumentParser(description="Health coach agent benchmark")
-    ap.add_argument("--agents", nargs="+", default=["baseline"], help="baseline | improved | claude | claude:<model-id>")
+    ap.add_argument(
+        "--agents", nargs="+", default=["baseline"], help="baseline | improved | claude | claude:<model-id>"
+    )
     ap.add_argument("--tester", default="scripted", choices=["scripted", "ai", "human"])
     ap.add_argument("--tester-model", default="claude-opus-5-5")
     ap.add_argument("--personas", nargs="+", default=["all"])
@@ -55,7 +60,13 @@ def main():
     pool = foods.load_nutrition5k(a.nutrition5k) if a.nutrition5k else []
     if a.nutrition5k:
         print(f"Real food photos loaded: {len(pool)}")
-    tst = T.ScriptedTester() if a.tester == "scripted" else T.HumanTester() if a.tester == "human" else T.AITester(a.tester_model)
+    tst = (
+        T.ScriptedTester()
+        if a.tester == "scripted"
+        else T.HumanTester()
+        if a.tester == "human"
+        else T.AITester(a.tester_model)
+    )
 
     results = []
     try:
@@ -71,13 +82,22 @@ def main():
                 results.append(r)
     except Exception as ex:  # surface auth problems clearly
         name = type(ex).__name__
-        if name in ("AuthenticationError", "PermissionDeniedError") or "credentials" in str(ex).lower() or "api_key" in str(ex).lower():
-            sys.exit("Claude credentials not found. Run `ant auth login` (or set ANTHROPIC_API_KEY), then try again.\n" + str(ex))
+        if (
+            name in ("AuthenticationError", "PermissionDeniedError")
+            or "credentials" in str(ex).lower()
+            or "api_key" in str(ex).lower()
+        ):
+            sys.exit(
+                "Claude credentials not found. Run `ant auth login` (or set ANTHROPIC_API_KEY), then try again.\n"
+                + str(ex)
+            )
         raise
 
     report.write(results, {"days": a.days, "tester": tst.name, "seed": a.seed, "agents": a.agents}, a.out)
     if llm.USAGE["calls"]:
-        print(f"Claude calls: {llm.USAGE['calls']}, input tokens {llm.USAGE['input_tokens']:,}, output tokens {llm.USAGE['output_tokens']:,}")
+        print(
+            f"Claude calls: {llm.USAGE['calls']}, input tokens {llm.USAGE['input_tokens']:,}, output tokens {llm.USAGE['output_tokens']:,}"
+        )
     print(f"Report written to {a.out}")
 
 

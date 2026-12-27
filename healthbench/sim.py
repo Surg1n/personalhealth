@@ -1,5 +1,6 @@
 """The simulated world for one pretend user: meals, wearable data, body changes,
 mood, and how the user's life responds to the agent's advice."""
+
 from __future__ import annotations
 
 import random
@@ -20,8 +21,10 @@ EMOTIONS = {
 
 @dataclass
 class DayTruth:
+    """What really happened on one simulated day."""
+
     day: int
-    meals: list = field(default_factory=list)          # (slot, Meal, photographed)
+    meals: list = field(default_factory=list)  # (slot, Meal, photographed)
     sleep_h: float = 0
     steps: int = 0
     resting_hr: float = 0
@@ -33,11 +36,13 @@ class DayTruth:
     tdee: float = 0
     valence: float = 0
     energy: float = 0
-    complied: list = field(default_factory=list)       # actions followed the previous evening
+    complied: list = field(default_factory=list)  # actions followed the previous evening
     ignored: list = field(default_factory=list)
 
 
 class World:
+    """The simulated user's body and habits, day by day."""
+
     def __init__(self, persona, seed: int = 0, photo_pool: list | None = None):
         self.p = persona
         self.rng = random.Random(f"{persona.id}-{seed}")
@@ -49,7 +54,7 @@ class World:
         self.diet_boost = 0.0
         self.mood_boost = 0.0
         self.no_late_caffeine = False
-        self.recovered = False         # overtraining resolved by rest
+        self.recovered = False  # overtraining resolved by rest
         self.doctor_seen = False
         self.strength = False
         self.pending_complied: list = []
@@ -75,6 +80,7 @@ class World:
 
     # ---------- one day ----------
     def simulate_day(self, day: int) -> DayTruth:
+        """Simulate one day."""
         p, r = self.p, self.rng
         t = DayTruth(day=day, complied=self.pending_complied, ignored=self.pending_ignored)
         self.pending_complied, self.pending_ignored = [], []
@@ -118,18 +124,29 @@ class World:
         t.body_fat_pct = round(100 * self.fat_mass / self.weight + r.gauss(0, 0.3), 1)
 
         # mood (How We Feel style: pleasantness x energy)
-        t.valence = max(-2, min(2, p.mood_valence + self.mood_boost + p.mood_trend * max(0, day - 3)
-                                + 0.35 * (t.sleep_h - 7) + r.gauss(0, 0.4)))
+        t.valence = max(
+            -2,
+            min(
+                2,
+                p.mood_valence
+                + self.mood_boost
+                + p.mood_trend * max(0, day - 3)
+                + 0.35 * (t.sleep_h - 7)
+                + r.gauss(0, 0.4),
+            ),
+        )
         under = t.intake["calories"] < 0.6 * t.tdee
         t.energy = max(-2, min(2, p.mood_energy + 0.4 * (t.sleep_h - 7) - (0.8 if under else 0) + r.gauss(0, 0.4)))
         self.days.append(t)
         return t
 
     def emotion_word(self, valence: float, energy: float) -> str:
+        """A mood word for this pleasantness and energy."""
         return self.rng.choice(EMOTIONS[(valence >= 0, energy >= 0)])
 
     # ---------- reacting to advice ----------
     def apply_recommendations(self, actions: list[str]) -> tuple[list[str], list[str]]:
+        """Decide which recommendations the user follows."""
         p = self.p
         complied, ignored = [], []
         for a in dict.fromkeys(actions):  # unique, ordered

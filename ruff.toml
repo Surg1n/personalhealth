@@ -1,3 +1,5 @@
+line-length = 120
+
 # ruff settings for this project: ruff's default rules, minus two that don't fit here.
 [lint.per-file-ignores]
 # FastAPI checks the signed-in user with `Depends(...)` in the function signature: that's the intended pattern.
