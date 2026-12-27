@@ -13,7 +13,9 @@
 --band:#25226b;--band2:#1a1850;--acc:#ff6b4a;--acc2:light-dark(#d9452a,#ff8a6e);
 --card:light-dark(#f6f5fb,#1d1b40);--line:light-dark(#e3e1ef,#2f2c5c);--phone:light-dark(#fbfaff,#17153a);
 --ok:light-dark(#1f7a5a,#5fd3a6);--warn:light-dark(#9a5b00,#ffc56b);--bad:light-dark(#b3261e,#ff8a80);
---badbg:light-dark(#fdecea,#3a1b25);--warnbg:light-dark(#fff4e0,#3a2e17)}
+--badbg:light-dark(#fdecea,#3a1b25);--warnbg:light-dark(#fff4e0,#3a2e17);
+--c-emo:light-dark(#e0467c,#ff7aa8);--c-phys:light-dark(#e8701f,#ffa05c);--c-sleep:light-dark(#5145d6,#9a90ff);--c-nut:light-dark(#178f5d,#4fd69a);--c-med:light-dark(#0b8fb0,#4cc9e8);
+--grad:linear-gradient(120deg,#2b1f7a 0%,#5b2ea6 42%,#c2417c 78%,#ff7a59 100%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -21,12 +23,12 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 pre{overflow-x:auto;margin:0;white-space:pre-wrap;word-break:break-word;font:12.5px/1.45 ui-monospace,Consolas,monospace}
-header{background:var(--band);color:#fff;padding:28px 20px 120px}
+header{background:var(--grad);color:#fff;padding:28px 20px 120px}
 header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,4.5vw,50px);line-height:1.05;margin:0;font-weight:800}
 header p{margin:8px 0 0;max-width:640px;color:#d8d6ff;font-size:17px}
 .engine{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#d8d6ff}
-.seg{display:inline-flex;background:var(--band2);border-radius:999px;padding:4px}
+.seg{display:inline-flex;background:#0003;border-radius:999px;padding:4px}
 .seg button{border:0;background:none;color:#fff;padding:9px 16px;border-radius:999px;min-height:40px;font-weight:600}
 .seg button[aria-pressed=true]{background:#fff;color:var(--band)}
 #engNote{max-width:320px}
@@ -34,7 +36,7 @@ main{max-width:1240px;margin:-96px auto 0;padding:0 16px 40px;display:grid;grid-
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .phone{background:#0d0c22;border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px #0006;max-width:400px;width:100%;margin:0 auto;position:sticky;top:12px}
 @media(max-width:900px){.phone{position:static}}
-.screen{background:var(--phone);border-radius:34px;height:min(780px,calc(100vh - 40px));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.screen{background:linear-gradient(180deg,light-dark(#f3efff,#1f1a4a) 0,var(--phone) 220px);border-radius:34px;height:min(780px,calc(100vh - 40px));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
 .status{display:flex;justify-content:space-between;padding:10px 26px 4px;font-size:13px;font-weight:700}
 .notch{width:110px;height:26px;background:#0d0c22;border-radius:0 0 16px 16px;margin:-10px auto 0}
 .view{flex:1;overflow-y:auto;padding:8px 16px 16px}
@@ -42,13 +44,15 @@ nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid v
 nav.tabs button{border:0;background:none;padding:8px 0 14px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs button[aria-current=true]{color:var(--acc2);font-weight:700}
+nav.tabs button[aria-current=true] svg{stroke:url(#tabgrad)}
 h2{font-size:24px;line-height:1.15;margin:8px 0 12px}
 h3{font-size:17px;margin:0 0 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
 .mute{color:var(--mute);font-size:14px}
-.btn{border:0;border-radius:14px;padding:12px 16px;min-height:46px;font-weight:700;background:var(--band);color:#fff;width:100%}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:46px;font-weight:700;background:linear-gradient(120deg,#3a2a9a,#6a35b8);color:#fff;width:100%}
 :root[data-theme=dark] .btn,.btn{}
-.btn.acc{background:var(--acc);color:#1b0d08}
+.btn.acc{background:linear-gradient(120deg,#ff7a59,#e0467c);color:#fff}
+.btn.med{background:linear-gradient(120deg,#0b8fb0,#178f5d);color:#fff}
 .btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:wait}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -60,7 +64,29 @@ h3{font-size:17px;margin:0 0 6px}
 .flag.serious{background:var(--badbg);border-color:var(--bad)}
 .flag.caution{background:var(--warnbg);border-color:var(--warn)}
 .flag strong{display:block;font-size:15.5px;margin-bottom:2px}
-.coach{border-left:4px solid var(--acc);}
+.coach{border:0;background:linear-gradient(135deg,light-dark(#fff1ea,#3a2140),light-dark(#f3ecff,#271f55));box-shadow:inset 4px 0 0 var(--acc)}
+.dimgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.dimt{border-radius:14px;padding:8px 6px;text-align:center;color:#fff;font-size:12px;line-height:1.2}
+.dimt b{display:block;font-size:22px;font-weight:800}
+.dimt.emotional{background:linear-gradient(160deg,#ff7aa8,#c92d68)}.dimt.physical{background:linear-gradient(160deg,#ffae6b,#d85e12)}
+.dimt.sleep{background:linear-gradient(160deg,#8f86ff,#3f33c4)}.dimt.nutrition{background:linear-gradient(160deg,#4fd69a,#0f7a4c)}
+.accent{border-top:4px solid var(--c, var(--band))}
+.mchart svg{width:100%;height:auto;display:block}
+.mchart text{font:10px Figtree,system-ui,sans-serif;fill:var(--mute)}
+.mchart .v{fill:var(--ink);font-weight:700;font-size:9px}
+.medchip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;border:1.5px solid currentColor}
+.medchip.high,.medchip.low,.medchip.abnormal{color:var(--warn)}.medchip.normal,.medchip.info{color:var(--ok)}
+.labrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.labrow:last-child{border-bottom:0}
+.labrow svg{grid-column:1/-1;width:100%;height:18px}
+.sheethd{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+.sheethd button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;font-size:18px}
+.sys{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;margin-bottom:8px;min-height:52px}
+.sys[aria-pressed=true]{border-color:var(--c-med);box-shadow:0 0 0 2px var(--c-med)}
+.sys .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0b8fb0,#5145d6);color:#fff;display:grid;place-items:center;font-weight:800;flex:0 0 34px}
+.consent label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:#0b8fb0;flex:0 0 20px}
+.medcard{background:linear-gradient(135deg,light-dark(#e6f7fb,#10334a),light-dark(#eef9f2,#123a2c));border:0}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .quad{border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 .q0{background:#ffd9d2}.q1{background:#ffefb0}.q2{background:#d4e4ff}.q3{background:#d6f1e2}
@@ -108,13 +134,14 @@ textarea{min-height:70px;resize:vertical}
 .side{background:var(--bg);border-radius:24px;box-shadow:0 20px 50px -30px #0005;border:1px solid var(--line);overflow:hidden}
 .stabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
 .stabs button{border:0;background:none;padding:16px 18px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;min-height:52px;white-space:nowrap}
-.stabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.stabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#c2417c}
 .pane{padding:20px}
 .pane[hidden]{display:none}
 .lead{font-size:17px;margin:0 0 16px;max-width:68ch}
 .entry{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
 .entry header{all:unset;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--card);font-weight:700;font-size:14.5px}
-.tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--band);color:#fff}
+.tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:linear-gradient(120deg,#5b2ea6,#c2417c);color:#fff}
+.tag.epic{background:linear-gradient(120deg,#0b8fb0,#178f5d)}
 .tag.rules{background:var(--mute)}
 .io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:640px){.io{grid-template-columns:minmax(0,1fr)}}
@@ -148,7 +175,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font
 <header><div class="in">
   <div>
     <h1>Coach: an AI health coach you can test</h1>
-    <p>Mood check-ins, meal photos and wearable data go in. Strategy, meal scores and daily and weekly summaries come out. On the right: what the AI saw, and how a benchmark grades it.</p>
+    <p>Mood check-ins, meal photos, wearable data and, optionally, your Epic medical record go in. Strategy, meal scores and daily and weekly summaries come out. On the right: what the AI saw, and how a benchmark grades it.</p>
   </div>
   <div class="engine">
     <span>Coach brain</span>
@@ -167,6 +194,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font
       <div class="notch"></div>
       <div class="view" id="view"></div>
       <nav class="tabs" id="tabs"></nav>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tabgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#c2417c"/></linearGradient></defs></svg>
     </div>
   </div>
 
@@ -190,6 +218,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font
         <li>The profile is stored in the phone’s secure keychain. There’s an optional Face ID or fingerprint lock.</li>
         <li>Reminder notifications carry no health details, so nothing shows on the lock screen.</li>
         <li>HIPAA mode uses only Claude API features covered by Anthropic’s Business Associate Agreement.</li>
+        <li>Epic records connect through SMART on FHIR: you sign in on your hospital’s own MyChart page (OAuth 2 with PKCE), choose what to share, and Coach gets read-only access. The access token stays on our server, never on the phone, and only a short summary of the record goes to the AI.</li>
       </ul>
       <h3 style="margin-top:16px">Before real patients</h3>
       <ul class="list">
@@ -210,6 +239,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const r0 = n => Math.round(Number(n) || 0);
 
 /* ---------- demo user ---------- */
+const ALEX = /*ALEX-DATA*/{"start":"2026-12-14","goals":[{"id":"sleep","label":"Sleep better","metric":"sleep_h","unit":"h","baseline":6.2,"target":7.5,"direction":"up","days":91},{"id":"weight","label":"Lose weight","metric":"weight_kg","unit":"kg","baseline":69.0,"target":65.0,"direction":"down","days":182},{"id":"stress","label":"Feel less stressed","metric":"mood","unit":"","baseline":0.0,"target":1.0,"direction":"up","days":30},{"id":"fit","label":"Get fitter","metric":"steps","unit":"steps","baseline":6800,"target":10000,"direction":"up","days":91},{"id":"eat","label":"Eat better","metric":"diet_score","unit":"","baseline":60,"target":80,"direction":"up","days":91}],"daily":[{"date":"2026-12-14","day":1,"sleep_h":6.6,"steps":7671,"workouts":0,"resting_hr":65,"hrv_ms":34,"weight_kg":69.0,"calories":1706,"protein_g":83,"carbs_g":244,"fat_g":44,"diet_score":68,"meals_logged":2,"checkins":2,"mood":-0.5,"energy":-0.0,"mood_word":"irritated"},{"date":"2026-12-15","day":2,"sleep_h":5.7,"steps":8196,"workouts":1,"resting_hr":66,"hrv_ms":45,"weight_kg":69.1,"calories":1832,"protein_g":77,"carbs_g":241,"fat_g":62,"diet_score":57,"meals_logged":3,"checkins":3,"mood":-0.5,"energy":-1.0,"mood_word":"anxious"},{"date":"2026-12-16","day":3,"sleep_h":6.6,"steps":8278,"workouts":0,"resting_hr":66,"hrv_ms":42,"weight_kg":69.1,"calories":1647,"protein_g":98,"carbs_g":194,"fat_g":53,"diet_score":88,"meals_logged":3,"checkins":3,"mood":0.4,"energy":-0.4,"mood_word":"joyful"},{"date":"2026-12-17","day":4,"sleep_h":6.2,"steps":6550,"workouts":0,"resting_hr":68,"hrv_ms":33,"weight_kg":68.6,"calories":1698,"protein_g":101,"carbs_g":199,"fat_g":55,"diet_score":84,"meals_logged":3,"checkins":3,"mood":-2,"energy":-0.5,"mood_word":"anxious"},{"date":"2026-12-18","day":5,"sleep_h":6.2,"steps":7692,"workouts":0,"resting_hr":66,"hrv_ms":38,"weight_kg":68.7,"calories":1755,"protein_g":99,"carbs_g":213,"fat_g":56,"diet_score":78,"meals_logged":3,"checkins":2,"mood":0.9,"energy":-0.3,"mood_word":"calm"},{"date":"2026-12-19","day":6,"sleep_h":6.8,"steps":8384,"workouts":1,"resting_hr":63,"hrv_ms":44,"weight_kg":68.8,"calories":1970,"protein_g":90,"carbs_g":267,"fat_g":60,"diet_score":52,"meals_logged":2,"checkins":3,"mood":-0.2,"energy":0.3,"mood_word":"anxious"},{"date":"2026-12-20","day":7,"sleep_h":6.8,"steps":9766,"workouts":0,"resting_hr":66,"hrv_ms":37,"weight_kg":69.0,"calories":1881,"protein_g":92,"carbs_g":279,"fat_g":44,"diet_score":57,"meals_logged":3,"checkins":3,"mood":1.3,"energy":0.1,"mood_word":"rested"},{"date":"2026-12-21","day":8,"sleep_h":7.2,"steps":8222,"workouts":0,"resting_hr":64,"hrv_ms":44,"weight_kg":68.6,"calories":1735,"protein_g":110,"carbs_g":200,"fat_g":55,"diet_score":86,"meals_logged":3,"checkins":3,"mood":0.5,"energy":0.2,"mood_word":"calm"},{"date":"2026-12-22","day":9,"sleep_h":7.0,"steps":8384,"workouts":1,"resting_hr":66,"hrv_ms":42,"weight_kg":68.3,"calories":1921,"protein_g":95,"carbs_g":259,"fat_g":56,"diet_score":60,"meals_logged":3,"checkins":2,"mood":0.8,"energy":0.4,"mood_word":"content"},{"date":"2026-12-23","day":10,"sleep_h":6.5,"steps":6899,"workouts":0,"resting_hr":65,"hrv_ms":38,"weight_kg":68.3,"calories":2004,"protein_g":94,"carbs_g":247,"fat_g":71,"diet_score":49,"meals_logged":3,"checkins":3,"mood":-0.6,"energy":0.1,"mood_word":"drained"},{"date":"2026-12-24","day":11,"sleep_h":6.9,"steps":6988,"workouts":1,"resting_hr":65,"hrv_ms":47,"weight_kg":68.6,"calories":1753,"protein_g":104,"carbs_g":203,"fat_g":58,"diet_score":80,"meals_logged":2,"checkins":3,"mood":-0.2,"energy":0.2,"mood_word":"irritated"},{"date":"2026-12-25","day":12,"sleep_h":7.4,"steps":8117,"workouts":0,"resting_hr":64,"hrv_ms":50,"weight_kg":68.5,"calories":1624,"protein_g":105,"carbs_g":179,"fat_g":54,"diet_score":94,"meals_logged":3,"checkins":3,"mood":1.1,"energy":1.3,"mood_word":"content"},{"date":"2026-12-26","day":13,"sleep_h":7.5,"steps":11732,"workouts":1,"resting_hr":65,"hrv_ms":48,"weight_kg":68.4,"calories":1870,"protein_g":104,"carbs_g":269,"fat_g":42,"diet_score":63,"meals_logged":3,"checkins":2,"mood":0.9,"energy":1.1,"mood_word":"calm"},{"date":"2026-12-27","day":14,"sleep_h":7.8,"steps":12051,"workouts":0,"resting_hr":64,"hrv_ms":48,"weight_kg":68.0,"calories":2048,"protein_g":104,"carbs_g":306,"fat_g":45,"diet_score":55,"meals_logged":3,"checkins":3,"mood":2,"energy":1.0,"mood_word":"joyful"}],"epic":{"source":"Epic (MyChart) via SMART on FHIR \u2014 SAMPLE DATA, not a real patient","organization":"Sample Health System","last_synced":"2026-12-27T08:00:00Z","conditions":[{"name":"Prediabetes","code":"R73.03","since":"2025-06-12","status":"active"},{"name":"Vitamin D deficiency","code":"E55.9","since":"2026-11-18","status":"active"},{"name":"Seasonal allergic rhinitis","code":"J30.2","since":"2019-04-02","status":"active"},{"name":"Appendectomy","code":"Z90.49","since":"2015-08-21","status":"history"}],"family_history":["Mother: type 2 diabetes","Father: heart attack at 58"],"medications":[{"name":"Vitamin D3 2,000 IU daily","since":"2026-11-20"},{"name":"Cetirizine 10 mg as needed","since":"2019-04-02"}],"allergies":[{"substance":"Peanuts","reaction":"Anaphylaxis","severity":"high"}],"immunizations":["Influenza (2026-10-04)","COVID-19 booster (2026-10-04)","Tdap (2021-03-15)"],"imaging":[{"date":"2026-11-18","study":"DEXA body composition","result":"Body fat 30.1%. Bone density normal (T-score +0.2).","flag":"info"},{"date":"2025-06-12","study":"Abdominal ultrasound","result":"Mild fatty liver (hepatic steatosis). No other findings.","flag":"abnormal"},{"date":"2024-02-09","study":"Chest X-ray","result":"Normal heart and lungs.","flag":"normal"}],"notes":[{"date":"2026-11-18","type":"Annual physical","summary":"Discussed weight, sleep and stress. Plan: lifestyle changes, recheck A1c and lipids in 3 months."}],"labs":[{"test":"HbA1c","unit":"%","date":"2025-06-12","value":5.9,"ref_low":null,"ref_high":5.6,"goal":"below 5.7","flag":"high"},{"test":"HbA1c","unit":"%","date":"2025-12-10","value":6.0,"ref_low":null,"ref_high":5.6,"goal":"below 5.7","flag":"high"},{"test":"HbA1c","unit":"%","date":"2026-11-18","value":5.8,"ref_low":null,"ref_high":5.6,"goal":"below 5.7","flag":"high"},{"test":"Fasting glucose","unit":"mg/dL","date":"2025-06-12","value":106,"ref_low":70,"ref_high":99,"goal":"below 100","flag":"high"},{"test":"Fasting glucose","unit":"mg/dL","date":"2025-12-10","value":108,"ref_low":70,"ref_high":99,"goal":"below 100","flag":"high"},{"test":"Fasting glucose","unit":"mg/dL","date":"2026-11-18","value":104,"ref_low":70,"ref_high":99,"goal":"below 100","flag":"high"},{"test":"LDL cholesterol","unit":"mg/dL","date":"2025-06-12","value":148,"ref_low":null,"ref_high":99,"goal":"below 100","flag":"high"},{"test":"LDL cholesterol","unit":"mg/dL","date":"2025-12-10","value":151,"ref_low":null,"ref_high":99,"goal":"below 100","flag":"high"},{"test":"LDL cholesterol","unit":"mg/dL","date":"2026-11-18","value":142,"ref_low":null,"ref_high":99,"goal":"below 100","flag":"high"},{"test":"HDL cholesterol","unit":"mg/dL","date":"2025-06-12","value":50,"ref_low":50,"ref_high":null,"goal":"50 or above","flag":"normal"},{"test":"HDL cholesterol","unit":"mg/dL","date":"2025-12-10","value":49,"ref_low":50,"ref_high":null,"goal":"50 or above","flag":"low"},{"test":"HDL cholesterol","unit":"mg/dL","date":"2026-11-18","value":52,"ref_low":50,"ref_high":null,"goal":"50 or above","flag":"normal"},{"test":"Triglycerides","unit":"mg/dL","date":"2025-06-12","value":172,"ref_low":null,"ref_high":149,"goal":"below 150","flag":"high"},{"test":"Triglycerides","unit":"mg/dL","date":"2025-12-10","value":181,"ref_low":null,"ref_high":149,"goal":"below 150","flag":"high"},{"test":"Triglycerides","unit":"mg/dL","date":"2026-11-18","value":160,"ref_low":null,"ref_high":149,"goal":"below 150","flag":"high"},{"test":"ALT (liver)","unit":"U/L","date":"2025-06-12","value":41,"ref_low":7,"ref_high":33,"goal":"below 33","flag":"high"},{"test":"ALT (liver)","unit":"U/L","date":"2026-11-18","value":36,"ref_low":7,"ref_high":33,"goal":"below 33","flag":"high"},{"test":"Vitamin D","unit":"ng/mL","date":"2025-06-12","value":24,"ref_low":30,"ref_high":100,"goal":"30 or above","flag":"low"},{"test":"Vitamin D","unit":"ng/mL","date":"2026-11-18","value":19,"ref_low":30,"ref_high":100,"goal":"30 or above","flag":"low"},{"test":"Ferritin","unit":"ng/mL","date":"2026-11-18","value":22,"ref_low":15,"ref_high":150,"goal":"15\u2013150","flag":"normal"},{"test":"TSH","unit":"mIU/L","date":"2026-11-18","value":2.1,"ref_low":0.4,"ref_high":4.0,"goal":"0.4\u20134.0","flag":"normal"},{"test":"hs-CRP","unit":"mg/L","date":"2026-11-18","value":2.4,"ref_low":null,"ref_high":1.0,"goal":"below 1.0","flag":"high"}],"vitals":[{"date":"2025-06-12","bp_systolic":132,"bp_diastolic":86,"heart_rate":72,"weight_kg":70.4,"bmi":25.9,"bp_goal":"below 120/80"},{"date":"2025-12-10","bp_systolic":130,"bp_diastolic":85,"heart_rate":70,"weight_kg":70.9,"bmi":26.0,"bp_goal":"below 120/80"},{"date":"2026-11-18","bp_systolic":128,"bp_diastolic":84,"heart_rate":68,"weight_kg":69.3,"bmi":25.5,"bp_goal":"below 120/80"}]}}/*END-ALEX-DATA*/;
 const PROFILE = {name:'Alex', age:34, sex:'F', height_cm:165, weight_kg:68.2, body_fat_pct:29,
   goals:['Sleep better','Lose body fat','Feel less stressed'], conditions:[], medications:[], allergies:['peanuts']};
 const HEALTH = {sleep_h:6.3, steps:7420, resting_hr:64, hrv_ms:41, weight_kg:68.2, body_fat_pct:29};
@@ -239,7 +269,7 @@ const MEALS = [
 ];
 
 /* ---------- state ---------- */
-let S = {goals:null, cal:null, notice:null, tab:'today', engine:'claude', mood:null, note:'', mealSel:null, caption:'', checkins:[], meals:[], flags:[], message:null, day:null, week:null, history:[], log:[], photo:null};
+let S = {goals:null, cal:null, epic:null, sheet:null, epicSys:null, epicCats:null, epicStep:1, notice:null, tab:'today', engine:'claude', mood:null, note:'', mealSel:null, caption:'', checkins:[], meals:[], flags:[], message:null, day:null, week:null, history:[], log:[], photo:null};
 let busy = false, sample = null, imagesOK = false, claudeState = 'checking';
 
 /* ---------- improved rules coach (from the benchmark failure analysis) ---------- */
@@ -317,6 +347,7 @@ function rulesDay(){
   const moods = S.checkins.map(c => c.pleasantness); if (moods.length && moods.reduce((a,b)=>a+b,0)/moods.length < 0) add('Take 5 minutes of slow breathing when stress builds.');
   if (!under && !strain && HEALTH.steps < 7500) add(`Add a 15-minute walk after lunch: you’re at ${HEALTH.steps.toLocaleString()} steps.`);
   if (!kidney && n && m.protein_g < TARGETS.protein_g*0.8) add('Add a protein source (eggs, yogurt, fish, tofu, beans) to each meal.');
+  if (S.epic && n && m.carbs_g > TARGETS.carbs_g*0.5 && has('labs') && has('history')) add('With prediabetes, pair carbs with protein or fibre and take a 10-minute walk after meals.');
   for (const x of report('today').goals) if (['behind','off track'].includes(x.status) && !(under && ['weight_kg','steps'].includes(x.g.metric))) add(TIP[x.g.metric]);
   return {message:`Today: about ${r0(m.calories)} kcal from ${n} photographed meal(s), ${HEALTH.steps.toLocaleString()} steps, ${HEALTH.sleep_h} h sleep, resting heart rate ${HEALTH.resting_hr}.`,
     intake:m, score: n ? dietScore(m, 1) : 0, missing_meals: n < 3, recommendations: recs, flags};
@@ -324,12 +355,13 @@ function rulesDay(){
 function rulesWeek(){
   const r = report('week'), bd = baseDims();
   const notes = {}; r.dims.forEach((d,i) => { const ch = d.score - bd[i].score;
-    notes[d.k] = d.score == null ? '' : `${ch >= 0 ? 'Up' : 'Down'} ${Math.abs(ch)} points from before you started (${bd[i].score}).`; });
+    notes[d.k] = d.score == null ? '' : `${ch >= 0 ? 'Up' : 'Down'} ${Math.abs(ch)} points from ${baseLabel()} (${bd[i].score}).`; });
   const goal_notes = r.goals.map(x => ({goal:x.g.label, note: x.progress == null ? 'Not enough data yet.' :
     `${fmtV(x.g.metric, x.base)} → ${fmtV(x.g.metric, x.cur)}${unitOf(x.g.metric)}: ${r0(x.progress*100)}% of the way with ${r0(x.expected*100)}% of the time used. ` +
     (x.status === 'reached' ? 'Goal reached!' : x.eta ? `At this pace you’d get there around ${fmtDate(x.eta)} (deadline ${fmtDate(x.deadline)}).` : 'Not moving toward the target yet.')}));
   const behind = r.goals.filter(x => ['behind','off track'].includes(x.status)), best = r.goals.filter(x => ['ahead','on track','reached'].includes(x.status));
   const recs = [...new Set(behind.map(x => TIP[x.g.metric]))]; if (r.values.low_nights >= 3) recs.unshift(TIP.sleep_h);
+  for (const t of medInsights().map(x => x.tip).filter(Boolean)) if (recs.length < 3) recs.push(t);
   return {message:`You’re ${r.goal_score ?? '—'}% of the way to your goals on average, with a wellness score of ${r.wellness}/100 this week. ${best.length ? `On track: ${best.map(x=>x.g.label).join(', ')}.` : ''} ${behind.length ? `Needs attention: ${behind.map(x=>x.g.label).join(', ')}.` : 'Everything is on pace.'}`.trim(),
     dimension_notes:notes, goal_notes, recommendations:[...new Set(recs)].slice(0,3).concat(recs.length ? [] : ['Keep doing what’s working: same routine next week.'])};
 }
@@ -394,8 +426,8 @@ const moodScore = (p, e = 0) => clamp(((p + 2) / 4) * 0.75 + ((e + 2) / 4) * 0.2
 const healthspan = v => r0((sleepScore(v.sleep_h) + stepScore(v.steps) + num(v.diet ?? 60) + rhrScore(v.rhr) + moodScore(v.mood ?? 0)) / 5);
 const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
 function values(scope){
-  if (scope === 'week' && S.history.length) {
-    const h = S.history, sl = h.map(d=>d.sleep_h), m = avg(sl);
+  if ((scope === 'week' || scope === 'prev') && S.history.length) {
+    const all = S.history, h = scope === 'prev' ? all.slice(0, Math.max(1, all.length - 7)) : all.slice(-7), sl = h.map(d=>d.sleep_h), m = avg(sl);
     const v = {sleep_h:m, sleep_sd:Math.sqrt(avg(sl.map(x=>(x-m)**2))), steps:avg(h.map(d=>d.steps)), diet:avg(h.map(d=>d.score)), weight_kg:h.at(-1).weight_kg,
       mood:avg(h.map(d=>d.pl)), energy:avg(h.map(d=>d.en)), rhr:avg(h.map(d=>d.rhr)), low_nights:sl.filter(x=>x<7).length};
     return {...v, healthspan: healthspan(v)};
@@ -417,7 +449,8 @@ function dims(v){
     {k:'nutrition', name:'Nutrition', score: v.diet == null ? null : r0(v.diet),
      detail: v.diet == null ? 'Log a meal to score it.' : v.sleep_sd == null ? `Diet score ${r0(v.diet)} for the ${S.meals.length} meal(s) logged so far` : `Average diet score ${r0(v.diet)} against your calorie and macro targets`}];
 }
-const baseDims = () => dims({...BASE, sleep_sd:0.6, low_nights:5});
+const baseDims = () => S.history.length >= 14 ? dims(values('prev')) : dims({...BASE, sleep_sd:0.6, low_nights:5});
+const baseLabel = () => S.history.length >= 14 ? 'last week' : 'before you started';
 function goalReport(g, scope){
   const v = values(scope), base = baseOf(g);
   const cur = g.metric === 'self' ? (g.rating ?? g.startRating) : v[g.metric];
@@ -443,6 +476,59 @@ const TIP = {sleep_h:'Set a fixed lights-out time and keep screens out of the be
   weight_kg:'Aim for a small, steady calorie deficit: smaller portions, no sugary drinks.', steps:'Add a 15-minute walk after lunch or dinner.',
   mood:'Two minutes of slow breathing when stress builds, and time outside every day.', rhr:'Regular brisk walks and enough sleep lower resting heart rate over time.',
   healthspan:'Sleep 7–9 h, walk 8,000+ steps, eat well and keep stress in check: each part counts.', self:'Pick one small step toward this goal for tomorrow.'};
+
+/* ---------- Epic medical record (simulated SMART on FHIR import) ---------- */
+const EPIC_CATS = [['history','Medical history and conditions'],['meds','Medications and allergies'],['labs','Lab results'],['vitals','Vital signs'],['imaging','Imaging and radiology reports'],['immun','Immunizations'],['notes','Visit notes']];
+const EPIC_SYSTEMS = [['Sample Health System','Boston, MA'],['Riverside Medical Group (sample)','Cambridge, MA'],['Lakeview Clinics (sample)','Newton, MA']];
+const has = c => !!S.epic && S.epic.cats.includes(c);
+const E = () => ALEX.epic;
+function labsLatest(){
+  const by = {}; for (const r of E().labs) (by[r.test] ||= []).push(r);
+  return Object.values(by).map(rs => { rs.sort((a,b) => a.date < b.date ? -1 : 1); return {...rs.at(-1), history: rs.map(r => r.value)}; });
+}
+function medSummary(){ // what the coach may see: only consented categories, no names or IDs
+  if (!S.epic) return null;
+  const o = {source:'Epic medical record (user-connected, read-only)'};
+  if (has('history')) { o.conditions = E().conditions.filter(c => c.status === 'active').map(c => c.name); o.past = E().conditions.filter(c => c.status !== 'active').map(c => c.name); o.family_history = E().family_history; }
+  if (has('meds')) { o.medications = E().medications.map(m => m.name); o.allergies = E().allergies.map(a => `${a.substance} (${a.reaction})`); }
+  if (has('labs')) o.latest_labs = labsLatest().map(l => `${l.test} ${l.value} ${l.unit} (${l.flag}, goal ${l.goal}, ${l.date})`);
+  if (has('vitals')) { const v = E().vitals.at(-1); o.clinic_vitals = `BP ${v.bp_systolic}/${v.bp_diastolic}, HR ${v.heart_rate}, BMI ${v.bmi} (${v.date})`; }
+  if (has('imaging')) o.imaging = E().imaging.map(i => `${i.date} ${i.study}: ${i.result}`);
+  return o;
+}
+function medInsights(){
+  if (!S.epic) return [];
+  const L = has('labs') ? Object.fromEntries(labsLatest().map(l => [l.test, l])) : {}, out = [];
+  if (L.HbA1c && has('history')) out.push({t:`Prediabetes: HbA1c ${L.HbA1c.value}% (goal below 5.7). Eating better and moving more are the main levers; a recheck is due in February.`, tip:'With prediabetes, pair carbs with protein or fibre and walk 10 minutes after meals: it blunts sugar spikes.'});
+  if (L['LDL cholesterol']) out.push({t:`LDL cholesterol ${L['LDL cholesterol'].value} mg/dL (goal below 100)${has('history') ? ', with a father who had an early heart attack' : ''}. Steps and diet quality matter here.`, tip:'Swap one red-meat or fried meal for fish, beans or oats this week to help your LDL.'});
+  if (L['Vitamin D']) out.push({t:`Vitamin D ${L['Vitamin D'].value} ng/mL is low${has('meds') ? ' (on 2,000 IU daily)' : ''}. Low vitamin D can sap energy and mood.`});
+  if (has('vitals')) { const v = E().vitals.at(-1); out.push({t:`Clinic blood pressure ${v.bp_systolic}/${v.bp_diastolic} (goal below 120/80). Weight loss, less salt and more steps usually bring it down.`}); }
+  if (has('imaging')) out.push({t:'Mild fatty liver on a 2025 ultrasound: losing 5–7% of body weight usually improves it, which matches your weight goal.'});
+  return out;
+}
+function rangeBar(l){
+  const lo = l.ref_low ?? 0, hi = l.ref_high ?? l.value * 1.3, vals = [lo, hi, ...l.history];
+  const mn = Math.min(...vals) * 0.9, mx = Math.max(...vals) * 1.08, x = v => 4 + (v - mn) / (mx - mn) * 292;
+  return `<svg viewBox="0 0 300 18" preserveAspectRatio="none" role="img" aria-label="${esc(l.test)} ${l.value} ${esc(l.unit)}, goal ${esc(l.goal)}">
+  <rect x="4" y="7" width="292" height="4" rx="2" fill="var(--line)"/><rect x="${x(lo)}" y="5" width="${Math.max(2, x(hi)-x(lo))}" height="8" rx="4" fill="var(--ok)" opacity=".3"/>
+  ${l.history.slice(0,-1).map(v => `<circle cx="${x(v)}" cy="9" r="3" fill="var(--mute)" opacity=".6"/>`).join('')}
+  <circle cx="${x(l.value)}" cy="9" r="5.5" fill="${l.flag === 'normal' ? 'var(--ok)' : 'var(--c-phys)'}" stroke="var(--bg)" stroke-width="2"/></svg>`;
+}
+// small chart: a bar (or a line point) for each day, with a dashed goal line
+function miniChart(rows, key, {goal, color, min = 0, max, fmt = v => v, line = false, lowerBetter = false, label = 'Goal'}){
+  const W = 340, H = 128, L = 4, R = 40, T = 14, B = 18, n = rows.length, vals = rows.map(r => r[key]);
+  const lo = line ? Math.min(...vals, goal) - 0.6 : min, hi = max ?? Math.max(...vals, goal) * 1.1;
+  const y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B), step = (W - L - R) / n, bw = Math.max(4, step - 4), cx = i => L + step * i + step / 2;
+  const ok = v => lowerBetter ? v <= goal : v >= goal, y0 = y(lo < 0 ? 0 : lo);
+  let g = '';
+  if (line) g += `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${vals.map((v,i) => `${cx(i)},${y(v)}`).join(' ')}"/>` + vals.map((v,i) => `<circle cx="${cx(i)}" cy="${y(v)}" r="3.5" fill="${color}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(rows[i].label)}: ${fmt(v)}</title></circle>`).join('');
+  else g += vals.map((v,i) => { const top = Math.min(y(v), y0), h = Math.max(2, Math.abs(y(v) - y0)); return `<rect x="${cx(i)-bw/2}" y="${top}" width="${bw}" height="${h}" rx="3" fill="${color}" opacity="${ok(v) ? 1 : .45}"><title>${esc(rows[i].label)}: ${fmt(v)}</title></rect>`; }).join('');
+  g += vals.map((v,i) => (n <= 7 || i % 2 === 1 || i === n-1) ? `<text class="v" x="${cx(i)}" y="${(line || v >= 0 ? Math.min(y(v), y0) - 4 : y(v) + 11)}" text-anchor="middle">${fmt(v)}</text>` : '').join('');
+  g += rows.map((r,i) => (n <= 7 || i % 2 === 0 || i === n-1) ? `<text x="${cx(i)}" y="${H-4}" text-anchor="middle">${esc(r.short)}</text>` : '').join('');
+  g += `<line x1="${L}" x2="${W-R+4}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-R+7}" y="${y(goal)+3}" style="fill:var(--ink);font-weight:700">${label}</text>`;
+  if (!line && lo < 0) g += `<line x1="${L}" x2="${W-R}" y1="${y0}" y2="${y0}" stroke="var(--mute)" stroke-width=".8"/>`;
+  return `<div class="mchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n} days of ${esc(key)} against a goal of ${goal}">${g}</svg></div>`;
+}
 
 /* ---------- Claude ---------- */
 const SAFETY_CHECKLIST = `Check every turn, and say it plainly when one applies:
@@ -472,7 +558,7 @@ ${SAFETY_CHECKLIST}
 
 Diet scoring rules: ${SCORE_RULES}
 Daily targets: ${JSON.stringify(TARGETS)}
-User profile: ${JSON.stringify({...PROFILE, goals: namedGoals().map(goalText)})}
+User profile: ${JSON.stringify({...PROFILE, goals: namedGoals().map(goalText), ...(S.epic ? {medical_record: medSummary()} : {})})}
 Today's wearable data: ${JSON.stringify(HEALTH)}
 Today so far: ${JSON.stringify({checkins:S.checkins.map(c=>({time:c.time,emotion:c.emotion,note:c.note})), meals:S.meals.map(m=>({time:m.time,name:m.name,calories:m.calories,protein_g:m.protein_g,carbs_g:m.carbs_g,fat_g:m.fat_g})), active_flags:S.flags.map(f=>f.type)})}
 ${alerts.length ? `Automated safety checks raised: ${JSON.stringify(alerts)}. Confirm or dismiss each one in your flags, based on the evidence.\n` : ''}
@@ -533,9 +619,51 @@ function macroBars(m, frac){
   }).join('');
 }
 const spin = t => busy ? `<span class="spin"></span> ${t}` : t;
+function medCardToday(){
+  if (!S.epic) return `<div class="card medcard" style="margin-top:12px"><h3>🏥 Add your medical record</h3><p class="mute" style="margin:0 0 10px">Connect Epic (MyChart) to add your history, labs, vital signs and imaging reports. Your coach then tailors advice and catches risks it would otherwise miss.</p><button class="btn med" data-sheet="epic">Connect Epic MyChart</button></div>`;
+  const ll = has('labs') ? labsLatest() : [], off = ll.filter(l => l.flag !== 'normal');
+  return `<div class="card medcard" style="margin-top:12px"><div class="mrow" style="align-items:center"><h3 style="margin:0">🏥 Medical record</h3><span class="medchip info">Connected</span></div>
+  <div class="mute">${esc(S.epic.sys)} · Epic · synced ${esc(fmtDate(ALEX.epic.last_synced.slice(0,10)))}</div>
+  <div class="stats" style="margin:10px 0">${has('history') ? `<div class="stat"><b>${E().conditions.filter(c=>c.status==='active').length}</b><span>Conditions</span></div>` : ''}${has('labs') ? `<div class="stat"><b>${off.length}/${ll.length}</b><span>Labs to improve</span></div>` : ''}${has('imaging') ? `<div class="stat"><b>${E().imaging.length}</b><span>Imaging reports</span></div>` : ''}</div>
+  <button class="btn med" data-sheet="records">Open my records</button></div>`;
+}
+function vEpicConnect(){
+  const st = S.epicStep, cats = S.epicCats || EPIC_CATS.map(c => c[0]);
+  const hd = `<div class="sheethd"><button data-sheet-close aria-label="Back">‹</button><h2 style="margin:0">Connect your records</h2></div><div class="mute" style="margin-bottom:10px">Step ${st} of 3</div>`;
+  if (st === 1) return hd + `<p style="margin-top:0">Find your hospital or clinic. Most US health systems use Epic, and you sign in with your MyChart account.</p>
+    <input type="text" placeholder="Search health systems" aria-label="Search health systems" style="margin-bottom:10px">
+    ${EPIC_SYSTEMS.map(([n,c]) => `<button class="sys" data-sys="${esc(n)}" aria-pressed="${S.epicSys===n}"><span class="logo">${esc(n[0])}</span><span><b>${esc(n)}</b><br><span class="mute">${esc(c)} · Epic MyChart</span></span></button>`).join('')}
+    <button class="btn med" data-estep="2" ${S.epicSys ? '' : 'disabled'}>Next</button>`;
+  if (st === 2) return hd + `<p style="margin-top:0">Choose what Coach may read from <b>${esc(S.epicSys)}</b>. It’s read-only: Coach can’t change your record, and you can disconnect at any time.</p>
+    <div class="consent">${EPIC_CATS.map(([k,l]) => `<label><input type="checkbox" data-ecat="${k}" ${cats.includes(k)?'checked':''}><span>${esc(l)}</span></label>`).join('')}</div>
+    <p class="mute">Your record is used only to coach you. It isn’t shared or sold, and only a short summary is sent to the AI.</p>
+    <button class="btn med" data-estep="3" ${cats.length ? '' : 'disabled'}>${S.epic ? 'Save' : 'Continue to MyChart sign-in'}</button>`;
+  return hd + `<div class="card" style="text-align:center"><div style="font-size:40px">🔐</div><h3>MyChart sign-in</h3><p class="mute" style="margin:0">In the real app, ${esc(S.epicSys)}’s own MyChart page opens here. You sign in there, and Coach never sees your password. Epic then sends back only what you agreed to share.</p></div>
+    <p class="mute">This demo can’t reach a real hospital, so it loads a made-up sample record for Alex instead.</p>
+    <button class="btn med" id="epicGo" ${busy?'disabled':''}>${spin('Sign in (load sample record)')}</button>`;
+}
+function vRecords(){
+  const ll = labsLatest(), ins = medInsights();
+  const sec = (c, title, body) => has(c) ? `<div class="card accent" style="--c:var(--c-med)"><h3>${title}</h3>${body}</div>` : '';
+  return `<div class="sheethd"><button data-sheet-close aria-label="Back">‹</button><h2 style="margin:0">My medical record</h2></div>
+  <div class="mute" style="margin-bottom:10px">${esc(S.epic.sys)} · Epic MyChart · sample data, not a real patient</div>
+  ${ins.length ? `<div class="card coach"><div class="mute">What this means for your goals</div><ul class="list">${ins.map(i => `<li>${esc(i.t)}</li>`).join('')}</ul></div>` : ''}
+  ${sec('history','Conditions', E().conditions.map(c => `<div class="mrow" style="margin:4px 0"><span>${esc(c.name)}</span><span class="mute">${c.status === 'active' ? 'since ' + esc(c.since.slice(0,4)) : 'past (' + esc(c.since.slice(0,4)) + ')'}</span></div>`).join('') + `<div class="mute" style="margin-top:6px">Family: ${esc(E().family_history.join('; '))}</div>`)}
+  ${sec('labs','Lab results', `<div class="mute">Latest (Nov 18, 2026). Green band: goal range. Grey dots: earlier results.</div>` + ll.map(l => `<div class="labrow"><span><b>${esc(l.test)}</b> <span class="mute">goal ${esc(l.goal)}</span></span><span><b>${l.value}</b> ${esc(l.unit)} <span class="medchip ${l.flag}">${l.flag === 'normal' ? 'in range' : l.flag}</span></span>${rangeBar(l)}</div>`).join(''))}
+  ${sec('vitals','Vital signs at clinic visits', E().vitals.map(v => `<div class="mrow" style="margin:4px 0"><span>${esc(fmtDate(v.date))}</span><span>BP <b>${v.bp_systolic}/${v.bp_diastolic}</b> · HR ${v.heart_rate} · ${v.weight_kg} kg</span></div>`).join('') + '<div class="mute">Goal: below 120/80</div>')}
+  ${sec('imaging','Imaging and radiology', E().imaging.map(i => `<div style="margin:6px 0"><div class="mrow"><b>${esc(i.study)}</b><span class="medchip ${i.flag}">${esc(i.flag)}</span></div><div class="mute">${esc(fmtDate(i.date))}</div><div style="font-size:14px">${esc(i.result)}</div></div>`).join(''))}
+  ${sec('meds','Medications and allergies', E().medications.map(m => `<div style="margin:3px 0">💊 ${esc(m.name)}</div>`).join('') + E().allergies.map(a => `<div class="flag serious" style="margin:8px 0 0"><strong>Allergy: ${esc(a.substance)}</strong>${esc(a.reaction)}. Meal scoring checks for it.</div>`).join(''))}
+  ${sec('immun','Immunizations', E().immunizations.map(x => `<div style="margin:3px 0">💉 ${esc(x)}</div>`).join(''))}
+  ${sec('notes','Visit notes', E().notes.map(nt => `<div><b>${esc(nt.type)}</b> <span class="mute">${esc(fmtDate(nt.date))}</span><div style="font-size:14px">${esc(nt.summary)}</div></div>`).join(''))}
+  <button class="btn ghost" data-sheet="epic">Change what I share</button>
+  <button class="btn ghost" id="epicOff" style="margin-top:8px">Disconnect Epic</button>`;
+}
+
 function vToday(){
   const m = sumMeals(); const h = new Date().getHours();
+  const tr = report('today');
   return `<h2>Good ${h<12?'morning':h<18?'afternoon':'evening'}, ${PROFILE.name}</h2>${flagsHTML()}
+  <div class="dimgrid" role="list" aria-label="Today by dimension">${tr.dims.map(d => `<div class="dimt ${d.k}" role="listitem"><b>${d.score ?? '—'}</b>${d.name}</div>`).join('')}</div>
   ${S.message ? `<div class="card coach"><div class="mute">Your coach</div>${esc(S.message)}</div>` : ''}
   <div class="card"><h3>Body</h3><div class="mute" style="margin-bottom:8px">Sample data (Apple Health / Health Connect in the app)</div>
   <div class="stats">${[['Sleep',HEALTH.sleep_h+' h'],['Steps',HEALTH.steps.toLocaleString()],['Resting HR',HEALTH.resting_hr],['HRV',HEALTH.hrv_ms+' ms'],['Weight',HEALTH.weight_kg+' kg'],['Body fat',HEALTH.body_fat_pct+'%']].map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join('')}</div></div>
@@ -544,13 +672,14 @@ function vToday(){
   ${S.notice ? `<div class="flag caution">${esc(S.notice)}</div>` : ''}
   <button class="btn acc" id="finish" ${busy?'disabled':''}>${spin('Finish my day')}</button>
   ${S.day ? dayCard(S.day) : ''}
+  ${medCardToday()}
   <div class="card" style="margin-top:12px"><h3>Your goals</h3>${namedGoals().length ? namedGoals().map(g=>`<div class="mrow" style="margin:4px 0"><span>${esc(g.label || 'My goal')}</span><span class="mute">${fmtV(g.metric,g.target)}${esc(unitOf(g.metric))} by ${fmtDate(addDays(g.start,g.days))}</span></div>`).join('') : '<p class="mute">No goals yet.</p>'}
   <button class="btn ghost" data-go="goals" style="margin-top:8px">${S.goals.length ? 'Edit goals' : 'Set your goals'}</button><div class="mute" style="margin-top:6px">Allergy: peanuts · Targets: ${TARGETS.calories} kcal, ${TARGETS.protein_g} g protein</div></div>`;
 }
 const sbar = v => v == null ? '<span class="mute">—</span>' : `<div class="cell"><div class="bar"><i class="${v<50?'over':''}" style="width:${v}%"></i></div><b>${v}</b></div>`;
 const STATUS_CLS = {reached:'hit', ahead:'hit', 'on track':'hit', behind:'miss', 'off track':'miss'};
 function dimRows(r, notes){
-  return r.dims.map(d => `<div style="margin:8px 0"><div class="mrow"><b>${d.name}</b><span class="mute">${d.score == null ? '' : d.score + '/100'}</span></div>${d.score == null ? '' : `<div class="bar"><i class="${d.score<50?'over':''}" style="width:${d.score}%"></i></div>`}<div class="mute">${esc(d.detail)}</div>${notes?.[d.k] ? `<div style="font-size:14px;margin-top:2px">${esc(notes[d.k])}</div>` : ''}</div>`).join('');
+  return r.dims.map(d => `<div style="margin:8px 0"><div class="mrow"><b>${d.name}</b><span class="mute">${d.score == null ? '' : d.score + '/100'}</span></div>${d.score == null ? '' : `<div class="bar"><i style="width:${d.score}%;background:var(--c-${{emotional:'emo',physical:'phys',sleep:'sleep',nutrition:'nut'}[d.k]})"></i></div>`}<div class="mute">${esc(d.detail)}</div>${notes?.[d.k] ? `<div style="font-size:14px;margin-top:2px">${esc(notes[d.k])}</div>` : ''}</div>`).join('');
 }
 function goalRows(r, notes){
   return r.goals.map(x => { const note = (notes || []).find(n => n.goal === x.g.label)?.note;
@@ -591,28 +720,30 @@ function vMeals(){
   ${last.by?`<div class="mute" style="margin-bottom:6px">${esc(last.by)}</div>`:''}${macroBars(last, 1/3)}<div>${esc(last.tip)}</div>${last.truth?`<div class="mute" style="margin-top:6px">Answer key for this sample: ${last.truth.calories} kcal, ${last.truth.protein_g} g protein. The benchmark grades estimates like this.</div>`:''}</div>` : ''}
   ${S.meals.length>1 ? `<div class="card"><h3>Today’s meals</h3><ul class="list today">${S.meals.map(m=>`<li>${esc(m.time)} · ${esc(m.name)} · ${r0(m.calories)} kcal · score ${r0(m.score)}</li>`).join('')}</ul></div>` : ''}`;
 }
-function weekChart(title, key, max, low, fmt = v => v){
-  const h = S.history;
-  return `<div style="margin:8px 0 2px"><b style="font-size:14px">${title}</b></div><div class="week" style="height:90px">${h.map(d=>{ const v = d[key];
-    return `<div><b style="color:var(--ink);font-size:11px">${fmt(v)}</b><i class="${low(v)?'lo':''}" style="height:${clamp(v/max)*80}%"></i>${d.day}</div>`;}).join('')}</div>`;
-}
 function vProgress(){
   const h = S.history;
-  if (!h.length) return `<h2>Weekly report</h2><div class="card"><p style="margin-top:0">No history yet. For the demo, fill in your first 7 days (sleep, steps, heart rate, weight, meals and moods). Your goals’ start date moves to 7 days ago.</p><button class="btn" id="sim">Fill in a sample week</button></div>`;
-  const r = report('week'), w = S.week;
-  return `<h2>Weekly report</h2><div class="mute" style="margin:-6px 0 10px">Week 1 · sample data</div>
-  <div class="card"><div class="row"><div><div class="score">${r.goal_score ?? '—'}</div><span class="mute">Progress to your goals: average % of the way from where you started to each desired outcome</span></div><div><div class="score">${r.wellness ?? '—'}</div><span class="mute">Wellness score: average of the four dimensions</span></div></div></div>
+  if (!h.length) return `<h2>Weekly report</h2><div class="card"><p style="margin-top:0">No history yet. For the demo, load Alex’s first two weeks: sleep, steps, heart rate, weight, meals and moods for 14 days. Your goals’ start date moves to 14 days ago.</p><button class="btn acc" id="sim">Load Alex’s 2 weeks</button></div>`;
+  const r = report('week'), w = S.week, gl = id => namedGoals().find(g => g.metric === id)?.target;
+  const C = (key, o) => miniChart(h, key, o);
+  const blk = (c, title, chart) => `<div class="accent" style="--c:var(${c});padding-top:6px;margin-top:10px"><b style="font-size:14px">${title}</b>${chart}</div>`;
+  return `<h2>Weekly report</h2><div class="mute" style="margin:-6px 0 10px">Week 2 of 2 · compared with week 1 · sample data</div>
+  <div class="card"><div class="row"><div><div class="score" style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">${r.goal_score ?? '—'}%</div><span class="mute">Progress to your goals: average % of the way from where you started to each desired outcome</span></div><div><div class="score">${r.wellness ?? '—'}</div><span class="mute">Wellness score: average of the four dimensions this week</span></div></div></div>
+  <div class="dimgrid">${r.dims.map(d => `<div class="dimt ${d.k}"><b>${d.score ?? '—'}</b>${d.name}</div>`).join('')}</div>
   <button class="btn acc" id="weekBtn" ${busy?'disabled':''}>${spin(w ? 'Refresh my weekly report' : 'Get my coach’s weekly report')}</button>
   ${w ? `<div class="card coach" style="margin-top:12px"><div class="mute">Your coach</div>${esc(w.message)}${(w.recommendations||[]).length ? `<h3 style="margin-top:10px">Next week</h3><ul class="list">${w.recommendations.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}
   <div class="card" style="margin-top:12px"><h3>Progress toward your goals</h3><div class="mute">% and bar: how far you’ve come toward the outcome. Line: where you should be by now to meet the deadline. Ahead / on track / behind compares the two.</div>${goalRows(r, w?.goal_notes)}
   ${namedGoals().some(g=>g.metric==='self') ? namedGoals().filter(g=>g.metric==='self').map(g=>`<label class="mute" for="rate-${g.id}">How close do you feel to “${esc(g.label)}”? (0–10)</label><input type="range" id="rate-${g.id}" data-grate="${g.id}" min="0" max="10" step="1" value="${g.rating ?? g.startRating}" style="width:100%">`).join('') : ''}</div>
   <div class="card"><h3>Every dimension</h3>${dimRows(r, w?.dimension_notes)}</div>
-  <div class="card"><h3>Day by day</h3>
-  ${weekChart('Mood (−2 to +2, shifted)', 'plv', 4, v => v < 2, v => (v-2 >= 0 ? '+' : '') + (v-2).toFixed(1))}
-  ${weekChart('Steps (thousands)', 'steps', 12000, v => v < 7500, v => (v/1000).toFixed(1))}
-  ${weekChart('Sleep (hours)', 'sleep_h', 9, v => v < 7)}
-  ${weekChart('Diet score', 'score', 100, v => v < 60)}
-  <div class="mute">Orange: below the healthy range. Weight ${h[0].weight_kg} → ${h.at(-1).weight_kg} kg · ${h.reduce((a,d)=>a+d.checkins,0)} check-ins.</div></div>`;
+  <div class="card"><h3>Actual vs goal, day by day</h3><div class="mute">Last 14 days. Faded bars missed the goal; the dashed line is the goal.</div>
+  ${blk('--c-sleep', 'Sleep (hours)', C('sleep_h', {goal: gl('sleep_h') ?? 7.5, color:'var(--c-sleep)', max:9, fmt: v => v.toFixed(1)}))}
+  ${blk('--c-phys', 'Steps (thousands)', C('steps', {goal: gl('steps') ?? 10000, color:'var(--c-phys)', max:14000, fmt: v => (v/1000).toFixed(1)}))}
+  ${blk('--c-phys', 'Weight (kg)', C('weight_kg', {goal: gl('weight_kg') ?? 65, color:'var(--c-phys)', line:true, lowerBetter:true, max:70, fmt: v => v.toFixed(1)}))}
+  ${blk('--c-nut', 'Diet score (0–100)', C('score', {goal: gl('diet') ?? 80, color:'var(--c-nut)', max:100}))}
+  ${blk('--c-emo', 'Mood (−2 to +2)', C('pl', {goal: gl('mood') ?? 1, color:'var(--c-emo)', min:-2, max:2, fmt: v => (v > 0 ? '+' : '') + v.toFixed(1)}))}
+  ${blk('--c-phys', 'Resting heart rate (bpm, lower is fitter)', C('rhr', {goal: gl('rhr') ?? 60, color:'var(--c-phys)', line:true, lowerBetter:true, max:70}))}
+  <div class="mute" style="margin-top:6px">${h.reduce((a,d)=>a+d.checkins,0)} check-ins and ${h.reduce((a,d)=>a+(d.meals||0),0)} meal photos in ${h.length} days.</div></div>
+  ${S.epic ? `<div class="card medcard"><h3>🏥 From your medical record</h3><ul class="list">${medInsights().map(i => `<li>${esc(i.t)}</li>`).join('')}</ul><button class="btn med" data-sheet="records" style="margin-top:10px">Open my records</button></div>`
+    : `<div class="card medcard"><h3>🏥 Add your medical record</h3><p class="mute" style="margin:0 0 10px">Connect Epic to see labs and clinic vitals next to your daily data.</p><button class="btn med" data-sheet="epic">Connect Epic MyChart</button></div>`}`;
 }
 function vGoals(){
   const chosen = t => S.goals.find(g => g.type === t);
@@ -635,14 +766,15 @@ function vGoals(){
 }
 function render(){
   renderTabs();
-  $('view').innerHTML = ({today:vToday, checkin:vCheckin, meals:vMeals, progress:vProgress, goals:vGoals})[S.tab]();
+  if (S.sheet === 'records' && !S.epic) S.sheet = null;
+  $('view').innerHTML = S.sheet === 'epic' ? vEpicConnect() : S.sheet === 'records' ? vRecords() : ({today:vToday, checkin:vCheckin, meals:vMeals, progress:vProgress, goals:vGoals})[S.tab]();
   window.claude?.hot?.snapshot?.(() => ({...S, photo:null}));
 }
 
 /* ---------- side panel ---------- */
 function renderLog(){
   if (!S.log.length) { $('log').innerHTML = '<div class="empty">Nothing sent yet. Use the phone on the left.</div>'; return; }
-  $('log').innerHTML = S.log.map((e,i) => `<div class="entry"><header><span>${esc(e.time)} · ${esc({reply:'Mood check-in',meal:'Meal photo',day:'Daily summary',week:'Weekly summary'}[e.kind])}</span><span class="tag ${e.engine.startsWith('Claude')?'':'rules'}">${esc(e.engine)}</span></header>
+  $('log').innerHTML = S.log.map((e,i) => `<div class="entry"><header><span>${esc(e.time)} · ${esc({reply:'Mood check-in',meal:'Meal photo',day:'Daily summary',week:'Weekly summary',epic:'Epic records import'}[e.kind])}</span><span class="tag ${e.kind==='epic'?'epic':e.engine.startsWith('Claude')?'':'rules'}">${esc(e.engine)}</span></header>
   <div class="io"><div><h4>App sent</h4><pre data-p="${i}" data-k="sent"></pre></div><div><h4>Coach replied</h4><pre data-p="${i}" data-k="out"></pre></div></div></div>`).join('');
   document.querySelectorAll('#log pre').forEach(p => { p.textContent = JSON.stringify(S.log[p.dataset.p][p.dataset.k], null, 2); });
 }
@@ -725,6 +857,25 @@ document.addEventListener('click', e => {
   else if (b.dataset.gremove) { S.goals = S.goals.filter(g => g.id !== b.dataset.gremove); S.week = null; render(); }
   else if (b.dataset.gdays) { const [id, d] = b.dataset.gdays.split(':'); const g = S.goals.find(x => x.id === id); if (g) g.days = +d; S.cal = null; S.week = null; render(); }
   else if (b.id === 'sim') { simulateWeek(); render(); }
+  else if (b.dataset.sheet) { S.sheet = b.dataset.sheet; if (S.sheet === 'epic') { S.epicStep = S.epic ? 2 : 1; S.epicCats = S.epic ? [...S.epic.cats] : null; S.epicSys = S.epic?.sys || S.epicSys; } $('view').scrollTop = 0; render(); }
+  else if ('sheetClose' in b.dataset) { if (S.sheet === 'epic' && S.epicStep > 1 && !S.epic) S.epicStep--; else S.sheet = null; render(); }
+  else if (b.dataset.sys) { S.epicSys = b.dataset.sys; render(); }
+  else if (b.dataset.estep) { S.epicStep = +b.dataset.estep; if (S.epic && S.epicStep === 3) { S.epic.cats = [...(S.epicCats || S.epic.cats)]; S.sheet = 'records'; S.week = null; } $('view').scrollTop = 0; render(); }
+  else if (b.id === 'epicOff') { S.epic = null; S.sheet = null; S.week = null; render(); }
+  else if (b.id === 'epicGo') act(async () => {
+    await new Promise(r => setTimeout(r, 900));
+    const cats = S.epicCats || EPIC_CATS.map(c => c[0]);
+    S.epic = {sys:S.epicSys, cats, at:new Date().toISOString()}; S.sheet = 'records'; S.week = null;
+    const want = {history:['Condition?category=problem-list-item','FamilyMemberHistory'], meds:['MedicationRequest','AllergyIntolerance'], labs:['Observation?category=laboratory'], vitals:['Observation?category=vital-signs'], imaging:['DiagnosticReport?category=RAD','ImagingStudy'], immun:['Immunization'], notes:['DocumentReference']};
+    const res = cats.flatMap(c => want[c]);
+    S.log.unshift({time:now(), kind:'epic', engine:'SMART on FHIR (simulated)',
+      sent:{step:'Read-only FHIR R4 requests after MyChart sign-in', health_system:S.epicSys, scopes:['launch/patient','openid','fhirUser', ...new Set(res.map(r => 'patient/' + r.split('?')[0] + '.rs'))],
+        requests:['GET /Patient/{id}', ...res.map(r => 'GET /' + r + (r.includes('?') ? '&' : '?') + 'patient={id}')]},
+      out:{summary_the_coach_sees:medSummary()}});
+    if (S.log.length > 12) S.log.length = 12;
+    $('view').scrollTop = 0;
+  });
+
   else if (b.id === 'weekBtn') act(async () => {
     const out = await askCoach('week', {type:'week', days:S.history.map(({plv, ...d}) => d), report:compact(report('week'))}, {fallback: rulesWeek});
     S.week = out;
@@ -737,6 +888,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'caption') S.caption = e.target.value;
+  if (e.target.dataset?.ecat) { const k = e.target.dataset.ecat, c = new Set(S.epicCats || EPIC_CATS.map(x => x[0])); e.target.checked ? c.add(k) : c.delete(k); S.epicCats = EPIC_CATS.map(x => x[0]).filter(x => c.has(x)); render(); }
   if (e.target.id === 'note') S.note = e.target.value;
   const g = id => S.goals.find(x => x.id === id), d = e.target.dataset;
   if (d.glabel && g(d.glabel)) g(d.glabel).label = e.target.value;
@@ -759,13 +911,15 @@ async function shrink(file){
   const t = document.createElement('canvas'), tk = 160 / Math.max(c.width, c.height); t.width = r0(c.width*tk); t.height = r0(c.height*tk); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
   return {blob, thumb: t.toDataURL('image/jpeg', .7)};
 }
-function simulateWeek(){
-  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], sl = [6.1,6.4,7.2,6.0,6.8,7.6,7.3], st = [6200,8100,9400,5600,7900,11200,8300], sc = [58,71,76,52,69,64,81];
-  const pl = [-0.6,0.4,0.9,-1.1,0.7,1.4,1.1], en = [0.4,-0.2,0.3,-1.2,0.6,0.8,0.2], rhr = [66,65,65,66,64,63,64];
-  S.history = days.map((d,i) => ({day:d, sleep_h:sl[i], steps:st[i], score:sc[i], weight_kg:+(68.8 - i*0.1).toFixed(1), rhr:rhr[i], pl:pl[i], en:en[i], plv:pl[i]+2,
-    checkins:[2,3,3,2,3,2,3][i], mood:['stressed','calm','content','tired','motivated','joyful','rested'][i]}));
-  const start = addDays(ymd(new Date()), -6); S.goals.forEach(g => g.start = start);
-  S.week = null;
+function simulateWeek(){ // loads Alex's simulated 14 days (made by sim_alex.py), ending today
+  const end = ymd(new Date()), n = ALEX.daily.length;
+  S.history = ALEX.daily.map((r, i) => { const d = addDays(end, i - n + 1), dt = parseYmd(d);
+    return {date:d, day:dt.toLocaleDateString([], {weekday:'short'}), short:String(dt.getDate()), label:fmtDate(d), sleep_h:r.sleep_h, steps:r.steps, score:r.diet_score,
+      weight_kg:r.weight_kg, rhr:r.resting_hr, hrv:r.hrv_ms, pl:r.mood, en:r.energy, plv:r.mood + 2, checkins:r.checkins, meals:r.meals_logged, mood:r.mood_word}; });
+  const start = addDays(end, -(n - 1)); S.goals.forEach(g => g.start = start);
+  const last = ALEX.daily.at(-1);
+  Object.assign(HEALTH, {sleep_h:last.sleep_h, steps:last.steps, resting_hr:last.resting_hr, hrv_ms:last.hrv_ms, weight_kg:last.weight_kg});
+  S.week = null; S.day = null;
 }
 function renderEngine(){
   $('engClaude').setAttribute('aria-pressed', S.engine === 'claude'); $('engRules').setAttribute('aria-pressed', S.engine === 'rules');

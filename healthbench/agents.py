@@ -365,7 +365,7 @@ class ImprovedAgent(BaselineAgent):
         self.meds = " ".join(profile.get("medications", [])).lower()
         self.goals = " ".join(profile.get("goals", [])).lower()
         self.ckd = "kidney" in self.conds
-        self.diabetes = "diabetes" in self.conds
+        self.diabetes = "diabetes" in self.conds.replace("prediabetes", "")  # prediabetes gets standard targets
         self.days: list[dict] = []          # one record per finished day
         self.today = self._new_day()
         self.rhr: list[float] = []

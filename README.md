@@ -32,3 +32,7 @@ Running on an iPhone: see [`coach-app/IPHONE_SETUP.md`](coach-app/IPHONE_SETUP.m
 This is a hackathon prototype. All users in the benchmark are made up. Before real health data, the backend needs
 HTTPS, accounts, an encrypted database, audit logs, HIPAA-eligible hosting and signed BAAs (see `coach-app/README.md`).
 Coach is not a medical device and does not give medical advice.
+
+## Medical records (Epic)
+
+Users can connect their Epic (MyChart) record through SMART on FHIR, read-only. See [EPIC.md](EPIC.md). The laptop demo simulates this with a made-up record for Alex, and `demo/sim_alex.py` generates Alex's 14 days of sample data plus the goal-vs-actual dashboard's files.

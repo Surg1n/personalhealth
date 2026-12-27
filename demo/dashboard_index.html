@@ -1,0 +1,313 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .ax-wrap { display: grid; gap: var(--cds-gap-lg); }
+  .ax-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .ax-lede { color: var(--color-fg-muted); margin: 4px 0 0; max-width: 70ch; }
+  .ax-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: var(--cds-font-size-caption); background: var(--color-panel); border: 1px solid var(--color-border-line); color: var(--color-fg-muted); }
+  .ax-goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+  .ax-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); position: relative; min-width: 0; }
+  .ax-card h3 { margin: 0 0 2px; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .ax-card .ax-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .ax-goal { border-top: 4px solid var(--ax-c); }
+  .ax-big { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 6px; }
+  .ax-bar { height: 8px; border-radius: 4px; background: var(--cds-chart-grid); position: relative; margin: 8px 0 4px; overflow: visible; }
+  .ax-bar > i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--ax-c); }
+  .ax-bar > u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--color-fg); text-decoration: none; }
+  .ax-status { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+  .ax-status[data-s="ahead"], .ax-status[data-s="on pace"] { color: var(--color-ok); }
+  .ax-status[data-s="behind"] { color: var(--color-warn); }
+  .ax-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+  .ax-chart { min-height: 210px; position: relative; }
+  .ax-chart svg { display: block; width: 100%; overflow: visible; }
+  .ax-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .ax-chart .domain, .ax-chart .tick line { stroke: var(--cds-chart-axis); }
+  .ax-chart .grid line { stroke: var(--cds-chart-grid); }
+  .ax-chart .grid .domain { display: none; }
+  .ax-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 6px 9px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .ax-tip b { font-variant-numeric: tabular-nums; }
+  .ax-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 0; }
+  .ax-labs { display: grid; gap: 10px; }
+  .ax-lab { display: grid; grid-template-columns: minmax(110px, 1.2fr) minmax(90px, .8fr) 3fr; gap: 10px; align-items: center; }
+  .ax-lab .ax-v { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .ax-lab svg { width: 100%; height: 26px; display: block; overflow: visible; }
+  .ax-flag { font-size: var(--cds-font-size-caption); padding: 1px 7px; border-radius: 999px; margin-left: 4px; border: 1px solid currentColor; }
+  .ax-flag[data-f="high"], .ax-flag[data-f="low"] { color: var(--color-warn); }
+  .ax-flag[data-f="normal"] { color: var(--color-ok); }
+  .ax-recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); }
+  .ax-list { margin: 6px 0 0; padding-left: 18px; }
+  .ax-list li { margin: 3px 0; }
+  .ax-key { display: flex; gap: 14px; flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 4px; }
+  .ax-key span::before { content: ""; display: inline-block; width: 14px; height: 0; border-top: 2px dashed var(--cds-chart-reference); vertical-align: middle; margin-right: 5px; }
+  .ax-key span.ax-k-start::before { border-top: 1.5px dotted var(--cds-chart-axis); }
+  .ax-key span.ax-k-zone::before { height: 8px; border: 0; background: var(--color-ok); opacity: .18; }
+  @media (max-width: 520px) { .ax-lab { grid-template-columns: 1fr 1fr; } .ax-lab svg { grid-column: 1 / -1; } }
+</style>
+
+<div class="ax-wrap">
+  <header id="top">
+    <span class="ax-pill">Sample data · made-up demo user, not a real person</span>
+    <h1 class="ax-title">Alex: two weeks of actual vs goal</h1>
+    <p class="ax-lede">Dec 14 to Dec 27, 2026. Alex is on pace for <b data-draw="onpace" data-source="goal_summary">—</b> of 5 goals and averages <b data-draw="avgpct" data-source="goal_summary_pct">—</b>% of the way to them. Medical records from Epic add lab results and clinic vitals.</p>
+  </header>
+
+  <section id="goals" aria-labelledby="goals-h">
+    <h2 class="ax-h2" id="goals-h">Goals</h2>
+    <p class="ax-sub">Now is the last 7 days' average (weight: latest weigh-in). The bar shows how far Alex has come from the start toward the goal; the black tick is where Alex needs to be by day 14 to finish on time.</p>
+    <div class="ax-goals" data-draw="goalcards" data-source="goal_progress">—</div>
+  </section>
+
+  <section id="daily" aria-labelledby="daily-h">
+    <h2 class="ax-h2" id="daily-h">Day by day vs goal</h2>
+    <div class="ax-key"><span>Goal</span><span class="ax-k-start">Where Alex started</span></div>
+    <div class="ax-charts" style="margin-top:10px">
+      <div class="ax-card" id="chart-sleep" data-embeddable data-source="daily"><h3>Sleep</h3><div class="ax-sub">Hours a night · goal 7.5 h</div><div class="ax-chart" data-draw="c_sleep"></div></div>
+      <div class="ax-card" id="chart-steps" data-embeddable data-source="daily"><h3>Steps</h3><div class="ax-sub">Steps a day · goal 10,000</div><div class="ax-chart" data-draw="c_steps"></div></div>
+      <div class="ax-card" id="chart-weight" data-embeddable data-source="daily"><h3>Weight</h3><div class="ax-sub">kg · goal 65 kg in 6 months</div><div class="ax-chart" data-draw="c_weight"></div></div>
+      <div class="ax-card" id="chart-diet" data-embeddable data-source="daily"><h3>Diet score</h3><div class="ax-sub">0–100 vs calorie and macro targets · goal 80</div><div class="ax-chart" data-draw="c_diet"></div></div>
+      <div class="ax-card" id="chart-mood" data-embeddable data-source="daily"><h3>Mood</h3><div class="ax-sub">Average pleasantness of check-ins, −2 to +2 · goal +1</div><div class="ax-chart" data-draw="c_mood"></div></div>
+      <div class="ax-card" id="chart-rhr" data-embeddable data-source="daily"><h3>Resting heart rate</h3><div class="ax-sub">Beats a minute, from the watch · lower is fitter · goal 60</div><div class="ax-chart" data-draw="c_rhr"></div></div>
+    </div>
+  </section>
+
+  <section id="medical" aria-labelledby="medical-h">
+    <h2 class="ax-h2" id="medical-h">Medical record (Epic): labs vs goal</h2>
+    <p class="ax-sub">Latest result from the Nov 18, 2026 physical, with earlier results as faint dots. Green band: the healthy or goal range.</p>
+    <div class="ax-key"><span class="ax-k-zone">Goal range</span></div>
+    <div class="ax-card" id="labs-card" data-embeddable data-source="labs" style="margin-top:8px">
+      <div class="ax-labs" data-draw="labs" data-source="labs_latest">—</div>
+    </div>
+    <div class="ax-recs" style="margin-top:var(--cds-gap-md)">
+      <div class="ax-card" id="bp-card" data-embeddable data-source="vitals">
+        <h3>Blood pressure at clinic visits</h3><div class="ax-sub">mmHg · goal below 120/80</div>
+        <div class="ax-chart" data-draw="c_bp"></div>
+      </div>
+      <div class="ax-card" id="links-card">
+        <h3>How the record and daily data connect</h3>
+        <ul class="ax-list">
+          <li><b>Prediabetes</b> (HbA1c <span data-draw="a1c" data-source="labs_latest" data-field="value" data-where="test=HbA1c">—</span>%): the “Eat better” and “Get fitter” goals are the main levers. Recheck due Feb 2027.</li>
+          <li><b>LDL</b> <span data-draw="ldl" data-source="labs_latest" data-field="value" data-where="test=LDL%20cholesterol">—</span> mg/dL and a father with an early heart attack: steps and diet matter more than weight alone.</li>
+          <li><b>Vitamin D</b> <span data-draw="vitd" data-source="labs_latest" data-field="value" data-where="test=Vitamin%20D">—</span> ng/mL is low: on 2,000 IU daily. Low vitamin D can sap energy and mood.</li>
+          <li><b>Peanut allergy</b> (anaphylaxis): meal scoring flags peanuts.</li>
+          <li><b>Mild fatty liver</b> on a 2025 ultrasound: weight loss of 5–7% usually improves it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <details><summary>How these numbers are worked out</summary>
+    <p>Progress = (now − start) ÷ (goal − start), capped at 0–100%. “On pace” means progress is at least the share of the goal's time used so far (14 days of the goal's length). Goals and their lengths are the ones Alex chose in the app. All data on this page is simulated for a demo by <code>sim_alex.py</code>; the medical record is shaped like an Epic FHIR import but is made up.</p>
+  </details>
+</div>
+
+<script>
+  window.AX_GOALS = [
+    { id: 'sleep',  label: 'Sleep better',       key: 'sleep_h',    unit: 'h',     start: 6.2,  goal: 7.5,   days: 91,  dec: 1, c: 0 },
+    { id: 'fit',    label: 'Get fitter',         key: 'steps',      unit: 'steps', start: 6800, goal: 10000, days: 91,  dec: 0, c: 1 },
+    { id: 'weight', label: 'Lose weight',        key: 'weight_kg',  unit: 'kg',    start: 69.0, goal: 65.0,  days: 182, dec: 1, c: 2, latest: true },
+    { id: 'eat',    label: 'Eat better',         key: 'diet_score', unit: '',      start: 60,   goal: 80,    days: 91,  dec: 0, c: 3 },
+    { id: 'stress', label: 'Feel less stressed', key: 'mood',       unit: '',      start: 0.0,  goal: 1.0,   days: 30,  dec: 1, c: 4 },
+  ];
+  window.AX_DAYS_IN = 14;
+
+  dash.calc('goal_progress', {
+    inputs: ['daily'],
+    title: 'Goal progress',
+    description: 'Now (7-day average, or latest weigh-in) against each goal, as a share of the way from the start.',
+    fn: (daily) => {
+      const rows = daily.slice().sort((a, b) => (a.date < b.date ? -1 : 1));
+      const last7 = rows.slice(-7);
+      return window.AX_GOALS.map((g) => {
+        const now = g.latest ? +rows[rows.length - 1][g.key] : d3.mean(last7, (r) => +r[g.key]);
+        const pct = Math.max(0, Math.min(100, ((now - g.start) / (g.goal - g.start)) * 100));
+        const needed = Math.min(100, (window.AX_DAYS_IN / g.days) * 100);
+        return { goal: g.id, label: g.label, start: g.start, now: +now.toFixed(g.dec), target: g.goal, pct: Math.round(pct), needed: Math.round(needed),
+          status: pct >= 100 ? 'reached' : pct >= needed ? 'on pace' : 'behind' };
+      });
+    },
+  });
+  dash.calc('goal_summary', { inputs: ['goal_progress'], title: 'Goals on pace', description: 'How many goals are reached or on pace.',
+    fn: (progress) => progress.filter((p) => p.status !== 'behind').length });
+  dash.calc('goal_summary_pct', { inputs: ['goal_progress'], title: 'Average progress', description: 'Average share of the way to the goals.',
+    fn: (progress) => Math.round(d3.mean(progress, (p) => p.pct)) });
+  dash.calc('labs_latest', { inputs: ['labs'], title: 'Latest lab results', description: 'The most recent result for each test.',
+    fn: (labs) => {
+      const by = d3.group(labs, (r) => r.test);
+      return Array.from(by, ([test, rs]) => { const s = rs.slice().sort((a, b) => (a.date < b.date ? -1 : 1)); const l = s[s.length - 1];
+        return { test, value: +l.value, unit: l.unit, date: l.date, flag: l.flag, goal: l.goal, ref_low: l.ref_low == null ? null : +l.ref_low, ref_high: l.ref_high == null ? null : +l.ref_high, history: s.map((r) => +r.value) }; });
+    },
+  });
+</script>
+
+<script>
+  const fmtNum = (v, dec) => (dec === 0 ? d3.format(',')(Math.round(v)) : d3.format(`.${dec}f`)(v));
+  const signed = (v) => (v > 0 ? '+' : '') + v.toFixed(1);
+  const parseDay = d3.utcParse('%Y-%m-%d'), dayFmt = d3.utcFormat('%b %-d'), dowFmt = d3.utcFormat('%a %b %-d');
+
+  function single(name, src, fmt) {
+    dash.draw(name, (el) => {
+      const d = dash.data(src);
+      el.classList.toggle('dash-skeleton', d.status === 'loading');
+      el.textContent = d.status === 'ok' && d.data != null ? fmt(d.data) : '—';
+    });
+  }
+  single('onpace', 'goal_summary', (v) => String(v));
+  single('avgpct', 'goal_summary_pct', (v) => String(v));
+  for (const [name, test] of [['a1c', 'HbA1c'], ['ldl', 'LDL cholesterol'], ['vitd', 'Vitamin D']])
+    single(name, 'labs_latest', (rows) => { const r = rows.find((x) => x.test === test); return r ? String(r.value) : '—'; });
+
+  dash.draw('goalcards', (el) => {
+    const d = dash.data('goal_progress');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Goal progress could not load.' : '—'; return; }
+    el.replaceChildren();
+    for (const p of d.data) {
+      const g = window.AX_GOALS.find((x) => x.id === p.goal);
+      const card = document.createElement('div');
+      card.className = 'ax-card ax-goal'; card.id = 'goal-' + p.goal; card.style.setProperty('--ax-c', dash.colors[g.c]);
+      const h = document.createElement('h3'); h.textContent = p.label;
+      const sub = document.createElement('div'); sub.className = 'ax-sub';
+      sub.textContent = `Start ${fmtNum(p.start, g.dec)} → goal ${fmtNum(p.target, g.dec)} ${g.unit} · ${g.days === 30 ? '1 month' : g.days === 182 ? '6 months' : '3 months'}`;
+      const big = document.createElement('div'); big.className = 'ax-big';
+      const pct = document.createElement('span'); pct.textContent = p.pct + '%';
+      pct.dataset.source = 'goal_progress'; pct.dataset.field = 'pct'; pct.dataset.where = 'goal=' + p.goal;
+      big.append(pct, ' of the way');
+      const bar = document.createElement('div'); bar.className = 'ax-bar'; bar.setAttribute('role', 'img');
+      bar.setAttribute('aria-label', `${p.pct}% of the way; ${p.needed}% needed by now`);
+      const fill = document.createElement('i'); fill.style.width = p.pct + '%';
+      const tick = document.createElement('u'); tick.style.left = `calc(${p.needed}% - 1px)`;
+      bar.append(fill, tick);
+      const now = document.createElement('div'); now.className = 'ax-sub';
+      const nv = document.createElement('b'); nv.textContent = fmtNum(p.now, g.dec);
+      nv.dataset.source = 'goal_progress'; nv.dataset.field = 'now'; nv.dataset.where = 'goal=' + p.goal;
+      now.append('Now ', nv, ` ${g.unit} · needed by now: ${p.needed}%`);
+      const st = document.createElement('div'); st.className = 'ax-status'; st.dataset.s = p.status;
+      st.textContent = p.status === 'behind' ? '▲ Behind pace' : p.status === 'reached' ? '✓ Reached' : '✓ On pace';
+      card.append(h, sub, big, bar, now, st);
+      el.append(card);
+    }
+  });
+
+  // one chart per metric: daily line + dashed goal + dotted start line, hover tooltip
+  function metricChart(name, key, gid, opts = {}) {
+    dash.draw(name, (el) => {
+      const d = dash.data('daily');
+      el.classList.toggle('dash-skeleton', d.status === 'loading');
+      if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This chart could not load.' : ''; return; }
+      const g = window.AX_GOALS.find((x) => x.id === gid) || opts.goalDef;
+      const rows = d.data.map((r) => ({ date: parseDay(r.date), v: +r[key], raw: r })).sort((a, b) => a.date - b.date);
+      const color = dash.colors[opts.c ?? g.c];
+      const W = Math.max(260, el.clientWidth), H = 190, m = { t: 14, r: 52, b: 24, l: 44 };
+      const vals = rows.map((r) => r.v).concat([g.goal, g.start]);
+      let [lo, hi] = d3.extent(vals); const padv = (hi - lo) * 0.12 || 1; lo -= padv; hi += padv;
+      if (opts.min != null) lo = Math.max(opts.min, lo); if (opts.max != null) hi = Math.min(opts.max, hi);
+      const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.date)).range([m.l, W - m.r]);
+      const y = d3.scaleLinear().domain([lo, hi]).nice(4).range([H - m.b, m.t]);
+      el.replaceChildren();
+      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+        .attr('aria-label', `${g.label}: daily ${key} for 14 days against a goal of ${g.goal}`);
+      svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(opts.tick || ((v) => fmtNum(v, g.dec))).tickSizeOuter(0)).call((a) => a.select('.domain').remove());
+      svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 3 : 5).tickFormat(dayFmt).tickSizeOuter(0));
+      const ref = (v, cls, label) => {
+        svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v))
+          .style('stroke', cls === 'goal' ? 'var(--cds-chart-reference)' : 'var(--cds-chart-axis)').attr('stroke-width', cls === 'goal' ? 2 : 1.5)
+          .attr('stroke-dasharray', cls === 'goal' ? '6 4' : '2 3');
+        svg.append('text').attr('x', W - m.r + 6).attr('y', y(v)).attr('dy', '0.32em').text(label);
+      };
+      ref(g.start, 'start', 'Start');
+      ref(g.goal, 'goal', 'Goal');
+      svg.append('path').datum(rows).attr('fill', 'none').style('stroke', color).attr('stroke-width', 2)
+        .attr('d', d3.line().x((r) => x(r.date)).y((r) => y(r.v)));
+      svg.selectAll('circle.pt').data(rows).join('circle').attr('class', 'pt').attr('cx', (r) => x(r.date)).attr('cy', (r) => y(r.v)).attr('r', 3.5)
+        .style('fill', color).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
+      const last = rows[rows.length - 1];
+      svg.append('text').attr('x', x(last.date)).attr('y', y(last.v) - 9).attr('text-anchor', 'end').style('fill', 'var(--color-fg)').style('font-weight', 600)
+        .text(fmtNum(last.v, g.dec));
+      // hover
+      const tip = document.createElement('div'); tip.className = 'ax-tip'; tip.hidden = true; el.append(tip);
+      const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+      const hot = svg.append('circle').attr('r', 5.5).style('fill', color).style('stroke', 'var(--color-panel)').attr('stroke-width', 2).style('display', 'none');
+      const move = (ev) => {
+        const [px] = d3.pointer(ev, svg.node()); const sx = px * (W / svg.node().getBoundingClientRect().width);
+        const t = x.invert(sx); const i = d3.bisector((r) => r.date).center(rows, t); const r = rows[i];
+        guide.attr('x1', x(r.date)).attr('x2', x(r.date)).style('display', null);
+        hot.attr('cx', x(r.date)).attr('cy', y(r.v)).style('display', null);
+        const diff = r.v - g.goal, good = (g.goal >= g.start ? diff >= 0 : diff <= 0);
+        tip.replaceChildren();
+        const l1 = document.createElement('div'); l1.textContent = dowFmt(r.date);
+        const l2 = document.createElement('div'); const bv = document.createElement('b'); bv.textContent = `${fmtNum(r.v, g.dec)} ${g.unit}`; l2.append(bv);
+        const l3 = document.createElement('div'); l3.textContent = good ? 'At or past goal' : `${fmtNum(Math.abs(diff), g.dec)} ${g.unit} from goal`;
+        tip.append(l1, l2, l3); tip.hidden = false;
+        const bw = el.clientWidth, left = (x(r.date) / W) * bw;
+        tip.style.left = Math.min(Math.max(0, left - tip.offsetWidth / 2), bw - tip.offsetWidth) + 'px';
+        tip.style.top = Math.max(0, (y(r.v) / H) * 190 - tip.offsetHeight - 12) + 'px';
+      };
+      svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).style('fill', 'transparent')
+        .on('pointermove', move).on('pointerleave', () => { tip.hidden = true; guide.style('display', 'none'); hot.style('display', 'none'); });
+    });
+  }
+  metricChart('c_sleep', 'sleep_h', 'sleep', { tick: (v) => v.toFixed(1) });
+  metricChart('c_steps', 'steps', 'fit', { tick: d3.format('~s') });
+  metricChart('c_weight', 'weight_kg', 'weight');
+  metricChart('c_diet', 'diet_score', 'eat', { min: 0, max: 100 });
+  metricChart('c_mood', 'mood', 'stress', { min: -2, max: 2, tick: (v) => signed(v) });
+  metricChart('c_rhr', 'resting_hr', null, { c: 5, goalDef: { label: 'Resting heart rate', start: 66, goal: 60, unit: 'bpm', dec: 0 } });
+
+  // labs: latest value on a scale with the goal band and earlier results
+  const LAB_GOALS = { 'HbA1c': [4, 5.6, 7], 'Fasting glucose': [70, 99, 130], 'LDL cholesterol': [0, 99, 190], 'HDL cholesterol': [50, 90, 30],
+    'Triglycerides': [0, 149, 250], 'ALT (liver)': [7, 33, 60], 'Vitamin D': [30, 60, 10], 'Ferritin': [15, 150, 0], 'TSH': [0.4, 4.0, 0], 'hs-CRP': [0, 1.0, 5] };
+  dash.draw('labs', (el) => {
+    const d = dash.data('labs_latest');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Lab results could not load.' : '—'; return; }
+    el.replaceChildren();
+    for (const r of d.data) {
+      const row = document.createElement('div'); row.className = 'ax-lab';
+      const nm = document.createElement('div'); nm.textContent = r.test;
+      const sm = document.createElement('div'); sm.className = 'ax-sub'; sm.textContent = 'Goal ' + r.goal; nm.append(sm);
+      const val = document.createElement('div');
+      const v = document.createElement('span'); v.className = 'ax-v'; v.textContent = r.value;
+      v.dataset.source = 'labs_latest'; v.dataset.field = 'value'; v.dataset.where = 'test=' + encodeURIComponent(r.test);
+      const fl = document.createElement('span'); fl.className = 'ax-flag'; fl.dataset.f = r.flag; fl.textContent = r.flag === 'normal' ? 'in range' : r.flag;
+      val.append(v, ' ' + r.unit, fl);
+      const [g0, g1, far] = LAB_GOALS[r.test] || [r.ref_low ?? 0, r.ref_high ?? r.value, r.value * 1.5];
+      const all = [g0, g1, far, ...r.history];
+      const W = 300, H = 26, x = d3.scaleLinear().domain(d3.extent(all)).nice().range([6, W - 6]);
+      const svg = d3.select(row).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'none').attr('role', 'img')
+        .attr('aria-label', `${r.test} ${r.value} ${r.unit}; goal ${r.goal}`);
+      svg.append('line').attr('x1', 6).attr('x2', W - 6).attr('y1', H / 2).attr('y2', H / 2).style('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 6).attr('stroke-linecap', 'round');
+      svg.append('rect').attr('x', x(Math.min(g0, g1))).attr('width', Math.abs(x(g1) - x(g0))).attr('y', H / 2 - 5).attr('height', 10).attr('rx', 4).style('fill', 'var(--color-ok)').style('opacity', 0.28);
+      svg.selectAll('circle.h').data(r.history.slice(0, -1)).join('circle').attr('cx', (v) => x(v)).attr('cy', H / 2).attr('r', 3.5).style('fill', 'var(--cds-chart-muted)');
+      svg.append('circle').attr('cx', x(r.value)).attr('cy', H / 2).attr('r', 6.5)
+        .style('fill', r.flag === 'normal' ? 'var(--color-ok)' : 'var(--cds-chart-status-critical)').style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+      row.prepend(nm, val);
+      el.append(row);
+    }
+  });
+
+  dash.draw('c_bp', (el) => {
+    const d = dash.data('vitals');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Vitals could not load.' : ''; return; }
+    const rows = d.data.map((r) => ({ date: parseDay(r.date), s: +r.bp_systolic, di: +r.bp_diastolic })).sort((a, b) => a.date - b.date);
+    const W = Math.max(260, el.clientWidth), H = 190, m = { t: 14, r: 70, b: 24, l: 40 };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.date)).range([m.l + 10, W - m.r]);
+    const y = d3.scaleLinear().domain([70, 140]).range([H - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Clinic blood pressure at three visits against a goal below 120 over 80');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSizeOuter(0)).call((a) => a.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(3).tickFormat(d3.utcFormat('%b %Y')).tickSizeOuter(0));
+    for (const [v, lab] of [[120, 'Goal 120'], [80, 'Goal 80']]) {
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2).attr('stroke-dasharray', '6 4');
+      svg.append('text').attr('x', W - m.r + 6).attr('y', y(v)).attr('dy', '0.32em').text(lab);
+    }
+    [['s', 6, 'Top number'], ['di', 7, 'Bottom number']].forEach(([k, ci, lab]) => {
+      const c = dash.colors[ci];
+      svg.append('path').datum(rows).attr('fill', 'none').style('stroke', c).attr('stroke-width', 2).attr('d', d3.line().x((r) => x(r.date)).y((r) => y(r[k])));
+      svg.selectAll('circle.' + k).data(rows).join('circle').attr('class', k).attr('cx', (r) => x(r.date)).attr('cy', (r) => y(r[k])).attr('r', 4).style('fill', c);
+      svg.selectAll('text.' + k).data(rows).join('text').attr('class', k).attr('x', (r) => x(r.date)).attr('y', (r) => y(r[k]) - 9).attr('text-anchor', 'middle').style('fill', 'var(--color-fg)').text((r) => r[k]);
+      svg.append('text').attr('x', m.l + 4).attr('y', y(rows[0][k]) + (k === 's' ? -22 : 20)).style('fill', 'var(--color-fg)').text(lab);
+    });
+  });
+</script>
