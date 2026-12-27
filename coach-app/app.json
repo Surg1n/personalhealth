@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "Coach",
+    "slug": "coach-app",
+    "scheme": "coach",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.coachprototype.healthcoach",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Take photos of your meals so your coach can estimate calories and macros.",
+        "NSPhotoLibraryUsageDescription": "Choose a meal photo from your library.",
+        "NSFaceIDUsageDescription": "Lock the app with Face ID to protect your health data.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.coachprototype.healthcoach",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "allowBackup": false,
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_RESTING_HEART_RATE",
+        "android.permission.health.READ_HEART_RATE_VARIABILITY",
+        "android.permission.health.READ_WEIGHT",
+        "android.permission.health.READ_BODY_FAT"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take photos of your meals so your coach can estimate calories and macros.",
+          "photosPermission": "Choose a meal photo from your library."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Lock the app with Face ID to protect your health data."
+        }
+      ],
+      [
+        "react-native-health",
+        {
+          "healthSharePermission": "Read sleep, steps, heart rate, HRV, weight and body fat so your coach can personalize advice.",
+          "healthUpdatePermission": "This app does not write to Apple Health."
+        }
+      ],
+      "react-native-health-connect",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "minSdkVersion": 26
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "apiUrl": "http://localhost:8000"
+    }
+  }
+}
